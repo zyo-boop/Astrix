@@ -1,0 +1,221 @@
+
+<svg xmlns="http://www.w3.org/2000/svg">
+
+    <!-- ============================= -->
+    <!-- NAVIGATION & SHOPPING         -->
+    <!-- ============================= -->
+
+    <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+    </symbol>
+
+    <symbol id="shopping-cart" viewBox="0 0 24 24">
+        <circle cx="8" cy="21" r="1"/>
+        <circle cx="19" cy="21" r="1"/>
+        <path d="M2 2h2l3.6 14h12.8l2-10H5"/>
+    </symbol>
+
+    <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/>
+    </symbol>
+
+    <symbol id="arrow-left-right" viewBox="0 0 24 24">
+        <path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/>
+    </symbol>
+
+    <symbol id="menu" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+
+    <symbol id="x" viewBox="0 0 24 24">
+        <path d="m18 6-12 12M6 6l12 12"/>
+    </symbol>
+
+    <symbol id="chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"/>
+    </symbol>
+
+    <symbol id="sliders-horizontal" viewBox="0 0 24 24">
+        <path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>
+    </symbol>
+
+
+    <!-- ============================= -->
+    <!-- HARDWARE & PERIPHERALS        -->
+    <!-- ============================= -->
+
+    <symbol id="pc-case" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="2"/>
+        <path d="M9 6h6M9 10h6"/>
+        <circle cx="12" cy="17" r="1"/>
+    </symbol>
+
+    <symbol id="cpu" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2"/>
+        <rect x="9" y="9" width="6" height="6" rx="1"/>
+        <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+    </symbol>
+
+    <symbol id="microchip" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2"/>
+        <path d="M8 8h8v8H8zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+    </symbol>
+
+    <symbol id="memory-stick" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="12" rx="2"/>
+        <path d="M6 17v4M10 17v4M14 17v4M18 17v4M6 9h2v4H6zM11 9h2v4h-2zM16 9h2v4h-2z"/>
+    </symbol>
+
+    <symbol id="hard-drive" viewBox="0 0 24 24">
+        <path d="m5 3-3 12h20L19 3Z"/>
+        <rect x="2" y="15" width="20" height="6" rx="2"/>
+        <path d="M6 18h.01M10 18h.01"/>
+    </symbol>
+
+    <symbol id="fan" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="2"/>
+        <path d="M12 10c-5-2-5-8 0-8s6 6 2 9M14 12c2-5 8-5 8 0s-6 6-9 2M12 14c5 2 5 8 0 8s-6-6-2-9M10 12c-2 5-8 5-8 0s6-6 9-2"/>
+    </symbol>
+
+    <symbol id="monitor" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M12 17v4M8 21h8"/>
+    </symbol>
+
+    <symbol id="keyboard" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/>
+    </symbol>
+
+    <symbol id="mouse" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="7"/>
+        <path d="M12 6v4"/>
+    </symbol>
+
+    <symbol id="headphones" viewBox="0 0 24 24">
+        <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+        <rect x="3" y="12" width="5" height="9" rx="2"/>
+        <rect x="16" y="12" width="5" height="9" rx="2"/>
+    </symbol>
+
+    <symbol id="gamepad-2" viewBox="0 0 24 24">
+        <path d="M6 6h12a4 4 0 0 1 4 4l1 6a3 3 0 0 1-5 3l-3-3H9l-3 3a3 3 0 0 1-5-3l1-6a4 4 0 0 1 4-4Z"/>
+        <path d="M7 9v6M4 12h6M16 10h.01M19 13h.01"/>
+    </symbol>
+
+    <symbol id="circuit-board" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8" cy="8" r="2"/>
+        <circle cx="16" cy="16" r="2"/>
+        <path d="M10 8h6v6M8 10v6h6"/>
+    </symbol>
+
+
+    <!-- ============================= -->
+    <!-- SERVICES & CUSTOMER SUPPORT   -->
+    <!-- ============================= -->
+
+    <symbol id="truck" viewBox="0 0 24 24">
+        <path d="M1 3h15v13H1zM16 8h4l3 4v4h-7"/>
+        <circle cx="5.5" cy="18" r="2.5"/>
+        <circle cx="18.5" cy="18" r="2.5"/>
+    </symbol>
+
+    <symbol id="shield-check" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+        <path d="m9 12 2 2 4-4"/>
+    </symbol>
+
+    <symbol id="wrench" viewBox="0 0 24 24">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-7.5 7.5a2.1 2.1 0 0 1-3-3l7.5-7.5a6 6 0 0 1 7.9-7.9Z"/>
+    </symbol>
+
+    <symbol id="headset" viewBox="0 0 24 24">
+        <path d="M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5"/>
+        <rect x="3" y="12" width="5" height="7" rx="2"/>
+        <rect x="16" y="12" width="5" height="7" rx="2"/>
+    </symbol>
+
+    <symbol id="package-check" viewBox="0 0 24 24">
+        <path d="m12 2 9 5v10l-9 5-9-5V7Z"/>
+        <path d="m3 7 9 5 9-5M12 12v10M7.5 4.5l9 5M14 16l2 2 4-4"/>
+    </symbol>
+
+    <symbol id="credit-card" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M2 10h20"/>
+    </symbol>
+
+    <symbol id="map-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+        <circle cx="12" cy="10" r="3"/>
+    </symbol>
+
+    <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m2 6 10 7L22 6"/>
+    </symbol>
+
+
+    <!-- ============================= -->
+    <!-- INTERFACE & CONTROLS          -->
+    <!-- ============================= -->
+
+    <symbol id="layout-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+    </symbol>
+
+    <symbol id="list" viewBox="0 0 24 24">
+        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+    </symbol>
+
+    <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+    </symbol>
+
+    <symbol id="minus" viewBox="0 0 24 24">
+        <path d="M5 12h14"/>
+    </symbol>
+
+    <symbol id="trash-2" viewBox="0 0 24 24">
+        <path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+    </symbol>
+
+    <symbol id="check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="m8 12 3 3 5-6"/>
+    </symbol>
+
+    <symbol id="triangle-alert" viewBox="0 0 24 24">
+        <path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+        <path d="M12 9v4M12 17h.01"/>
+    </symbol>
+
+    <symbol id="rotate-ccw" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8"/>
+    </symbol>
+
+    <symbol id="arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14m-7-7 7 7-7 7"/>
+    </symbol>
+
+    <symbol id="arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5m7 7-7-7 7-7"/>
+    </symbol>
+
+    <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 11v5M12 7h.01"/>
+    </symbol>
+
+    <symbol id="printer" viewBox="0 0 24 24">
+        <path d="M6 9V2h12v7M6 18H3V9h18v9h-3"/>
+        <rect x="6" y="14" width="12" height="8"/>
+        <path d="M17 12h.01"/>
+    </symbol>
+
+</svg>
