@@ -1,0 +1,1452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Review your selected gaming PCs, computer components, peripherals and custom PC configurations in your Astrix shopping cart.">
+
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Shopping Cart | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+
+    <style>
+
+        .shopping-cart-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            align-items: start;
+            gap: 28px;
+        }
+
+        .cart-items-panel {
+            min-width: 0;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr);
+            gap: 24px;
+            padding: 24px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .cart-item-image {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(139, 92, 246, 0.12),
+                transparent 75%
+            );
+        }
+
+        .cart-item-details {
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 6px 0 10px;
+        }
+
+        .cart-item-meta {
+            font-size: 13px;
+            color: #A1A1B5;
+            line-height: 1.8;
+        }
+
+        .cart-item-price {
+            display: block;
+            font-size: 20px;
+            font-weight: 700;
+            color: #C4B5FD;
+            margin-top: 12px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #30303E;
+        }
+
+        .cart-quantity-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #454552;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cart-quantity-control button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 40px;
+            background: #20202B;
+            border: 0;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+
+        .cart-quantity-control button:hover {
+            background: #6D28D9;
+        }
+
+        .cart-quantity-control button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .cart-quantity-control input {
+            width: 48px;
+            height: 40px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            text-align: center;
+            background: #0D0D12;
+            color: #FFFFFF;
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+
+        .cart-quantity-control input::-webkit-inner-spin-button,
+        .cart-quantity-control input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .cart-item-total {
+            text-align: right;
+        }
+
+        .cart-item-total span {
+            display: block;
+            font-size: 12px;
+            color: #A1A1B5;
+        }
+
+        .cart-item-total strong {
+            display: block;
+            font-size: 20px;
+            margin-top: 4px;
+        }
+
+        .cart-remove-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 0;
+            background: transparent;
+            border: 0;
+            color: #A1A1B5;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .cart-remove-button:hover {
+            color: #F87171;
+        }
+
+        .cart-build-components {
+            margin-top: 16px;
+            border: 1px solid #30303E;
+            border-radius: 8px;
+            background: #15151D;
+        }
+
+        .cart-build-components summary {
+            padding: 14px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart-build-component-list {
+            padding: 0 14px 14px;
+        }
+
+        .cart-build-component-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #30303E;
+        }
+
+        .cart-build-component-row:last-child {
+            border-bottom: 0;
+        }
+
+        .cart-summary-panel {
+            position: sticky;
+            top: 120px;
+            padding: 26px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+        }
+
+        .cart-summary-panel h2 {
+            font-size: 23px;
+            margin-bottom: 24px;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .cart-summary-row span:last-child {
+            text-align: right;
+        }
+
+        .cart-summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-top: 1px solid #30303E;
+            padding-top: 22px;
+            margin-top: 22px;
+        }
+
+        .cart-summary-total strong {
+            font-size: 27px;
+            color: #C4B5FD;
+        }
+
+        .cart-checkout-note {
+            font-size: 12px;
+            color: #A1A1B5;
+            line-height: 1.7;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .cart-summary-benefits {
+            border-top: 1px solid #30303E;
+            margin-top: 24px;
+            padding-top: 22px;
+        }
+
+        .cart-summary-benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .cart-summary-benefit .icon {
+            color: #C4B5FD;
+            width: 20px;
+            height: 20px;
+        }
+
+        .cart-summary-benefit:last-child {
+            margin-bottom: 0;
+        }
+
+        .cart-empty-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        .cart-empty-icon .icon {
+            width: 50px;
+            height: 50px;
+            color: #8B5CF6;
+        }
+
+        .delivery-information-card {
+            padding: 24px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+        }
+
+        .delivery-information-card h3 {
+            margin: 12px 0;
+        }
+
+        .delivery-information-card strong {
+            display: block;
+            font-size: 25px;
+            color: #C4B5FD;
+            margin: 12px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1024px) {
+
+            .shopping-cart-layout {
+                grid-template-columns: minmax(0, 1fr) 310px;
+                gap: 20px;
+            }
+
+            .cart-item {
+                grid-template-columns: 110px minmax(0, 1fr);
+                gap: 16px;
+                padding: 18px;
+            }
+
+            .cart-item-image {
+                height: 120px;
+            }
+
+            .cart-summary-panel {
+                padding: 22px;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .shopping-cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary-panel {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .cart-item {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item-image {
+                height: 200px;
+            }
+
+            .cart-item-actions {
+                gap: 12px;
+            }
+
+            .cart-item-name {
+                font-size: 16px;
+            }
+
+            .cart-summary-panel {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- PAGE HERO -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    Your Next Upgrade Awaits
+                </span>
+
+                <h1>
+
+                    Your Gear.
+                    <span class="text-primary">
+                        Your Next Level.
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    Review your selected products,
+                    manage your quantities and prepare
+                    for your next computing experience
+                    with Astrix.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    Shopping Cart
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- SHOPPING CART -->
+
+        <section class="section"
+                 id="shopping-cart">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Review Your Selection
+
+                        </span>
+
+                        <h2>Shopping Cart</h2>
+
+                        <p id="cart-item-count"
+                           aria-live="polite">
+
+                            Review the products in your cart.
+
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="btn btn-outline"
+                        id="clear-cart"
+                        type="button"
+                        hidden>
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#trash-2"></use>
+
+                        </svg>
+
+                        Clear Cart
+
+                    </button>
+
+                </div>
+
+
+                <!-- LOADING STATE -->
+
+                <div
+                    class="loading-state"
+                    id="cart-loading"
+                    role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+
+                        Loading your shopping cart...
+
+                    </span>
+
+                </div>
+
+
+                <!-- ERROR STATE -->
+
+                <div id="cart-error"
+                     hidden>
+
+                </div>
+
+
+                <!-- EMPTY CART STATE -->
+
+                <div id="cart-empty"
+                     hidden>
+
+                    <div class="feature-card text-center"
+                         style="padding: 55px 24px;">
+
+                        <div class="cart-empty-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shopping-cart"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h2>Your Shopping Cart Is Empty</h2>
+
+                        <p class="text-muted"
+                           style="
+                                max-width: 560px;
+                                margin: 14px auto 26px;
+                           ">
+
+                            Your next upgrade starts here.
+                            Explore our gaming PCs, hardware
+                            components and peripherals,
+                            or create your own custom
+                            PC configuration.
+
+                        </p>
+
+                        <div class="hero-actions"
+                             style="justify-content: center;">
+
+                            <a href="gaming-pcs.html"
+                               class="btn btn-primary">
+
+                                Explore Gaming PCs
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <a href="components.html"
+                               class="btn btn-outline">
+
+                                Browse Components
+
+                            </a>
+
+                            <a href="peripherals.html"
+                               class="btn btn-outline">
+
+                                Browse Peripherals
+
+                            </a>
+
+                            <a href="pc-builder.html"
+                               class="btn btn-secondary">
+
+                                Build Your PC
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CART INTERFACE -->
+
+                <div id="cart-interface"
+                     hidden>
+
+
+                    <!-- CART STATUS MESSAGE -->
+
+                    <div
+                        class="alert alert-info"
+                        id="cart-status"
+                        role="status"
+                        style="margin-bottom: 24px;"
+                        hidden>
+
+                    </div>
+
+
+                    <!-- STOCK AVAILABILITY WARNING -->
+
+                    <div
+                        class="alert alert-danger"
+                        id="cart-stock-warning"
+                        role="alert"
+                        style="margin-bottom: 24px;"
+                        hidden>
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#triangle-alert"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>
+
+                                Product Availability Notice
+
+                            </strong>
+
+                            <p style="margin-top: 6px;">
+
+                                One or more items in your cart
+                                are currently unavailable.
+                                Please remove unavailable items
+                                before proceeding to checkout.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="shopping-cart-layout">
+
+
+                        <!-- LEFT COLUMN — CART ITEMS -->
+
+                        <div class="cart-items-panel">
+
+
+                            <!-- DYNAMIC CART ITEMS -->
+
+                            <div id="cart-items">
+
+                            </div>
+
+
+                            <!-- CONTINUE SHOPPING -->
+
+                            <div class="hero-actions"
+                                 style="margin-top: 24px;">
+
+                                <a href="gaming-pcs.html"
+                                   class="btn btn-outline">
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#arrow-left"></use>
+
+                                    </svg>
+
+                                    Continue Shopping
+
+                                </a>
+
+                                <a href="wishlist.html"
+                                   class="btn btn-secondary">
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#heart"></use>
+
+                                    </svg>
+
+                                    View Wishlist
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- CUSTOM BUILD NOTICE -->
+
+                            <div
+                                class="alert alert-info"
+                                id="cart-build-notice"
+                                style="margin-top: 24px;"
+                                hidden>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#info"></use>
+
+                                </svg>
+
+                                <div>
+
+                                    <strong>
+
+                                        Custom PC Configurations
+
+                                    </strong>
+
+                                    <p style="margin-top: 8px;">
+
+                                        Custom builds are displayed
+                                        as complete configurations.
+
+                                        Expand the component list
+                                        to review the selected hardware.
+
+                                        Compatibility checks are
+                                        preliminary and do not replace
+                                        professional assembly verification.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RIGHT COLUMN — ORDER SUMMARY -->
+
+                        <aside class="cart-summary-panel"
+                               aria-labelledby="cart-summary-heading">
+
+                            <span class="eyebrow">
+
+                                Your Purchase Overview
+
+                            </span>
+
+                            <h2 id="cart-summary-heading">
+
+                                Order Summary
+
+                            </h2>
+
+
+                            <!-- NUMBER OF ITEMS -->
+
+                            <div class="cart-summary-row">
+
+                                <span class="text-muted">
+
+                                    Total Items
+
+                                </span>
+
+                                <strong id="summary-item-count">
+
+                                    0
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- PRODUCT SUBTOTAL -->
+
+                            <div class="cart-summary-row">
+
+                                <span class="text-muted">
+
+                                    Subtotal
+
+                                </span>
+
+                                <strong id="cart-subtotal">
+
+                                    RM0.00
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- DELIVERY -->
+
+                            <div class="cart-summary-row">
+
+                                <span class="text-muted">
+
+                                    Delivery
+
+                                </span>
+
+                                <span>
+
+                                    Calculated at checkout
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- ESTIMATED TOTAL -->
+
+                            <div class="cart-summary-total">
+
+                                <div>
+
+                                    <span class="text-muted"
+                                          style="font-size: 12px;">
+
+                                        Excluding Delivery
+
+                                    </span>
+
+                                    <h3>Estimated Total</h3>
+
+                                </div>
+
+                                <strong
+                                    id="cart-total"
+                                    aria-live="polite">
+
+                                    RM0.00
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- CHECKOUT BUTTON -->
+
+                            <a
+                                href="checkout.html"
+                                class="btn btn-primary btn-block"
+                                id="checkout-button"
+                                style="margin-top: 26px;">
+
+                                Proceed to Checkout
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <p class="cart-checkout-note">
+
+                                Final delivery charges will be
+                                calculated based on your selected
+                                Malaysian delivery region.
+
+                            </p>
+
+
+                            <!-- SHOPPING BENEFITS -->
+
+                            <div class="cart-summary-benefits">
+
+                                <div class="cart-summary-benefit">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#truck"></use>
+
+                                    </svg>
+
+                                    Nationwide Malaysian Delivery
+
+                                </div>
+
+                                <div class="cart-summary-benefit">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#shield-check"></use>
+
+                                    </svg>
+
+                                    Product Warranty Information
+
+                                </div>
+
+                                <div class="cart-summary-benefit">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#headset"></use>
+
+                                    </svg>
+
+                                    Customer Support
+
+                                </div>
+
+                                <div class="cart-summary-benefit">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#credit-card"></use>
+
+                                    </svg>
+
+                                    Simulated Checkout
+
+                                </div>
+
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACADEMIC DEMONSTRATION NOTICE -->
+
+                <div class="alert alert-info"
+                     style="margin-top: 30px;">
+
+                    <svg class="icon"
+                         aria-hidden="true">
+
+                        <use href="assets/icons/icons.svg#info"></use>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>
+
+                            Academic Demonstration
+
+                        </strong>
+
+                        <p style="margin-top: 8px;">
+
+                            Astrix is a fictional retailer created
+                            for an academic website project.
+
+                            Product prices, availability,
+                            delivery services and checkout
+                            transactions are simulated.
+
+                            No actual payments, purchases
+                            or deliveries will take place.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DELIVERY INFORMATION -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            From Our Store To Your Setup
+
+                        </span>
+
+                        <h2>Nationwide Delivery</h2>
+
+                        <p>
+
+                            Explore our standard delivery
+                            rates across Malaysia.
+
+                        </p>
+
+                    </div>
+
+                    <a href="support.html"
+                       class="btn btn-outline">
+
+                        Delivery Information
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- SARAWAK -->
+
+                    <article class="delivery-information-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#truck"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+
+                            Regional Delivery
+
+                        </span>
+
+                        <h3>Sarawak</h3>
+
+                        <strong>RM30.00</strong>
+
+                        <p>
+
+                            Estimated delivery:
+                            3–7 working days.
+
+                        </p>
+
+                        <p class="text-muted"
+                           style="font-size: 13px; margin-top: 10px;">
+
+                            Standard delivery within Sarawak.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- SABAH AND LABUAN -->
+
+                    <article class="delivery-information-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#package-check"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+
+                            East Malaysia
+
+                        </span>
+
+                        <h3>Sabah &amp; Labuan</h3>
+
+                        <strong>RM50.00</strong>
+
+                        <p>
+
+                            Estimated delivery:
+                            5–10 working days.
+
+                        </p>
+
+                        <p class="text-muted"
+                           style="font-size: 13px; margin-top: 10px;">
+
+                            Standard delivery to Sabah
+                            and the Federal Territory of Labuan.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- PENINSULAR MALAYSIA -->
+
+                    <article class="delivery-information-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#map-pin"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+
+                            West Malaysia
+
+                        </span>
+
+                        <h3>Peninsular Malaysia</h3>
+
+                        <strong>RM80.00</strong>
+
+                        <p>
+
+                            Estimated delivery:
+                            5–10 working days.
+
+                        </p>
+
+                        <p class="text-muted"
+                           style="font-size: 13px; margin-top: 10px;">
+
+                            Standard delivery to states
+                            across Peninsular Malaysia.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <p class="text-muted"
+                   style="font-size: 13px; margin-top: 20px;">
+
+                    Delivery rates and estimated delivery
+                    periods are illustrative and provided
+                    for academic demonstration only.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDED PRODUCTS -->
+
+        <section class="section"
+                 id="cart-recommendations-section"
+                 hidden>
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Complete Your Setup
+
+                        </span>
+
+                        <h2>You May Also Like</h2>
+
+                        <p>
+
+                            Discover additional hardware
+                            and accessories for your setup.
+
+                        </p>
+
+                    </div>
+
+                    <a href="peripherals.html"
+                       class="btn btn-outline">
+
+                        Explore Peripherals
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+                <div class="product-grid"
+                     id="cart-recommendations">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER SUPPORT -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Shop With Confidence
+
+                        </span>
+
+                        <h2>Support At Every Step</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- PRODUCT WARRANTY -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shield-check"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Product Warranty</h3>
+
+                        <p>
+
+                            Explore warranty information
+                            and after-sales support.
+                            Warranty coverage varies
+                            by product and manufacturer.
+
+                        </p>
+
+                        <a href="support.html"
+                           class="btn btn-outline btn-sm"
+                           style="margin-top: 18px;">
+
+                            Learn More
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- TECHNICAL ASSISTANCE -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#wrench"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Technical Assistance</h3>
+
+                        <p>
+
+                            Need guidance with component
+                            selection, hardware upgrades
+                            or custom PC configurations?
+                            Explore our technical services.
+
+                        </p>
+
+                        <a href="support.html"
+                           class="btn btn-outline btn-sm"
+                           style="margin-top: 18px;">
+
+                            Explore Services
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- CUSTOMER ENQUIRIES -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#headset"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Customer Enquiries</h3>
+
+                        <p>
+
+                            Have questions about products,
+                            delivery or the checkout process?
+                            Visit our contact page for
+                            further assistance.
+
+                        </p>
+
+                        <a href="contact.html"
+                           class="btn btn-outline btn-sm"
+                           style="margin-top: 18px;">
+
+                            Contact Us
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM PC BUILDER PROMOTION -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="promo-banner"
+                     style="background-image: url('assets/images/hero/promo-pc-builder.jpg');">
+
+                    <div class="promo-content">
+
+                        <span class="eyebrow">
+
+                            Create Something Extraordinary
+
+                        </span>
+
+                        <h2>
+
+                            Your Hardware.
+                            <span class="text-primary">
+
+                                Your Rules.
+
+                            </span>
+
+                        </h2>
+
+                        <p>
+
+                            Select your preferred components
+                            and create a personalised gaming
+                            PC with the Astrix custom PC builder.
+
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="pc-builder.html"
+                               class="btn btn-primary">
+
+                                Build Your PC
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <a href="pc-finder.html"
+                               class="btn btn-outline">
+
+                                Find My PC
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,1613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Find your ideal gaming PC with the Astrix PC Finder. Discover configurations based on your budget, usage and performance preferences.">
+
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Find Your PC | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/pc-finder.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- PAGE HERO -->
+
+        <section class="page-hero has-image"
+                 style="background-image: url('assets/images/hero/promo-pc-finder.jpg');">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    Astrix PC Finder
+                </span>
+
+                <h1>
+                    Your Budget.
+                    <span class="text-primary">
+                        Your Next Upgrade.
+                    </span>
+                </h1>
+
+                <p>
+                    Finding the right gaming PC should not
+                    be complicated. Tell us what you need
+                    and discover an Astrix system designed
+                    around your preferences.
+                </p>
+
+                <div class="hero-actions"
+                     style="margin-top: 24px;">
+
+                    <a href="#pc-finder"
+                       class="btn btn-primary">
+
+                        Find My PC
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+                            <use href="assets/icons/icons.svg#arrow-right"></use>
+                        </svg>
+
+                    </a>
+
+                    <a href="gaming-pcs.html"
+                       class="btn btn-outline">
+
+                        Browse All Gaming PCs
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    PC Finder
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="text-center"
+                     style="max-width: 760px; margin: 0 auto;">
+
+                    <span class="eyebrow">
+                        Personalised Recommendations
+                    </span>
+
+                    <h2>Three Questions. Your Ideal PC.</h2>
+
+                    <p class="text-muted">
+
+                        Whether you are a casual gamer,
+                        competitive player, content creator
+                        or student, our PC Finder helps you
+                        explore suitable systems without
+                        comparing every component individually.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PC FINDER QUESTIONNAIRE -->
+
+        <section class="section"
+                 id="pc-finder">
+
+            <div class="container"
+                 style="max-width: 1000px;">
+
+
+                <!-- LOADING STATE -->
+
+                <div class="loading-state"
+                     id="finder-loading"
+                     role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+                        Loading gaming PC configurations...
+                    </span>
+
+                </div>
+
+
+                <!-- ERROR STATE -->
+
+                <div id="finder-error"
+                     hidden>
+
+                </div>
+
+
+                <!-- QUESTIONNAIRE INTERFACE -->
+
+                <div id="finder-interface"
+                     hidden>
+
+
+                    <!-- PROGRESS INDICATOR -->
+
+                    <div class="feature-card"
+                         style="margin-bottom: 28px;">
+
+                        <div class="flex"
+                             style="
+                                justify-content: space-between;
+                                align-items: center;
+                                flex-wrap: wrap;
+                                gap: 12px;
+                             ">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    Find Your Perfect Match
+                                </span>
+
+                                <h3 id="finder-step-title">
+
+                                    Question 1 of 3
+
+                                </h3>
+
+                            </div>
+
+                            <strong
+                                class="text-primary"
+                                id="finder-progress-percent"
+                                style="font-size: 24px;">
+
+                                0%
+
+                            </strong>
+
+                        </div>
+
+                        <div
+                            id="finder-progress-track"
+                            role="progressbar"
+                            aria-label="Questionnaire progress"
+                            aria-valuemin="0"
+                            aria-valuemax="3"
+                            aria-valuenow="0"
+                            style="
+                                height: 8px;
+                                background: #30303E;
+                                border-radius: 20px;
+                                overflow: hidden;
+                                margin-top: 18px;
+                            ">
+
+                            <div
+                                id="finder-progress-bar"
+                                style="
+                                    height: 100%;
+                                    width: 0%;
+                                    background: linear-gradient(90deg, #6D28D9, #C4B5FD);
+                                    border-radius: 20px;
+                                    transition: width 0.3s ease;
+                                ">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUESTIONNAIRE FORM -->
+
+                    <form id="finder-form">
+
+
+                        <!-- QUESTION 01 — BUDGET -->
+
+                        <section class="finder-step"
+                                 data-step="1"
+                                 id="finder-step-1">
+
+                            <div class="section-heading">
+
+                                <div>
+
+                                    <span class="eyebrow">
+                                        Question 01
+                                    </span>
+
+                                    <h2 tabindex="-1">
+                                        What Is Your Budget?
+                                    </h2>
+
+                                    <p>
+                                        Choose how much you
+                                        would like to spend
+                                        on your gaming PC.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <fieldset style="
+                                border: 0;
+                                padding: 0;
+                                margin: 0;
+                                min-width: 0;
+                            ">
+
+                                <legend class="text-muted"
+                                        style="margin-bottom: 16px;">
+
+                                    Select one budget range.
+
+                                </legend>
+
+                                <div class="grid grid-2">
+
+
+                                    <!-- ENTRY LEVEL -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="budget"
+                                            value="entry"
+                                        >
+
+                                        <span class="eyebrow"
+                                              style="display: block; margin-top: 12px;">
+
+                                            Entry-Level
+
+                                        </span>
+
+                                        <h3>RM1,500 – RM2,499</h3>
+
+                                        <p>
+                                            Affordable systems
+                                            for everyday computing
+                                            and accessible gaming.
+                                        </p>
+
+                                        <span class="text-primary">
+                                            ASTRIX PULSE
+                                        </span>
+
+                                    </label>
+
+
+                                    <!-- MAINSTREAM -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="budget"
+                                            value="mainstream"
+                                        >
+
+                                        <span class="eyebrow"
+                                              style="display: block; margin-top: 12px;">
+
+                                            Mainstream
+
+                                        </span>
+
+                                        <h3>RM2,500 – RM3,999</h3>
+
+                                        <p>
+                                            Balanced gaming
+                                            performance for
+                                            everyday players.
+                                        </p>
+
+                                        <span class="text-primary">
+                                            ASTRIX NOVA
+                                        </span>
+
+                                    </label>
+
+
+                                    <!-- PERFORMANCE -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="budget"
+                                            value="performance"
+                                        >
+
+                                        <span class="eyebrow"
+                                              style="display: block; margin-top: 12px;">
+
+                                            Performance
+
+                                        </span>
+
+                                        <h3>RM4,000 – RM5,999</h3>
+
+                                        <p>
+                                            Powerful configurations
+                                            for demanding games
+                                            and higher resolutions.
+                                        </p>
+
+                                        <span class="text-primary">
+                                            ASTRIX ECLIPSE
+                                        </span>
+
+                                    </label>
+
+
+                                    <!-- HIGH END -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="budget"
+                                            value="high-end"
+                                        >
+
+                                        <span class="eyebrow"
+                                              style="display: block; margin-top: 12px;">
+
+                                            High-End
+
+                                        </span>
+
+                                        <h3>RM6,000 – RM9,999</h3>
+
+                                        <p>
+                                            Premium hardware
+                                            for enthusiasts
+                                            and advanced gaming.
+                                        </p>
+
+                                        <span class="text-primary">
+                                            ASTRIX TITAN
+                                        </span>
+
+                                    </label>
+
+
+                                    <!-- FLAGSHIP -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer; grid-column: 1 / -1;">
+
+                                        <input
+                                            type="radio"
+                                            name="budget"
+                                            value="flagship"
+                                        >
+
+                                        <span class="eyebrow"
+                                              style="display: block; margin-top: 12px;">
+
+                                            Flagship
+
+                                        </span>
+
+                                        <h3>RM10,000 and Above</h3>
+
+                                        <p>
+                                            Explore our most advanced
+                                            configurations for enthusiast
+                                            gaming, professional workloads
+                                            and premium computing experiences.
+                                        </p>
+
+                                        <span class="text-primary">
+                                            ASTRIX INFINITY
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+                        </section>
+
+
+                        <!-- QUESTION 02 — PRIMARY USAGE -->
+
+                        <section class="finder-step"
+                                 data-step="2"
+                                 id="finder-step-2"
+                                 hidden>
+
+                            <div class="section-heading">
+
+                                <div>
+
+                                    <span class="eyebrow">
+                                        Question 02
+                                    </span>
+
+                                    <h2 tabindex="-1">
+                                        What Will You Use Your PC For?
+                                    </h2>
+
+                                    <p>
+                                        Choose the activity
+                                        that best describes
+                                        your primary needs.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <fieldset style="
+                                border: 0;
+                                padding: 0;
+                                margin: 0;
+                                min-width: 0;
+                            ">
+
+                                <legend class="text-muted"
+                                        style="margin-bottom: 16px;">
+
+                                    Select your primary usage.
+
+                                </legend>
+
+                                <div class="grid grid-2">
+
+
+                                    <!-- GAMING -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="usage"
+                                            value="gaming"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#gamepad-2"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <h3>Gaming</h3>
+
+                                        <p>
+                                            Enjoy immersive
+                                            single-player adventures,
+                                            open-world games and
+                                            modern AAA titles.
+                                        </p>
+
+                                    </label>
+
+
+                                    <!-- COMPETITIVE GAMING -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="usage"
+                                            value="competitive"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#mouse"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <h3>Competitive Gaming</h3>
+
+                                        <p>
+                                            Prioritise responsive
+                                            gameplay and high frame
+                                            rates in competitive
+                                            multiplayer titles.
+                                        </p>
+
+                                    </label>
+
+
+                                    <!-- CONTENT CREATION -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="usage"
+                                            value="creation"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#monitor"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <h3>Content Creation</h3>
+
+                                        <p>
+                                            Work with video editing,
+                                            streaming, graphic design,
+                                            rendering and creative
+                                            applications.
+                                        </p>
+
+                                    </label>
+
+
+                                    <!-- STUDY AND WORK -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="usage"
+                                            value="productivity"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#keyboard"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <h3>Study &amp; Work</h3>
+
+                                        <p>
+                                            Complete assignments,
+                                            manage documents,
+                                            multitask and handle
+                                            everyday productivity.
+                                        </p>
+
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+                        </section>
+
+
+                        <!-- QUESTION 03 — RESOLUTION -->
+
+                        <section class="finder-step"
+                                 data-step="3"
+                                 id="finder-step-3"
+                                 hidden>
+
+                            <div class="section-heading">
+
+                                <div>
+
+                                    <span class="eyebrow">
+                                        Question 03
+                                    </span>
+
+                                    <h2 tabindex="-1">
+                                        What Is Your Preferred Resolution?
+                                    </h2>
+
+                                    <p>
+                                        Choose your intended
+                                        gaming resolution or
+                                        select Not Sure if
+                                        you need guidance.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <fieldset style="
+                                border: 0;
+                                padding: 0;
+                                margin: 0;
+                                min-width: 0;
+                            ">
+
+                                <legend class="text-muted"
+                                        style="margin-bottom: 16px;">
+
+                                    Select one resolution preference.
+
+                                </legend>
+
+                                <div class="grid grid-2">
+
+
+                                    <!-- 1080P -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="resolution"
+                                            value="1080p"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#monitor"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <span class="eyebrow">
+                                            Full HD
+                                        </span>
+
+                                        <h3>1080p</h3>
+
+                                        <p class="text-primary">
+                                            1920 × 1080
+                                        </p>
+
+                                        <p>
+                                            A practical choice
+                                            for affordable gaming
+                                            and competitive play.
+                                        </p>
+
+                                    </label>
+
+
+                                    <!-- 1440P -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="resolution"
+                                            value="1440p"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#monitor"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <span class="eyebrow">
+                                            Quad HD
+                                        </span>
+
+                                        <h3>1440p</h3>
+
+                                        <p class="text-primary">
+                                            2560 × 1440
+                                        </p>
+
+                                        <p>
+                                            A balance between
+                                            visual detail and
+                                            gaming performance.
+                                        </p>
+
+                                    </label>
+
+
+                                    <!-- 4K -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="resolution"
+                                            value="4k"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#monitor"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <span class="eyebrow">
+                                            Ultra HD
+                                        </span>
+
+                                        <h3>4K</h3>
+
+                                        <p class="text-primary">
+                                            3840 × 2160
+                                        </p>
+
+                                        <p>
+                                            High-resolution visuals
+                                            that generally require
+                                            more powerful hardware.
+                                        </p>
+
+                                    </label>
+
+
+                                    <!-- NOT SURE -->
+
+                                    <label class="feature-card finder-option"
+                                           style="cursor: pointer;">
+
+                                        <input
+                                            type="radio"
+                                            name="resolution"
+                                            value="unsure"
+                                        >
+
+                                        <div class="feature-icon"
+                                             style="margin-top: 16px;">
+
+                                            <svg class="icon"
+                                                 aria-hidden="true">
+                                                <use href="assets/icons/icons.svg#info"></use>
+                                            </svg>
+
+                                        </div>
+
+                                        <span class="eyebrow">
+                                            Flexible Preference
+                                        </span>
+
+                                        <h3>Not Sure</h3>
+
+                                        <p>
+                                            Recommend a suitable
+                                            configuration based
+                                            on my budget and
+                                            primary usage.
+                                        </p>
+
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+                        </section>
+
+
+                        <!-- VALIDATION MESSAGE -->
+
+                        <div
+                            class="alert alert-danger"
+                            id="finder-validation"
+                            role="alert"
+                            style="margin-top: 20px;"
+                            hidden>
+
+                            Please select an option
+                            before continuing.
+
+                        </div>
+
+
+                        <!-- QUESTIONNAIRE NAVIGATION -->
+
+                        <div class="flex"
+                             style="
+                                justify-content: space-between;
+                                align-items: center;
+                                flex-wrap: wrap;
+                                gap: 12px;
+                                margin-top: 30px;
+                             ">
+
+                            <button
+                                class="btn btn-outline"
+                                id="finder-back"
+                                type="button"
+                                disabled>
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-left"></use>
+                                </svg>
+
+                                Previous
+
+                            </button>
+
+                            <button
+                                class="btn btn-primary"
+                                id="finder-next"
+                                type="button">
+
+                                Next Question
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </button>
+
+                            <button
+                                class="btn btn-primary"
+                                id="finder-submit"
+                                type="submit"
+                                hidden>
+
+                                Find My PC
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#search"></use>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- RECOMMENDATION RESULTS -->
+
+                <div id="finder-results"
+                     hidden>
+
+
+                    <!-- RESULTS HEADING -->
+
+                    <div class="text-center"
+                         style="margin-bottom: 32px;">
+
+                        <span class="eyebrow">
+                            Your Personalised Results
+                        </span>
+
+                        <h2 id="finder-results-title"
+                            tabindex="-1">
+
+                            Discover Your Recommended PC
+
+                        </h2>
+
+                        <p class="text-muted">
+
+                            Based on your selected budget,
+                            primary usage and resolution
+                            preferences.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- SELECTED PREFERENCES -->
+
+                    <div class="feature-card"
+                         style="margin-bottom: 28px;">
+
+                        <h3>Your Preferences</h3>
+
+                        <div class="grid grid-3"
+                             style="margin-top: 18px;">
+
+                            <div>
+
+                                <span class="text-muted">
+                                    Budget
+                                </span>
+
+                                <strong
+                                    id="result-budget"
+                                    style="display: block; margin-top: 6px;">
+
+                                    —
+
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span class="text-muted">
+                                    Primary Usage
+                                </span>
+
+                                <strong
+                                    id="result-usage"
+                                    style="display: block; margin-top: 6px;">
+
+                                    —
+
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span class="text-muted">
+                                    Resolution
+                                </span>
+
+                                <strong
+                                    id="result-resolution"
+                                    style="display: block; margin-top: 6px;">
+
+                                    —
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BUDGET AND PERFORMANCE ADVISORY -->
+
+                    <div
+                        class="alert alert-info"
+                        id="finder-advisory"
+                        role="status"
+                        style="margin-bottom: 24px;"
+                        hidden>
+
+                    </div>
+
+
+                    <!-- PRIMARY RECOMMENDATION -->
+
+                    <section id="primary-recommendation-section">
+
+                        <div class="section-heading">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    Selected For You
+                                </span>
+
+                                <h2>Recommended Configuration</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div id="primary-recommendation">
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RECOMMENDATION REASONS -->
+
+                    <section
+                        id="recommendation-reasons-section"
+                        style="margin-top: 28px;">
+
+                        <div class="feature-card">
+
+                            <h3>Why This PC?</h3>
+
+                            <div id="recommendation-reasons"
+                                 style="margin-top: 16px;">
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ALTERNATIVE CONFIGURATIONS -->
+
+                    <section
+                        id="alternative-recommendations-section"
+                        style="margin-top: 40px;"
+                        hidden>
+
+                        <div class="section-heading">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    Explore Your Options
+                                </span>
+
+                                <h2>Alternative Configurations</h2>
+
+                                <p>
+                                    Other systems worth
+                                    considering based on
+                                    your preferences.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product-grid"
+                             id="alternative-recommendations">
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RESULT DISCLAIMER -->
+
+                    <div class="alert alert-info"
+                         style="margin-top: 28px;">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+                            <use href="assets/icons/icons.svg#info"></use>
+                        </svg>
+
+                        <div>
+
+                            <strong>
+                                About These Recommendations
+                            </strong>
+
+                            <p style="margin-top: 8px;">
+
+                                Recommendations are generated
+                                using catalogue specifications
+                                and predefined selection criteria.
+                                Actual gaming performance depends
+                                on the game, graphics settings,
+                                drivers and system configuration.
+
+                                Prices and availability are
+                                simulated for academic purposes.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESULT ACTIONS -->
+
+                    <div class="hero-actions"
+                         style="justify-content: center; margin-top: 30px;">
+
+                        <button
+                            class="btn btn-primary"
+                            id="finder-restart"
+                            type="button">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#rotate-ccw"></use>
+                            </svg>
+
+                            Start Again
+
+                        </button>
+
+                        <a href="compare.html"
+                           class="btn btn-outline">
+
+                            Compare Products
+
+                        </a>
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-outline">
+
+                            Browse All Gaming PCs
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPLORE ASTRIX PC SERIES -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Performance For Every Player
+                        </span>
+
+                        <h2>Explore Our Gaming PC Series</h2>
+
+                        <p>
+                            Five distinctive collections.
+                            Fifteen unique configurations.
+                        </p>
+
+                    </div>
+
+                    <a href="gaming-pcs.html"
+                       class="btn btn-outline">
+
+                        View All Gaming PCs
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+                            <use href="assets/icons/icons.svg#arrow-right"></use>
+                        </svg>
+
+                    </a>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- PULSE -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/gaming-pcs/pulse-spark.jpg"
+                            alt="Astrix Pulse gaming PC"
+                            loading="lazy"
+                            data-product-image
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: contain;
+                                border-radius: 12px;
+                                margin-bottom: 18px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+                            Entry-Level
+                        </span>
+
+                        <h3>ASTRIX PULSE</h3>
+
+                        <p>
+                            Your first step into the
+                            world of PC gaming.
+                        </p>
+
+                        <strong class="text-primary"
+                                style="display: block; margin-top: 12px;">
+
+                            From RM1,599
+
+                        </strong>
+
+                        <a href="gaming-pcs.html?series=pulse"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 18px;">
+
+                            Explore PULSE
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- NOVA -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/gaming-pcs/nova-flare.jpg"
+                            alt="Astrix Nova gaming PC"
+                            loading="lazy"
+                            data-product-image
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: contain;
+                                border-radius: 12px;
+                                margin-bottom: 18px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+                            Mainstream
+                        </span>
+
+                        <h3>ASTRIX NOVA</h3>
+
+                        <p>
+                            Balanced performance for
+                            everyday gaming experiences.
+                        </p>
+
+                        <strong class="text-primary"
+                                style="display: block; margin-top: 12px;">
+
+                            From RM2,799
+
+                        </strong>
+
+                        <a href="gaming-pcs.html?series=nova"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 18px;">
+
+                            Explore NOVA
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- ECLIPSE -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/gaming-pcs/eclipse-lunar.jpg"
+                            alt="Astrix Eclipse gaming PC"
+                            loading="lazy"
+                            data-product-image
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: contain;
+                                border-radius: 12px;
+                                margin-bottom: 18px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+                            Performance
+                        </span>
+
+                        <h3>ASTRIX ECLIPSE</h3>
+
+                        <p>
+                            Powerful hardware for
+                            demanding gaming experiences.
+                        </p>
+
+                        <strong class="text-primary"
+                                style="display: block; margin-top: 12px;">
+
+                            From RM4,399
+
+                        </strong>
+
+                        <a href="gaming-pcs.html?series=eclipse"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 18px;">
+
+                            Explore ECLIPSE
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- TITAN -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/gaming-pcs/titan-prime.jpg"
+                            alt="Astrix Titan gaming PC"
+                            loading="lazy"
+                            data-product-image
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: contain;
+                                border-radius: 12px;
+                                margin-bottom: 18px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+                            High-End
+                        </span>
+
+                        <h3>ASTRIX TITAN</h3>
+
+                        <p>
+                            Premium configurations
+                            for serious enthusiasts.
+                        </p>
+
+                        <strong class="text-primary"
+                                style="display: block; margin-top: 12px;">
+
+                            From RM6,499
+
+                        </strong>
+
+                        <a href="gaming-pcs.html?series=titan"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 18px;">
+
+                            Explore TITAN
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- INFINITY -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/gaming-pcs/infinity-omega.jpg"
+                            alt="Astrix Infinity gaming PC"
+                            loading="lazy"
+                            data-product-image
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: contain;
+                                border-radius: 12px;
+                                margin-bottom: 18px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+                            Flagship
+                        </span>
+
+                        <h3>ASTRIX INFINITY</h3>
+
+                        <p>
+                            Our most advanced systems
+                            for enthusiast computing.
+                        </p>
+
+                        <strong class="text-primary"
+                                style="display: block; margin-top: 12px;">
+
+                            From RM11,999
+
+                        </strong>
+
+                        <a href="gaming-pcs.html?series=infinity"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 18px;">
+
+                            Explore INFINITY
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM PC BUILDER PROMOTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="promo-banner"
+                     style="background-image: url('assets/images/hero/promo-pc-builder.jpg');">
+
+                    <div class="promo-content">
+
+                        <span class="eyebrow">
+                            Want Something More Personal?
+                        </span>
+
+                        <h2>
+                            Built by You.
+                            <span class="text-primary">
+                                Powered by Astrix.
+                            </span>
+                        </h2>
+
+                        <p>
+                            Create your own configuration
+                            by selecting individual hardware
+                            components with our interactive
+                            custom PC builder.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="pc-builder.html"
+                               class="btn btn-primary">
+
+                                Start Your Build
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </a>
+
+                            <a href="components.html"
+                               class="btn btn-outline">
+
+                                Explore Components
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER ASSISTANCE -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="text-center"
+                     style="
+                        max-width: 760px;
+                        margin: 0 auto;
+                        padding-bottom: 32px;
+                     ">
+
+                    <span class="eyebrow">
+                        We Are Here To Help
+                    </span>
+
+                    <h2>Still Unsure Which PC to Choose?</h2>
+
+                    <p class="text-muted">
+
+                        Explore our consultation services
+                        for further guidance on hardware,
+                        gaming requirements and finding
+                        a system within your budget.
+
+                    </p>
+
+                    <div class="hero-actions"
+                         style="justify-content: center; margin-top: 24px;">
+
+                        <a href="contact.html"
+                           class="btn btn-primary">
+
+                            Contact Our Team
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+                            </svg>
+
+                        </a>
+
+                        <a href="support.html"
+                           class="btn btn-outline">
+
+                            Customer Support
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

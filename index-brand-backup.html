@@ -1,0 +1,904 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover gaming PCs, high-performance hardware and gaming peripherals at Astrix. Build your next gaming experience.">
+
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>ASTRIX | Unleash Your Performance</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/home.js" defer></script>
+
+<style>
+    #hero #hero-prev,
+    #hero #hero-next {
+        position: absolute !important;
+        top: auto !important;
+        bottom: 24px !important;
+        left: auto !important;
+        transform: none !important;
+    }
+
+    #hero #hero-prev {
+        right: 86px !important;
+    }
+
+    #hero #hero-next {
+        right: 24px !important;
+    }
+
+    @media (max-width: 768px) {
+        #hero #hero-prev,
+        #hero #hero-next {
+            display: none !important;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- SHARED HEADER -->
+
+    <div id="site-header"></div>
+
+    <noscript>
+        <div class="container section-sm">
+            <div class="alert alert-warning">
+                Please enable JavaScript to experience all Astrix website features.
+            </div>
+        </div>
+    </noscript>
+
+
+    <main id="main-content">
+
+
+        <!-- 01 — HERO SLIDESHOW -->
+
+        <section class="hero"
+                 id="hero"
+                 aria-label="Discover Astrix">
+
+            <!-- SLIDE 1 -->
+
+            <div class="hero-slide active"
+                 style="background-image: url('assets/images/hero/hero-01.jpg');"
+                 aria-hidden="false">
+
+                <div class="container">
+
+                    <div class="hero-content">
+
+                        <span class="eyebrow">
+                            Engineered for Every Gamer
+                        </span>
+
+                        <h1>
+                            Unleash Your
+                            <span class="text-primary">
+                                Performance.
+                            </span>
+                        </h1>
+
+                        <p>
+                            From your first gaming setup to the ultimate
+                            enthusiast machine. Discover powerful gaming
+                            PCs built around your ambitions.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="gaming-pcs.html"
+                               class="btn btn-primary btn-lg">
+
+                                Explore Gaming PCs
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </a>
+
+                            <a href="pc-builder.html"
+                               class="btn btn-outline btn-lg">
+
+                                Build Your PC
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDE 2 -->
+
+            <div class="hero-slide"
+                 style="background-image: url('assets/images/hero/hero-02.jpg');"
+                 aria-hidden="true">
+
+                <div class="container">
+
+                    <div class="hero-content">
+
+                        <span class="eyebrow">
+                            Custom Performance
+                        </span>
+
+                        <h2>
+                            Your Build.
+                            <span class="text-primary">
+                                Your Rules.
+                            </span>
+                        </h2>
+
+                        <p>
+                            Choose your components, personalise your
+                            configuration and create a gaming PC
+                            that is uniquely yours.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="pc-builder.html"
+                               class="btn btn-primary btn-lg">
+
+                                Build Your PC
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </a>
+
+                            <a href="components.html"
+                               class="btn btn-outline btn-lg">
+
+                                Explore Components
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDE 3 -->
+
+            <div class="hero-slide"
+                 style="background-image: url('assets/images/hero/hero-03.jpg');"
+                 aria-hidden="true">
+
+                <div class="container">
+
+                    <div class="hero-content">
+
+                        <span class="eyebrow">
+                            Beyond the Ordinary
+                        </span>
+
+                        <h2>
+                            Play
+                            <span class="text-primary">
+                                Your Way.
+                            </span>
+                        </h2>
+
+                        <p>
+                            Complete your battlestation with gaming
+                            monitors, mechanical keyboards, precision
+                            mice and peripherals that match your style.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="peripherals.html"
+                               class="btn btn-primary btn-lg">
+
+                                Explore Peripherals
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDESHOW ARROWS -->
+
+            <button class="icon-btn hero-arrow hero-prev"
+                    id="hero-prev"
+                    type="button"
+                    aria-label="Previous slide">
+
+                <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#arrow-left"></use>
+                </svg>
+
+            </button>
+
+            <button class="icon-btn hero-arrow hero-next"
+                    id="hero-next"
+                    type="button"
+                    aria-label="Next slide">
+
+                <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                </svg>
+
+            </button>
+
+
+            <!-- SLIDESHOW INDICATORS -->
+
+            <div class="hero-controls"
+                 aria-label="Slideshow controls">
+
+                <button class="hero-dot active"
+                        type="button"
+                        data-slide="0"
+                        aria-label="Show slide 1"
+                        aria-pressed="true">
+                </button>
+
+                <button class="hero-dot"
+                        type="button"
+                        data-slide="1"
+                        aria-label="Show slide 2"
+                        aria-pressed="false">
+                </button>
+
+                <button class="hero-dot"
+                        type="button"
+                        data-slide="2"
+                        aria-label="Show slide 3"
+                        aria-pressed="false">
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 — SERVICE HIGHLIGHTS -->
+
+        <section class="service-strip"
+                 aria-label="Our service benefits">
+
+            <div class="container service-strip-grid">
+
+                <div class="service-highlight">
+
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#truck"></use>
+                    </svg>
+
+                    <div>
+                        <strong>Nationwide Delivery</strong>
+                        <span>Across Malaysia</span>
+                    </div>
+
+                </div>
+
+                <div class="service-highlight">
+
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#shield-check"></use>
+                    </svg>
+
+                    <div>
+                        <strong>Warranty Support</strong>
+                        <span>Shop with confidence</span>
+                    </div>
+
+                </div>
+
+                <div class="service-highlight">
+
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#wrench"></use>
+                    </svg>
+
+                    <div>
+                        <strong>Custom PC Assembly</strong>
+                        <span>Built around your needs</span>
+                    </div>
+
+                </div>
+
+                <div class="service-highlight">
+
+                    <svg class="icon" aria-hidden="true">
+                        <use href="assets/icons/icons.svg#headset"></use>
+                    </svg>
+
+                    <div>
+                        <strong>Expert Assistance</strong>
+                        <span>Here to help you</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03 — SHOP BY CATEGORY -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Find Your Next Upgrade
+                        </span>
+
+                        <h2>Shop by Category</h2>
+
+                        <p>
+                            Everything you need for your next gaming experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- GAMING PCS -->
+
+                    <a href="gaming-pcs.html"
+                       class="category-card">
+
+                        <img
+                            src="assets/images/categories/category-gaming-pcs.jpg"
+                            alt="Gaming desktop computer with RGB lighting"
+                            loading="lazy"
+                        >
+
+                        <div class="category-content">
+
+                            <span class="eyebrow">
+                                Ready to Play
+                            </span>
+
+                            <h3>Gaming PCs</h3>
+
+                            <p>
+                                Powerful prebuilt systems for every budget.
+                            </p>
+
+                            <span class="flex gap-sm">
+
+                                Explore Gaming PCs
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- COMPONENTS -->
+
+                    <a href="components.html"
+                       class="category-card">
+
+                        <img
+                            src="assets/images/categories/category-components.jpg"
+                            alt="Collection of computer hardware components"
+                            loading="lazy"
+                        >
+
+                        <div class="category-content">
+
+                            <span class="eyebrow">
+                                Build Something Powerful
+                            </span>
+
+                            <h3>PC Components</h3>
+
+                            <p>
+                                Premium hardware for your next custom build.
+                            </p>
+
+                            <span class="flex gap-sm">
+
+                                Explore Components
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- PERIPHERALS -->
+
+                    <a href="peripherals.html"
+                       class="category-card">
+
+                        <img
+                            src="assets/images/categories/category-peripherals.jpg"
+                            alt="Collection of colourful gaming accessories"
+                            loading="lazy"
+                        >
+
+                        <div class="category-content">
+
+                            <span class="eyebrow">
+                                Complete Your Setup
+                            </span>
+
+                            <h3>Gaming Peripherals</h3>
+
+                            <p>
+                                Precision, comfort and personality.
+                            </p>
+
+                            <span class="flex gap-sm">
+
+                                Explore Peripherals
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04 — FEATURED GAMING PCS -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            The Astrix Collection
+                        </span>
+
+                        <h2>Featured Gaming PCs</h2>
+
+                        <p>
+                            Discover selected systems from our gaming PC lineup.
+                        </p>
+
+                    </div>
+
+                    <a href="gaming-pcs.html"
+                       class="btn btn-outline">
+
+                        View All Gaming PCs
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+                            <use href="assets/icons/icons.svg#arrow-right"></use>
+                        </svg>
+
+                    </a>
+
+                </div>
+
+                <div class="product-grid"
+                     id="featured-products">
+
+                    <div class="loading-state"
+                         style="grid-column: 1 / -1;"
+                         role="status">
+
+                        <div class="spinner"
+                             aria-hidden="true"></div>
+
+                        <span>Loading gaming PCs...</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05 — CUSTOM PC BUILDER PROMOTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="promo-banner"
+                     style="background-image: url('assets/images/hero/promo-pc-builder.jpg');">
+
+                    <div class="promo-content">
+
+                        <span class="eyebrow">
+                            Astrix Custom PC Builder
+                        </span>
+
+                        <h2>
+                            Built by You.
+                            <span class="text-primary">
+                                Powered by Astrix.
+                            </span>
+                        </h2>
+
+                        <p>
+                            Take control of your next build. Select your
+                            processor, graphics card, memory, storage
+                            and more with our interactive PC builder.
+                        </p>
+
+                        <a href="pc-builder.html"
+                           class="btn btn-primary btn-lg">
+
+                            Start Your Build
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 06 — BUDGET PC FINDER -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="promo-banner"
+                     style="background-image: url('assets/images/hero/promo-pc-finder.jpg');">
+
+                    <div class="promo-content">
+
+                        <span class="eyebrow">
+                            Find Your Perfect Match
+                        </span>
+
+                        <h2>
+                            Your Budget.
+                            <span class="text-primary">
+                                Your Next Upgrade.
+                            </span>
+                        </h2>
+
+                        <p>
+                            Not sure which gaming PC is right for you?
+                            Answer three simple questions and discover
+                            a system suited to your budget, needs and
+                            gaming preferences.
+                        </p>
+
+                        <a href="pc-finder.html"
+                           class="btn btn-primary btn-lg">
+
+                            Find My PC
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 07 — HARDWARE BRANDS -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Technology That Powers Your Setup
+                        </span>
+
+                        <h2>Explore Leading Brands</h2>
+
+                        <p>
+                            Discover hardware and peripherals from
+                            established technology brands.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="brand-grid">
+
+                    <a href="components.html?brand=AMD"
+                       class="brand-card">
+                        <span>AMD</span>
+                    </a>
+
+                    <a href="components.html?brand=Intel"
+                       class="brand-card">
+                        <span>intel</span>
+                    </a>
+
+                    <a href="components.html?brand=ASUS"
+                       class="brand-card">
+                        <span>ASUS</span>
+                    </a>
+
+                    <a href="components.html?brand=MSI"
+                       class="brand-card">
+                        <span>MSI</span>
+                    </a>
+
+                    <a href="components.html?brand=GIGABYTE"
+                       class="brand-card">
+                        <span>GIGABYTE</span>
+                    </a>
+
+                    <a href="components.html?brand=Corsair"
+                       class="brand-card">
+                        <span>CORSAIR</span>
+                    </a>
+
+                    <a href="components.html?brand=Kingston"
+                       class="brand-card">
+                        <span>Kingston</span>
+                    </a>
+
+                    <a href="components.html?brand=Samsung"
+                       class="brand-card">
+                        <span>SAMSUNG</span>
+                    </a>
+
+                    <a href="components.html?brand=NZXT"
+                       class="brand-card">
+                        <span>NZXT</span>
+                    </a>
+
+                    <a href="peripherals.html?brand=Razer"
+                       class="brand-card">
+                        <span>RAZER</span>
+                    </a>
+
+                    <a href="peripherals.html?brand=Logitech"
+                       class="brand-card">
+                        <span>logitech G</span>
+                    </a>
+
+                    <a href="peripherals.html?brand=AOC"
+                       class="brand-card">
+                        <span>AOC</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 08 — WHY CHOOSE ASTRIX -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="text-center"
+                     style="max-width: 700px; margin: 0 auto 36px;">
+
+                    <span class="eyebrow">
+                        The Astrix Difference
+                    </span>
+
+                    <h2>Why Choose Astrix?</h2>
+
+                    <p class="text-muted">
+                        More than just hardware. We believe every gamer
+                        deserves a computing experience that reflects
+                        their ambitions, personality and budget.
+                    </p>
+
+                </div>
+
+                <div class="grid grid-4">
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#cpu"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Performance First</h3>
+
+                        <p>
+                            Carefully selected hardware designed
+                            to meet a variety of gaming and
+                            productivity requirements.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#sliders-horizontal"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Built Around You</h3>
+
+                        <p>
+                            Personalised configurations and
+                            flexible options for different
+                            budgets, preferences and lifestyles.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#shield-check"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Reliable Support</h3>
+
+                        <p>
+                            Dedicated assistance for product
+                            enquiries, hardware upgrades and
+                            after-sales support.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#map-pin"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Proudly Sarawakian</h3>
+
+                        <p>
+                            Established in Kuching with a vision
+                            to make quality computing technology
+                            accessible throughout Malaysia.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="text-center"
+                     style="margin-top: 32px;">
+
+                    <a href="about.html"
+                       class="btn btn-outline">
+
+                        Discover Our Story
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+                            <use href="assets/icons/icons.svg#arrow-right"></use>
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SHARED FOOTER -->
+
+    <div id="site-footer"></div>
+
+
+</body>
+</html>

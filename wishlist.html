@@ -1,0 +1,1165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Save your favourite gaming PCs, hardware components and gaming peripherals to your Astrix wishlist.">
+
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>My Wishlist | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/wishlist.js" defer></script>
+
+    <style>
+
+        .wishlist-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 20px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .wishlist-toolbar-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .wishlist-toolbar select {
+            min-width: 180px;
+        }
+
+        .wishlist-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 24px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .wishlist-empty-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wishlist-empty-icon .icon {
+            width: 48px;
+            height: 48px;
+            color: #8B5CF6;
+        }
+
+        .wishlist-card-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .wishlist-card-wrapper .product-card {
+            flex: 1;
+        }
+
+        .wishlist-remove-button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+
+            .wishlist-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .wishlist-toolbar-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .wishlist-toolbar select {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .wishlist-summary {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- PAGE HERO -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    Your Personal Collection
+                </span>
+
+                <h1>
+
+                    Save Now.
+                    <span class="text-primary">
+                        Upgrade Later.
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    Keep your favourite gaming PCs,
+                    hardware components and peripherals
+                    in one place. Your next upgrade
+                    is always within reach.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    My Wishlist
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- WISHLIST SECTION -->
+
+        <section class="section"
+                 id="wishlist-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Saved For Later
+
+                        </span>
+
+                        <h2>My Wishlist</h2>
+
+                        <p>
+
+                            Your favourite products,
+                            ready whenever you are.
+
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="btn btn-outline"
+                        id="clear-wishlist"
+                        type="button"
+                        hidden>
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#trash-2"></use>
+
+                        </svg>
+
+                        Clear Wishlist
+
+                    </button>
+
+                </div>
+
+
+                <!-- LOADING STATE -->
+
+                <div
+                    class="loading-state"
+                    id="wishlist-loading"
+                    role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+
+                        Loading your saved products...
+
+                    </span>
+
+                </div>
+
+
+                <!-- ERROR STATE -->
+
+                <div id="wishlist-error"
+                     hidden>
+
+                </div>
+
+
+                <!-- EMPTY WISHLIST -->
+
+                <div id="wishlist-empty"
+                     hidden>
+
+                    <div class="feature-card text-center"
+                         style="padding: 50px 24px;">
+
+                        <div class="wishlist-empty-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#heart"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h2>Your Wishlist Is Empty</h2>
+
+                        <p class="text-muted"
+                           style="
+                                max-width: 560px;
+                                margin: 14px auto 24px;
+                           ">
+
+                            Found something you like?
+                            Select the heart icon on any
+                            product to save it to your
+                            personal wishlist and revisit
+                            it whenever you are ready.
+
+                        </p>
+
+                        <div class="hero-actions"
+                             style="justify-content: center;">
+
+                            <a href="gaming-pcs.html"
+                               class="btn btn-primary">
+
+                                Explore Gaming PCs
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <a href="components.html"
+                               class="btn btn-outline">
+
+                                Browse Components
+
+                            </a>
+
+                            <a href="peripherals.html"
+                               class="btn btn-outline">
+
+                                Browse Peripherals
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WISHLIST INTERFACE -->
+
+                <div id="wishlist-interface"
+                     hidden>
+
+
+                    <!-- WISHLIST TOOLBAR -->
+
+                    <div class="wishlist-toolbar">
+
+                        <div>
+
+                            <strong
+                                id="wishlist-count"
+                                aria-live="polite">
+
+                                0 saved products
+
+                            </strong>
+
+                            <p class="text-muted"
+                               style="
+                                    font-size: 13px;
+                                    margin-top: 4px;
+                               ">
+
+                                Your personal hardware collection.
+
+                            </p>
+
+                        </div>
+
+                        <div class="wishlist-toolbar-actions">
+
+                            <div class="form-group"
+                                 style="margin-bottom: 0;">
+
+                                <label for="wishlist-category">
+
+                                    Category
+
+                                </label>
+
+                                <select id="wishlist-category">
+
+                                    <option value="all">
+
+                                        All Categories
+
+                                    </option>
+
+                                    <option value="gaming-pcs">
+
+                                        Gaming PCs
+
+                                    </option>
+
+                                    <option value="components">
+
+                                        PC Components
+
+                                    </option>
+
+                                    <option value="peripherals">
+
+                                        Gaming Peripherals
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group"
+                                 style="margin-bottom: 0;">
+
+                                <label for="wishlist-sort">
+
+                                    Sort By
+
+                                </label>
+
+                                <select id="wishlist-sort">
+
+                                    <option value="recent">
+
+                                        Recently Added
+
+                                    </option>
+
+                                    <option value="price-low">
+
+                                        Price: Low to High
+
+                                    </option>
+
+                                    <option value="price-high">
+
+                                        Price: High to Low
+
+                                    </option>
+
+                                    <option value="name-asc">
+
+                                        Name: A to Z
+
+                                    </option>
+
+                                    <option value="name-desc">
+
+                                        Name: Z to A
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WISHLIST STATUS MESSAGE -->
+
+                    <div
+                        class="alert alert-info"
+                        id="wishlist-status"
+                        role="status"
+                        style="margin-bottom: 20px;"
+                        hidden>
+
+                    </div>
+
+
+                    <!-- FILTERED RESULTS COUNT -->
+
+                    <p class="text-muted"
+                       id="wishlist-result-count"
+                       aria-live="polite"
+                       style="
+                            font-size: 13px;
+                            margin-bottom: 16px;
+                       ">
+
+                        Showing all saved products
+
+                    </p>
+
+
+                    <!-- DYNAMIC PRODUCT GRID -->
+
+                    <div
+                        class="product-grid"
+                        id="wishlist-grid">
+
+                    </div>
+
+
+                    <!-- NO MATCHING PRODUCTS -->
+
+                    <div id="wishlist-no-results"
+                         hidden>
+
+                        <div class="feature-card text-center"
+                             style="padding: 40px 24px;">
+
+                            <svg
+                                class="icon text-primary"
+                                aria-hidden="true"
+                                style="
+                                    width: 48px;
+                                    height: 48px;
+                                    margin-bottom: 16px;
+                                ">
+
+                                <use href="assets/icons/icons.svg#search"></use>
+
+                            </svg>
+
+                            <h3>No Matching Products</h3>
+
+                            <p class="text-muted"
+                               style="margin: 12px 0 20px;">
+
+                                You have no saved products
+                                in the selected category.
+
+                            </p>
+
+                            <button
+                                class="btn btn-outline"
+                                id="reset-wishlist-filters"
+                                type="button">
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#rotate-ccw"></use>
+
+                                </svg>
+
+                                Show All Products
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WISHLIST SUMMARY -->
+
+                    <div class="wishlist-summary">
+
+                        <div>
+
+                            <span class="eyebrow">
+
+                                Your Saved Collection
+
+                            </span>
+
+                            <h3>Total Wishlist Value</h3>
+
+                            <strong
+                                class="product-price"
+                                id="wishlist-total"
+                                aria-live="polite"
+                                style="
+                                    display: block;
+                                    font-size: 30px;
+                                    margin-top: 8px;
+                                ">
+
+                                RM0.00
+
+                            </strong>
+
+                            <p class="text-muted"
+                               id="wishlist-availability"
+                               style="
+                                    font-size: 13px;
+                                    margin-top: 8px;
+                               ">
+
+                                0 products available
+
+                            </p>
+
+                            <p class="text-muted"
+                               style="
+                                    font-size: 12px;
+                                    margin-top: 6px;
+                               ">
+
+                                Includes all saved products.
+                                Delivery fees are not included.
+
+                            </p>
+
+                        </div>
+
+                        <div class="hero-actions">
+
+                            <button
+                                class="btn btn-primary"
+                                id="wishlist-add-all"
+                                type="button"
+                                disabled>
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#shopping-cart"></use>
+
+                                </svg>
+
+                                Add Available Items to Cart
+
+                            </button>
+
+                            <a href="cart.html"
+                               class="btn btn-outline">
+
+                                View Cart
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WISHLIST INFORMATION -->
+
+                    <div class="alert alert-info"
+                         style="margin-top: 24px;">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#info"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>
+
+                                About Your Wishlist
+
+                            </strong>
+
+                            <p style="margin-top: 8px;">
+
+                                Your wishlist is saved locally
+                                in your current browser.
+                                No account is required.
+                                Saved products remain in your
+                                wishlist until you remove them
+                                or clear your browser's website data.
+
+                                Saving a product does not reserve
+                                stock or guarantee its price.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTINUE SHOPPING -->
+
+                    <div class="hero-actions"
+                         style="margin-top: 28px;">
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-outline">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-left"></use>
+
+                            </svg>
+
+                            Continue Shopping
+
+                        </a>
+
+                        <a href="compare.html"
+                           class="btn btn-secondary">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-left-right"></use>
+
+                            </svg>
+
+                            Compare Products
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WISHLIST BENEFITS -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Plan Your Next Upgrade
+
+                        </span>
+
+                        <h2>Make Every Upgrade Count</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- SAVE PRODUCTS -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#heart"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Save Your Favourites</h3>
+
+                        <p>
+
+                            Keep track of the hardware
+                            and accessories you are
+                            interested in without having
+                            to search for them again.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- COMPARE PRODUCTS -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-left-right"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Compare Before You Buy</h3>
+
+                        <p>
+
+                            Evaluate specifications
+                            and prices of similar products
+                            to make a more informed
+                            purchasing decision.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- SHOP WHEN READY -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shopping-cart"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Shop When You Are Ready</h3>
+
+                        <p>
+
+                            Add your saved products
+                            to the shopping cart whenever
+                            you are ready to complete
+                            your next upgrade.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPLORE MORE PRODUCTS -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Discover Your Next Favourite
+
+                        </span>
+
+                        <h2>Explore More From Astrix</h2>
+
+                        <p>
+
+                            Discover 95 products across
+                            our gaming PC, hardware and
+                            peripheral collections.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- GAMING PCS -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/categories/category-gaming-pcs.jpg"
+                            alt="RGB gaming desktop computer"
+                            loading="lazy"
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: cover;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+
+                            15 Configurations
+
+                        </span>
+
+                        <h3>Gaming PCs</h3>
+
+                        <p>
+
+                            From accessible entry-level
+                            systems to enthusiast-grade
+                            gaming machines.
+
+                        </p>
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 20px;">
+
+                            Explore Gaming PCs
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- PC COMPONENTS -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/categories/category-components.jpg"
+                            alt="Collection of computer hardware components"
+                            loading="lazy"
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: cover;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+
+                            56 Products
+
+                        </span>
+
+                        <h3>PC Components</h3>
+
+                        <p>
+
+                            Discover essential hardware
+                            for your next custom build
+                            or performance upgrade.
+
+                        </p>
+
+                        <a href="components.html"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 20px;">
+
+                            Explore Components
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- GAMING PERIPHERALS -->
+
+                    <article class="feature-card">
+
+                        <img
+                            src="assets/images/categories/category-peripherals.jpg"
+                            alt="Gaming peripherals and accessories"
+                            loading="lazy"
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: cover;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+
+                            24 Products
+
+                        </span>
+
+                        <h3>Gaming Peripherals</h3>
+
+                        <p>
+
+                            Complete your setup with
+                            monitors, keyboards, mice,
+                            headsets and accessories.
+
+                        </p>
+
+                        <a href="peripherals.html"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 20px;">
+
+                            Explore Peripherals
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM PC BUILDER PROMOTION -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="promo-banner"
+                     style="background-image: url('assets/images/hero/promo-pc-builder.jpg');">
+
+                    <div class="promo-content">
+
+                        <span class="eyebrow">
+
+                            Bring Your Dream Setup to Life
+
+                        </span>
+
+                        <h2>
+
+                            Your Dream PC.
+                            <span class="text-primary">
+
+                                Your Way.
+
+                            </span>
+
+                        </h2>
+
+                        <p>
+
+                            Turn your hardware interests
+                            into a personalised gaming PC.
+                            Select your components, review
+                            compatibility and create a
+                            configuration that reflects
+                            your individual style.
+
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="pc-builder.html"
+                               class="btn btn-primary">
+
+                                Build Your PC
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <a href="pc-finder.html"
+                               class="btn btn-outline">
+
+                                Find My PC
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER ASSISTANCE -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="text-center"
+                     style="
+                        max-width: 760px;
+                        margin: 0 auto;
+                     ">
+
+                    <span class="eyebrow">
+
+                        We Are Here To Help
+
+                    </span>
+
+                    <h2>Need Help Planning Your Upgrade?</h2>
+
+                    <p class="text-muted">
+
+                        Explore our support services
+                        for hardware recommendations,
+                        product information and
+                        custom PC consultation.
+
+                    </p>
+
+                    <div class="hero-actions"
+                         style="
+                            justify-content: center;
+                            margin-top: 24px;
+                         ">
+
+                        <a href="support.html"
+                           class="btn btn-primary">
+
+                            Customer Support
+
+                        </a>
+
+                        <a href="contact.html"
+                           class="btn btn-outline">
+
+                            Contact Our Team
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

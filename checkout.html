@@ -1,0 +1,1839 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Complete your simulated Astrix order with nationwide Malaysian delivery.">
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Checkout | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+
+    <style>
+
+        .checkout-progress {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .checkout-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #A1A1B5;
+            font-size: 14px;
+        }
+
+        .checkout-step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #454552;
+            border-radius: 50%;
+            background: #191922;
+            font-weight: 700;
+        }
+
+        .checkout-step.completed {
+            color: #C4B5FD;
+        }
+
+        .checkout-step.completed .checkout-step-number {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: #8B5CF6;
+        }
+
+        .checkout-step.active {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .checkout-step.active .checkout-step-number {
+            background: #6D28D9;
+            border-color: #8B5CF6;
+            color: #FFFFFF;
+        }
+
+        .checkout-step-line {
+            width: 65px;
+            height: 1px;
+            background: #454552;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 380px;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .checkout-card {
+            padding: 28px;
+            margin-bottom: 24px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+        }
+
+        .checkout-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .checkout-card-heading h2 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .checkout-card-heading .icon {
+            color: #C4B5FD;
+            width: 26px;
+            height: 26px;
+        }
+
+        .checkout-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .checkout-form-grid .form-group {
+            margin-bottom: 0;
+        }
+
+        .checkout-full-width {
+            grid-column: 1 / -1;
+        }
+
+        .checkout-required {
+            color: #F87171;
+        }
+
+        .checkout-form-grid input,
+        .checkout-form-grid select {
+            width: 100%;
+            min-height: 46px;
+        }
+
+        .checkout-field-note {
+            display: block;
+            color: #A1A1B5;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .checkout-field-error {
+            display: block;
+            color: #F87171;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .checkout-form-grid [aria-invalid="true"] {
+            border-color: #F87171;
+        }
+
+        .checkout-delivery-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            border: 1px solid #8B5CF6;
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.06);
+        }
+
+        .checkout-delivery-option > .icon {
+            color: #C4B5FD;
+            width: 28px;
+            height: 28px;
+        }
+
+        .checkout-delivery-details {
+            flex: 1;
+        }
+
+        .checkout-delivery-details p {
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .checkout-delivery-price {
+            color: #C4B5FD;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .checkout-payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .checkout-payment-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            border: 1px solid #454552;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s,
+                        background 0.2s;
+        }
+
+        .checkout-payment-option:hover {
+            border-color: #8B5CF6;
+        }
+
+        .checkout-payment-option:has(input:checked) {
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.08);
+        }
+
+        .checkout-payment-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #8B5CF6;
+            flex-shrink: 0;
+        }
+
+        .checkout-payment-option > .icon {
+            width: 28px;
+            height: 28px;
+            color: #C4B5FD;
+        }
+
+        .checkout-payment-option strong {
+            display: block;
+            font-size: 15px;
+        }
+
+        .checkout-payment-option small {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #A1A1B5;
+        }
+
+        .checkout-summary {
+            position: sticky;
+            top: 120px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .checkout-summary h2 {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .checkout-summary-items {
+            max-height: 390px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .checkout-summary-item {
+            display: grid;
+            grid-template-columns: 65px minmax(0, 1fr);
+            gap: 14px;
+            padding: 16px 0;
+            border-bottom: 1px solid #30303E;
+        }
+
+        .checkout-summary-item img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .checkout-summary-item h3 {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .checkout-summary-item p {
+            font-size: 12px;
+            color: #A1A1B5;
+        }
+
+        .checkout-summary-item strong {
+            display: block;
+            font-size: 14px;
+            color: #C4B5FD;
+            margin-top: 6px;
+        }
+
+        .checkout-summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 14px;
+            margin: 18px 0;
+        }
+
+        .checkout-summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-top: 1px solid #30303E;
+            padding-top: 22px;
+            margin-top: 22px;
+        }
+
+        .checkout-summary-total strong {
+            font-size: 27px;
+            color: #C4B5FD;
+        }
+
+        .checkout-acknowledgement {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            line-height: 1.8;
+            cursor: pointer;
+        }
+
+        .checkout-acknowledgement input {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: #8B5CF6;
+            flex-shrink: 0;
+        }
+
+        .checkout-security-note {
+            text-align: center;
+            color: #A1A1B5;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 16px;
+        }
+
+        .checkout-empty-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        .checkout-empty-icon .icon {
+            width: 46px;
+            height: 46px;
+            color: #8B5CF6;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1024px) {
+
+            .checkout-layout {
+                grid-template-columns: minmax(0, 1fr) 320px;
+                gap: 20px;
+            }
+
+            .checkout-card,
+            .checkout-summary {
+                padding: 22px;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-summary {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .checkout-progress {
+                gap: 10px;
+            }
+
+            .checkout-step {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+                font-size: 11px;
+            }
+
+            .checkout-step-line {
+                width: 24px;
+                align-self: flex-start;
+                margin-top: 19px;
+            }
+
+            .checkout-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-card,
+            .checkout-summary {
+                padding: 18px;
+            }
+
+            .checkout-payment-option {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .checkout-delivery-option {
+                flex-wrap: wrap;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- PAGE HERO -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    Your Upgrade Is Almost Complete
+                </span>
+
+                <h1>
+
+                    Complete Your
+                    <span class="text-primary">
+                        Order.
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    Enter your delivery information,
+                    review your selected hardware and
+                    complete your simulated Astrix order.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <a href="cart.html">Shopping Cart</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    Checkout
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- CHECKOUT PROGRESS -->
+
+        <div class="container">
+
+            <nav class="checkout-progress"
+                 aria-label="Checkout progress">
+
+                <a href="cart.html"
+                   class="checkout-step completed">
+
+                    <span class="checkout-step-number">
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#check-circle"></use>
+
+                        </svg>
+
+                    </span>
+
+                    Shopping Cart
+
+                </a>
+
+                <span class="checkout-step-line"
+                      aria-hidden="true"></span>
+
+                <div class="checkout-step active"
+                     aria-current="step">
+
+                    <span class="checkout-step-number">
+                        2
+                    </span>
+
+                    Checkout
+
+                </div>
+
+                <span class="checkout-step-line"
+                      aria-hidden="true"></span>
+
+                <div class="checkout-step">
+
+                    <span class="checkout-step-number">
+                        3
+                    </span>
+
+                    Confirmation
+
+                </div>
+
+            </nav>
+
+        </div>
+
+
+        <!-- CHECKOUT SECTION -->
+
+        <section class="section"
+                 id="checkout-section">
+
+            <div class="container">
+
+
+                <!-- ACADEMIC DEMONSTRATION NOTICE -->
+
+                <div class="alert alert-info"
+                     style="margin-bottom: 28px;">
+
+                    <svg class="icon"
+                         aria-hidden="true">
+
+                        <use href="assets/icons/icons.svg#info"></use>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>
+
+                            Academic Demonstration Only
+
+                        </strong>
+
+                        <p style="margin-top: 8px;">
+
+                            Astrix is a fictional retailer.
+                            This checkout is a simulation.
+
+                            Please use fictional contact
+                            and delivery information.
+
+                            No real payment information
+                            is required, and no actual
+                            purchases or deliveries will occur.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOADING STATE -->
+
+                <div class="loading-state"
+                     id="checkout-loading"
+                     role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+
+                        Preparing your checkout...
+
+                    </span>
+
+                </div>
+
+
+                <!-- ERROR STATE -->
+
+                <div id="checkout-error"
+                     hidden>
+
+                </div>
+
+
+                <!-- EMPTY CART STATE -->
+
+                <div id="checkout-empty"
+                     hidden>
+
+                    <div class="feature-card text-center"
+                         style="padding: 50px 24px;">
+
+                        <div class="checkout-empty-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shopping-cart"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h2>Your Shopping Cart Is Empty</h2>
+
+                        <p class="text-muted"
+                           style="margin: 16px 0 24px;">
+
+                            Add products to your shopping
+                            cart before proceeding to checkout.
+
+                        </p>
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-primary">
+
+                            Explore Gaming PCs
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHECKOUT INTERFACE -->
+
+                <div id="checkout-interface"
+                     hidden>
+
+
+                    <!-- CHECKOUT STATUS -->
+
+                    <div class="alert alert-danger"
+                         id="checkout-status"
+                         role="alert"
+                         tabindex="-1"
+                         style="margin-bottom: 24px;"
+                         hidden>
+
+                    </div>
+
+
+                    <!-- CHECKOUT FORM -->
+
+                    <form id="checkout-form"
+                          autocomplete="off"
+                          novalidate>
+
+                        <div class="checkout-layout">
+
+
+                            <!-- LEFT COLUMN -->
+
+                            <div>
+
+
+                                <!-- CONTACT INFORMATION -->
+
+                                <section class="checkout-card"
+                                         aria-labelledby="contact-heading">
+
+                                    <div class="checkout-card-heading">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#mail"></use>
+
+                                        </svg>
+
+                                        <h2 id="contact-heading">
+
+                                            Contact Information
+
+                                        </h2>
+
+                                    </div>
+
+                                    <p class="text-muted"
+                                       style="margin-bottom: 24px;">
+
+                                        Enter fictional contact
+                                        details for this demonstration.
+
+                                        Fields marked with an
+                                        asterisk are required.
+
+                                    </p>
+
+                                    <div class="checkout-form-grid">
+
+
+                                        <!-- FULL NAME -->
+
+                                        <div class="form-group checkout-full-width">
+
+                                            <label for="full-name">
+
+                                                Full Name
+
+                                                <span class="checkout-required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="full-name"
+                                                name="fullName"
+                                                placeholder="e.g. Alex Tan"
+                                                minlength="2"
+                                                maxlength="100"
+                                                aria-describedby="full-name-error"
+                                                required
+                                            >
+
+                                            <span
+                                                class="checkout-field-error"
+                                                id="full-name-error"
+                                                hidden>
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- EMAIL ADDRESS -->
+
+                                        <div class="form-group">
+
+                                            <label for="email">
+
+                                                Email Address
+
+                                                <span class="checkout-required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="email"
+                                                id="email"
+                                                name="email"
+                                                placeholder="alex@example.com"
+                                                maxlength="150"
+                                                aria-describedby="email-error"
+                                                required
+                                            >
+
+                                            <span
+                                                class="checkout-field-error"
+                                                id="email-error"
+                                                hidden>
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- PHONE NUMBER -->
+
+                                        <div class="form-group">
+
+                                            <label for="phone">
+
+                                                Phone Number
+
+                                                <span class="checkout-required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="tel"
+                                                id="phone"
+                                                name="phone"
+                                                placeholder="e.g. 0100000000"
+                                                maxlength="20"
+                                                aria-describedby="phone-error"
+                                                required
+                                            >
+
+                                            <span
+                                                class="checkout-field-error"
+                                                id="phone-error"
+                                                hidden>
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </section>
+
+
+                                <!-- DELIVERY ADDRESS -->
+
+                                <section class="checkout-card"
+                                         aria-labelledby="address-heading">
+
+                                    <div class="checkout-card-heading">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#map-pin"></use>
+
+                                        </svg>
+
+                                        <h2 id="address-heading">
+
+                                            Delivery Address
+
+                                        </h2>
+
+                                    </div>
+
+                                    <div class="checkout-form-grid">
+
+
+                                        <!-- COUNTRY -->
+
+                                        <div class="form-group checkout-full-width">
+
+                                            <label for="country">
+
+                                                Country
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="country"
+                                                name="country"
+                                                value="Malaysia"
+                                                readonly
+                                            >
+
+                                            <small class="checkout-field-note">
+
+                                                Delivery is available
+                                                within Malaysia only
+                                                in this simulation.
+
+                                            </small>
+
+                                        </div>
+
+
+                                        <!-- STREET ADDRESS -->
+
+                                        <div class="form-group checkout-full-width">
+
+                                            <label for="address-line-1">
+
+                                                Street Address
+
+                                                <span class="checkout-required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="address-line-1"
+                                                name="addressLine1"
+                                                placeholder="e.g. Lot 123, Jalan Contoh"
+                                                maxlength="200"
+                                                aria-describedby="address-line-1-error"
+                                                required
+                                            >
+
+                                            <span
+                                                class="checkout-field-error"
+                                                id="address-line-1-error"
+                                                hidden>
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- OPTIONAL ADDRESS -->
+
+                                        <div class="form-group checkout-full-width">
+
+                                            <label for="address-line-2">
+
+                                                Apartment, Unit or Building
+
+                                                <span class="text-muted">
+
+                                                    (Optional)
+
+                                                </span>
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="address-line-2"
+                                                name="addressLine2"
+                                                placeholder="Apartment, floor or unit number"
+                                                maxlength="150"
+                                            >
+
+                                        </div>
+
+
+                                        <!-- POSTCODE -->
+
+                                        <div class="form-group">
+
+                                            <label for="postcode">
+
+                                                Postcode
+
+                                                <span class="checkout-required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="postcode"
+                                                name="postcode"
+                                                inputmode="numeric"
+                                                pattern="[0-9]{5}"
+                                                maxlength="5"
+                                                placeholder="93000"
+                                                aria-describedby="postcode-error"
+                                                required
+                                            >
+
+                                            <span
+                                                class="checkout-field-error"
+                                                id="postcode-error"
+                                                hidden>
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- CITY -->
+
+                                        <div class="form-group">
+
+                                            <label for="city">
+
+                                                City / Town
+
+                                                <span class="checkout-required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="city"
+                                                name="city"
+                                                placeholder="e.g. Kuching"
+                                                maxlength="100"
+                                                aria-describedby="city-error"
+                                                required
+                                            >
+
+                                            <span
+                                                class="checkout-field-error"
+                                                id="city-error"
+                                                hidden>
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- STATE -->
+
+                                        <div class="form-group checkout-full-width">
+
+                                            <label for="state">
+
+                                                State / Federal Territory
+
+                                                <span class="checkout-required">*</span>
+
+                                            </label>
+
+                                            <select
+                                                id="state"
+                                                name="state"
+                                                aria-describedby="state-error"
+                                                required>
+
+                                                <option value="">
+
+                                                    Select your state
+
+                                                </option>
+
+                                                <optgroup label="East Malaysia">
+
+                                                    <option value="Sarawak">
+
+                                                        Sarawak
+
+                                                    </option>
+
+                                                    <option value="Sabah">
+
+                                                        Sabah
+
+                                                    </option>
+
+                                                    <option value="Labuan">
+
+                                                        Labuan
+
+                                                    </option>
+
+                                                </optgroup>
+
+                                                <optgroup label="Peninsular Malaysia">
+
+                                                    <option value="Johor">Johor</option>
+
+                                                    <option value="Kedah">Kedah</option>
+
+                                                    <option value="Kelantan">Kelantan</option>
+
+                                                    <option value="Kuala Lumpur">Kuala Lumpur</option>
+
+                                                    <option value="Melaka">Melaka</option>
+
+                                                    <option value="Negeri Sembilan">Negeri Sembilan</option>
+
+                                                    <option value="Pahang">Pahang</option>
+
+                                                    <option value="Penang">Penang</option>
+
+                                                    <option value="Perak">Perak</option>
+
+                                                    <option value="Perlis">Perlis</option>
+
+                                                    <option value="Putrajaya">Putrajaya</option>
+
+                                                    <option value="Selangor">Selangor</option>
+
+                                                    <option value="Terengganu">Terengganu</option>
+
+                                                </optgroup>
+
+                                            </select>
+
+                                            <span
+                                                class="checkout-field-error"
+                                                id="state-error"
+                                                hidden>
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </section>
+
+
+                                <!-- DELIVERY METHOD -->
+
+                                <section class="checkout-card"
+                                         aria-labelledby="delivery-heading">
+
+                                    <div class="checkout-card-heading">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#truck"></use>
+
+                                        </svg>
+
+                                        <h2 id="delivery-heading">
+
+                                            Delivery Method
+
+                                        </h2>
+
+                                    </div>
+
+                                    <div class="checkout-delivery-option">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#package-check"></use>
+
+                                        </svg>
+
+                                        <div class="checkout-delivery-details">
+
+                                            <strong>
+
+                                                Standard Delivery
+
+                                            </strong>
+
+                                            <p class="text-muted"
+                                               id="delivery-region">
+
+                                                Select your delivery state.
+
+                                            </p>
+
+                                            <p id="delivery-estimate"
+                                               aria-live="polite">
+
+                                                Estimated delivery will
+                                                be displayed here.
+
+                                            </p>
+
+                                        </div>
+
+                                        <strong
+                                            class="checkout-delivery-price"
+                                            id="delivery-price">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="alert alert-info"
+                                         style="margin-top: 20px;">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#info"></use>
+
+                                        </svg>
+
+                                        <div>
+
+                                            <strong>
+
+                                                Standard Delivery Rates
+
+                                            </strong>
+
+                                            <p style="margin-top: 8px;">
+
+                                                Sarawak: RM30.00
+                                                (3–7 working days).
+
+                                            </p>
+
+                                            <p>
+
+                                                Sabah &amp; Labuan: RM50.00
+                                                (5–10 working days).
+
+                                            </p>
+
+                                            <p>
+
+                                                Peninsular Malaysia: RM80.00
+                                                (5–10 working days).
+
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </section>
+
+
+                                <!-- PAYMENT METHOD -->
+
+                                <section class="checkout-card"
+                                         aria-labelledby="payment-heading">
+
+                                    <div class="checkout-card-heading">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#credit-card"></use>
+
+                                        </svg>
+
+                                        <h2 id="payment-heading">
+
+                                            Payment Method
+
+                                        </h2>
+
+                                    </div>
+
+                                    <p class="text-muted"
+                                       style="margin-bottom: 20px;">
+
+                                        Choose a simulated payment method.
+                                        No payment credentials will
+                                        be collected.
+
+                                    </p>
+
+                                    <fieldset style="
+                                        border: 0;
+                                        padding: 0;
+                                        margin: 0;
+                                        min-width: 0;
+                                    ">
+
+                                        <legend style="margin-bottom: 14px;">
+
+                                            Select Payment Method
+
+                                            <span class="checkout-required">*</span>
+
+                                        </legend>
+
+                                        <div class="checkout-payment-options">
+
+
+                                            <!-- FPX ONLINE BANKING -->
+
+                                            <label class="checkout-payment-option">
+
+                                                <input
+                                                    type="radio"
+                                                    name="paymentMethod"
+                                                    value="fpx"
+                                                    required
+                                                    checked
+                                                >
+
+                                                <svg class="icon"
+                                                     aria-hidden="true">
+
+                                                    <use href="assets/icons/icons.svg#credit-card"></use>
+
+                                                </svg>
+
+                                                <span>
+
+                                                    <strong>
+
+                                                        FPX Online Banking
+
+                                                    </strong>
+
+                                                    <small>
+
+                                                        Simulated Malaysian
+                                                        online banking payment.
+
+                                                    </small>
+
+                                                </span>
+
+                                            </label>
+
+
+                                            <!-- CREDIT OR DEBIT CARD -->
+
+                                            <label class="checkout-payment-option">
+
+                                                <input
+                                                    type="radio"
+                                                    name="paymentMethod"
+                                                    value="card"
+                                                >
+
+                                                <svg class="icon"
+                                                     aria-hidden="true">
+
+                                                    <use href="assets/icons/icons.svg#credit-card"></use>
+
+                                                </svg>
+
+                                                <span>
+
+                                                    <strong>
+
+                                                        Credit / Debit Card
+
+                                                    </strong>
+
+                                                    <small>
+
+                                                        Simulated card payment.
+                                                        No card details required.
+
+                                                    </small>
+
+                                                </span>
+
+                                            </label>
+
+
+                                            <!-- E-WALLET -->
+
+                                            <label class="checkout-payment-option">
+
+                                                <input
+                                                    type="radio"
+                                                    name="paymentMethod"
+                                                    value="ewallet"
+                                                >
+
+                                                <svg class="icon"
+                                                     aria-hidden="true">
+
+                                                    <use href="assets/icons/icons.svg#credit-card"></use>
+
+                                                </svg>
+
+                                                <span>
+
+                                                    <strong>
+
+                                                        E-Wallet
+
+                                                    </strong>
+
+                                                    <small>
+
+                                                        Simulated digital
+                                                        wallet payment.
+
+                                                    </small>
+
+                                                </span>
+
+                                            </label>
+
+                                        </div>
+
+                                    </fieldset>
+
+                                    <div class="alert alert-info"
+                                         style="margin-top: 20px;">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#shield-check"></use>
+
+                                        </svg>
+
+                                        <div>
+
+                                            <strong>
+
+                                                No Real Payment Required
+
+                                            </strong>
+
+                                            <p style="margin-top: 6px;">
+
+                                                Your selected payment
+                                                method is used for
+                                                demonstration purposes only.
+
+                                                You will not be redirected
+                                                to a bank or payment provider.
+
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </section>
+
+
+                                <!-- ACADEMIC ACKNOWLEDGEMENT -->
+
+                                <section class="checkout-card"
+                                         aria-labelledby="acknowledgement-heading">
+
+                                    <div class="checkout-card-heading">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+
+                                            <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                        </svg>
+
+                                        <h2 id="acknowledgement-heading">
+
+                                            Order Acknowledgement
+
+                                        </h2>
+
+                                    </div>
+
+                                    <label class="checkout-acknowledgement">
+
+                                        <input
+                                            type="checkbox"
+                                            id="academic-acknowledgement"
+                                            name="academicAcknowledgement"
+                                            aria-describedby="acknowledgement-error"
+                                            required
+                                        >
+
+                                        <span>
+
+                                            I understand that Astrix
+                                            is a fictional company
+                                            created for an academic project.
+
+                                            This order is a simulation,
+                                            no real payment will be
+                                            processed and no products
+                                            will be delivered.
+
+                                            I have used fictional
+                                            personal information.
+
+                                        </span>
+
+                                    </label>
+
+                                    <span
+                                        class="checkout-field-error"
+                                        id="acknowledgement-error"
+                                        hidden>
+
+                                    </span>
+
+                                </section>
+
+
+                                <!-- RETURN TO CART -->
+
+                                <a href="cart.html"
+                                   class="btn btn-outline">
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#arrow-left"></use>
+
+                                    </svg>
+
+                                    Return to Shopping Cart
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- RIGHT COLUMN — ORDER SUMMARY -->
+
+                            <aside class="checkout-summary"
+                                   aria-labelledby="order-summary-heading">
+
+                                <span class="eyebrow">
+
+                                    Review Your Purchase
+
+                                </span>
+
+                                <h2 id="order-summary-heading">
+
+                                    Order Summary
+
+                                </h2>
+
+
+                                <!-- DYNAMIC ORDER ITEMS -->
+
+                                <div
+                                    class="checkout-summary-items"
+                                    id="checkout-items">
+
+                                </div>
+
+
+                                <!-- TOTAL ITEMS -->
+
+                                <div class="checkout-summary-row">
+
+                                    <span class="text-muted">
+
+                                        Total Items
+
+                                    </span>
+
+                                    <strong id="checkout-item-count">
+
+                                        0
+
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- SUBTOTAL -->
+
+                                <div class="checkout-summary-row">
+
+                                    <span class="text-muted">
+
+                                        Subtotal
+
+                                    </span>
+
+                                    <strong id="checkout-subtotal">
+
+                                        RM0.00
+
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- DELIVERY CHARGES -->
+
+                                <div class="checkout-summary-row">
+
+                                    <span class="text-muted">
+
+                                        Delivery
+
+                                    </span>
+
+                                    <strong id="checkout-delivery">
+
+                                        Select state
+
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- PAYMENT METHOD SUMMARY -->
+
+                                <div class="checkout-summary-row">
+
+                                    <span class="text-muted">
+
+                                        Payment Method
+
+                                    </span>
+
+                                    <strong id="checkout-payment-label">
+
+                                        FPX Online Banking
+
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- GRAND TOTAL -->
+
+                                <div class="checkout-summary-total">
+
+                                    <div>
+
+                                        <span class="text-muted"
+                                              style="font-size: 12px;">
+
+                                            Including Delivery
+
+                                        </span>
+
+                                        <h3>Order Total</h3>
+
+                                    </div>
+
+                                    <strong
+                                        id="checkout-total"
+                                        aria-live="polite">
+
+                                        —
+
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- PLACE ORDER BUTTON -->
+
+                                <button
+                                    class="btn btn-primary btn-block"
+                                    id="place-order"
+                                    type="submit"
+                                    style="margin-top: 26px;"
+                                    disabled>
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                    </svg>
+
+                                    Place Demo Order
+
+                                </button>
+
+                                <p class="checkout-security-note">
+
+                                    No real transaction will occur.
+
+                                    Your order confirmation
+                                    will be generated locally
+                                    in your browser.
+
+                                </p>
+
+                                <div style="
+                                    border-top: 1px solid #30303E;
+                                    margin-top: 24px;
+                                    padding-top: 20px;
+                                ">
+
+                                    <a href="cart.html"
+                                       class="btn btn-outline btn-block">
+
+                                        Edit Shopping Cart
+
+                                    </a>
+
+                                </div>
+
+                            </aside>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER ASSISTANCE -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Support Throughout Your Journey
+
+                        </span>
+
+                        <h2>Need Help With Your Order?</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- DELIVERY SUPPORT -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#truck"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Delivery Information</h3>
+
+                        <p>
+
+                            Explore our simulated
+                            nationwide delivery rates
+                            and estimated delivery periods.
+
+                        </p>
+
+                        <a href="support.html"
+                           class="btn btn-outline btn-sm"
+                           style="margin-top: 18px;">
+
+                            Learn More
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- WARRANTY SUPPORT -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shield-check"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Warranty &amp; After-Sales</h3>
+
+                        <p>
+
+                            Learn about product warranty
+                            information and our proposed
+                            after-sales support services.
+
+                        </p>
+
+                        <a href="support.html"
+                           class="btn btn-outline btn-sm"
+                           style="margin-top: 18px;">
+
+                            Explore Support
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- CUSTOMER SERVICE -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#headset"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Customer Enquiries</h3>
+
+                        <p>
+
+                            Have questions about
+                            hardware, custom builds
+                            or the checkout process?
+
+                            Explore our contact page.
+
+                        </p>
+
+                        <a href="contact.html"
+                           class="btn btn-outline btn-sm"
+                           style="margin-top: 18px;">
+
+                            Contact Us
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

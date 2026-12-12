@@ -1,0 +1,2190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover the story, vision, values and leadership behind Astrix, a fictional Malaysian gaming PC and hardware retailer.">
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>About Us | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+
+    <style>
+
+        /* ABOUT HERO */
+
+        .about-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 480px;
+            padding: 90px 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(13, 13, 18, 0.98) 0%,
+                    rgba(13, 13, 18, 0.85) 40%,
+                    rgba(13, 13, 18, 0.25) 100%
+                ),
+                url("assets/images/corporate/about-hero.jpg")
+                center 55% / cover no-repeat;
+            border-bottom: 1px solid #30303E;
+        }
+
+        .about-hero-content {
+            max-width: 680px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(38px, 5.5vw, 68px);
+            line-height: 1.15;
+            margin: 20px 0;
+            letter-spacing: -2px;
+        }
+
+        .about-hero p {
+            max-width: 580px;
+            font-size: 17px;
+            line-height: 1.9;
+            color: #D4D4DF;
+        }
+
+        .about-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+
+        /* COMPANY STATISTICS */
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .about-stat {
+            padding: 38px 20px;
+            text-align: center;
+        }
+
+        .about-stat:not(:last-child) {
+            border-right: 1px solid #30303E;
+        }
+
+        .about-stat strong {
+            display: block;
+            font-family: "Sora", sans-serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: #C4B5FD;
+            margin-bottom: 10px;
+        }
+
+        .about-stat span {
+            display: block;
+            font-size: 14px;
+            color: #A1A1B5;
+        }
+
+
+        /* COMPANY STORY */
+
+        .about-split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-split-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid #30303E;
+        }
+
+        .about-split-image img {
+            display: block;
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+        }
+
+        .about-split-content h2 {
+            font-size: clamp(28px, 3.5vw, 42px);
+            line-height: 1.3;
+            margin: 16px 0 22px;
+        }
+
+        .about-split-content p {
+            color: #A1A1B5;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .about-image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 35px 24px 20px;
+            background: linear-gradient(
+                transparent,
+                rgba(13, 13, 18, 0.95)
+            );
+        }
+
+        .about-image-caption strong {
+            display: block;
+            font-size: 16px;
+            color: #FFFFFF;
+        }
+
+        .about-image-caption span {
+            font-size: 12px;
+            color: #C4B5FD;
+        }
+
+
+        /* VISION AND MISSION */
+
+        .about-purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .about-purpose-card {
+            position: relative;
+            overflow: hidden;
+            padding: 36px;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            background:
+                radial-gradient(
+                    ellipse at top right,
+                    rgba(139, 92, 246, 0.12),
+                    transparent 60%
+                ),
+                #191922;
+        }
+
+        .about-purpose-number {
+            position: absolute;
+            top: 18px;
+            right: 25px;
+            font-family: "Sora", sans-serif;
+            font-size: 75px;
+            font-weight: 800;
+            color: rgba(139, 92, 246, 0.09);
+            pointer-events: none;
+        }
+
+        .about-purpose-card h3 {
+            font-size: 26px;
+            margin: 20px 0 16px;
+        }
+
+        .about-purpose-card p {
+            position: relative;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #C5C5D3;
+        }
+
+
+        /* COMPANY TIMELINE */
+
+        .about-timeline {
+            position: relative;
+            max-width: 950px;
+            margin: 50px auto 0;
+        }
+
+        .about-timeline::before {
+            content: "";
+            position: absolute;
+            left: 105px;
+            top: 12px;
+            bottom: 30px;
+            width: 2px;
+            background: linear-gradient(
+                #8B5CF6,
+                #30303E
+            );
+        }
+
+        .about-timeline-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 55px;
+            margin-bottom: 28px;
+        }
+
+        .about-timeline-year {
+            padding-top: 24px;
+            font-family: "Sora", sans-serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: #C4B5FD;
+        }
+
+        .about-timeline-dot {
+            position: absolute;
+            top: 30px;
+            left: 98px;
+            width: 16px;
+            height: 16px;
+            border: 3px solid #8B5CF6;
+            border-radius: 50%;
+            background: #0D0D12;
+            box-shadow: 0 0 14px rgba(139, 92, 246, 0.3);
+        }
+
+        .about-timeline-content {
+            padding: 26px 30px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+        }
+
+        .about-timeline-content h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .about-timeline-content p {
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+
+        /* CORE VALUES */
+
+        .about-values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .about-value-card {
+            padding: 28px 24px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+            transition:
+                transform 0.25s,
+                border-color 0.25s;
+        }
+
+        .about-value-card:hover {
+            transform: translateY(-5px);
+            border-color: #8B5CF6;
+        }
+
+        .about-value-card h3 {
+            font-size: 18px;
+            margin: 20px 0 12px;
+        }
+
+        .about-value-card p {
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        /* LEADERSHIP */
+
+        .about-leadership-intro {
+            max-width: 720px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .about-leadership-intro h2 {
+            margin: 16px 0;
+        }
+
+        .about-leadership-intro p {
+            color: #A1A1B5;
+            line-height: 1.8;
+        }
+
+        .about-ceo-row {
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-ceo-row .about-team-card {
+            width: 280px;
+        }
+
+        .about-org-connector {
+            position: relative;
+            height: 55px;
+            margin: 0 12.5%;
+        }
+
+        .about-org-connector::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 28px;
+            background: #8B5CF6;
+        }
+
+        .about-org-connector::after {
+            content: "";
+            position: absolute;
+            top: 28px;
+            left: 0;
+            right: 0;
+            height: 27px;
+            border-top: 1px solid #8B5CF6;
+            border-left: 1px solid #8B5CF6;
+            border-right: 1px solid #8B5CF6;
+        }
+
+        .about-team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .about-team-card {
+            position: relative;
+            overflow: hidden;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            text-align: center;
+            transition:
+                transform 0.25s,
+                border-color 0.25s;
+        }
+
+        .about-team-card:hover {
+            transform: translateY(-4px);
+            border-color: #8B5CF6;
+        }
+
+        .about-team-grid .about-team-card::before {
+            content: "";
+            position: absolute;
+            top: -27px;
+            left: 50%;
+            width: 1px;
+            height: 27px;
+            background: #8B5CF6;
+        }
+
+        .about-team-photo {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(139, 92, 246, 0.2),
+                    transparent 75%
+                ),
+                #15151D;
+        }
+
+        .about-team-placeholder {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-team-initials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border: 1px solid #8B5CF6;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.1);
+            font-family: "Sora", sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #C4B5FD;
+        }
+
+        .about-team-placeholder span:last-child {
+            font-size: 11px;
+            color: #A1A1B5;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .about-team-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+
+        .about-team-info {
+            padding: 24px 18px;
+        }
+
+        .about-team-role {
+            display: inline-block;
+            padding: 5px 12px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 5px;
+            background: rgba(139, 92, 246, 0.1);
+            color: #C4B5FD;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .about-team-info h3 {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .about-team-position {
+            color: #C4B5FD;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .about-team-description {
+            margin-top: 14px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #A1A1B5;
+        }
+
+
+        /* CUSTOMER COMMITMENT */
+
+        .about-commitment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 28px 0;
+        }
+
+        .about-commitment-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .about-commitment-item .icon {
+            color: #C4B5FD;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .about-commitment-item strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .about-commitment-item p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+
+        /* FINAL CALL TO ACTION */
+
+        .about-cta {
+            padding: 65px 30px;
+            border: 1px solid #454052;
+            border-radius: 18px;
+            text-align: center;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(139, 92, 246, 0.16),
+                    transparent 75%
+                ),
+                #191922;
+        }
+
+        .about-cta img {
+            display: block;
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 24px;
+        }
+
+        .about-cta h2 {
+            font-size: clamp(28px, 4vw, 44px);
+            margin: 16px 0;
+        }
+
+        .about-cta p {
+            max-width: 600px;
+            margin: 0 auto 28px;
+            color: #A1A1B5;
+            line-height: 1.8;
+        }
+
+        .about-cta-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1024px) {
+
+            .about-split {
+                gap: 32px;
+            }
+
+            .about-values-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about-team-grid {
+                gap: 14px;
+            }
+
+            .about-team-info {
+                padding: 20px 12px;
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .about-hero {
+                min-height: 420px;
+            }
+
+            .about-split {
+                grid-template-columns: 1fr;
+            }
+
+            .about-split-image img {
+                height: 360px;
+            }
+
+            .about-team-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .about-org-connector {
+                height: 30px;
+            }
+
+            .about-org-connector::before,
+            .about-org-connector::after {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .about-hero {
+                padding: 65px 0;
+                background-position: 65% center;
+            }
+
+            .about-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .about-hero p {
+                font-size: 15px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stat {
+                padding: 24px 16px;
+            }
+
+            .about-stat:not(:last-child) {
+                border-right: 0;
+                border-bottom: 1px solid #30303E;
+            }
+
+            .about-purpose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-purpose-card {
+                padding: 26px;
+            }
+
+            .about-split-image img {
+                height: 280px;
+            }
+
+            .about-timeline::before {
+                left: 7px;
+                top: 15px;
+            }
+
+            .about-timeline-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding-left: 32px;
+            }
+
+            .about-timeline-year {
+                padding-top: 0;
+                font-size: 21px;
+            }
+
+            .about-timeline-dot {
+                left: 0;
+                top: 6px;
+            }
+
+            .about-timeline-content {
+                padding: 20px;
+            }
+
+            .about-values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-team-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .about-team-info h3 {
+                font-size: 13px;
+            }
+
+            .about-team-position {
+                font-size: 11px;
+            }
+
+            .about-team-description {
+                font-size: 11px;
+            }
+
+            .about-team-initials {
+                width: 75px;
+                height: 75px;
+                font-size: 24px;
+            }
+
+            .about-ceo-row .about-team-card {
+                width: 240px;
+            }
+
+            .about-cta {
+                padding: 40px 20px;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .about-team-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- 01 — CORPORATE HERO -->
+
+        <section class="about-hero">
+
+            <div class="container">
+
+                <div class="about-hero-content">
+
+                    <span class="eyebrow">
+
+                        Sarawak Born. Performance Driven.
+
+                    </span>
+
+                    <h1>
+
+                        Built for Passion.
+
+                        <span class="text-primary">
+
+                            Driven by Performance.
+
+                        </span>
+
+                    </h1>
+
+                    <p>
+
+                        From a small custom PC workshop in Kuching
+                        to a nationwide gaming technology destination,
+                        Astrix represents a passion for hardware,
+                        innovation and personalised computing experiences.
+
+                    </p>
+
+                    <div class="about-hero-actions">
+
+                        <a href="#our-story"
+                           class="btn btn-primary">
+
+                            Discover Our Story
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                        <a href="#leadership"
+                           class="btn btn-outline">
+
+                            Meet Our Team
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 — BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    About Us
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- 03 — COMPANY AT A GLANCE -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="about-stats">
+
+                    <div class="about-stat">
+
+                        <strong>2018</strong>
+
+                        <span>Established in Kuching</span>
+
+                    </div>
+
+                    <div class="about-stat">
+
+                        <strong>95</strong>
+
+                        <span>Products in Our Catalogue</span>
+
+                    </div>
+
+                    <div class="about-stat">
+
+                        <strong>Malaysia</strong>
+
+                        <span>Nationwide Market Coverage</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04 — OUR STORY -->
+
+        <section class="section"
+                 id="our-story">
+
+            <div class="container">
+
+                <div class="about-split">
+
+                    <div class="about-split-image">
+
+                        <img
+                            src="assets/images/corporate/about-story.jpg"
+                            alt="A person inspecting a computer motherboard"
+                            loading="lazy"
+                        >
+
+                        <div class="about-image-caption">
+
+                            <strong>
+
+                                A Passion for Technology
+
+                            </strong>
+
+                            <span>
+
+                                Illustrative hardware workshop imagery
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="about-split-content">
+
+                        <span class="eyebrow">
+
+                            Our Story
+
+                        </span>
+
+                        <h2>
+
+                            From Local Beginnings to
+
+                            <span class="text-primary">
+
+                                Greater Possibilities.
+
+                            </span>
+
+                        </h2>
+
+                        <p>
+
+                            Astrix was established in 2018 in Kuching,
+                            Sarawak, with a simple ambition:
+                            to make high-performance computing
+                            more accessible to everyone.
+
+                        </p>
+
+                        <p>
+
+                            Beginning as a small custom PC workshop,
+                            the company focused on helping customers
+                            select suitable hardware, assemble
+                            personalised computer systems and
+                            understand the technology behind their builds.
+
+                        </p>
+
+                        <p>
+
+                            As interest in PC gaming and digital
+                            content creation continued to grow,
+                            Astrix expanded its product range
+                            to include prebuilt gaming computers,
+                            individual hardware components,
+                            monitors and gaming peripherals.
+
+                        </p>
+
+                        <p>
+
+                            Today, Astrix is envisioned as a modern
+                            Malaysian technology retailer combining
+                            hardware expertise, online shopping
+                            convenience and personalised PC
+                            configuration services.
+
+                        </p>
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-outline">
+
+                            Explore Our Products
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05 — VISION AND MISSION -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Our Purpose
+
+                        </span>
+
+                        <h2>
+
+                            What Drives Astrix
+
+                        </h2>
+
+                        <p>
+
+                            A clear direction built around technology,
+                            performance and customer satisfaction.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="about-purpose-grid">
+
+
+                    <!-- VISION -->
+
+                    <article class="about-purpose-card">
+
+                        <span class="about-purpose-number"
+                              aria-hidden="true">
+
+                            01
+
+                        </span>
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#monitor"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Our Vision</h3>
+
+                        <p>
+
+                            To become a trusted Malaysian destination
+                            for high-performance computing
+                            and gaming technology.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- MISSION -->
+
+                    <article class="about-purpose-card">
+
+                        <span class="about-purpose-number"
+                              aria-hidden="true">
+
+                            02
+
+                        </span>
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#cpu"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Our Mission</h3>
+
+                        <p>
+
+                            To deliver reliable hardware,
+                            personalised solutions and
+                            exceptional customer service.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 06 — COMPANY HISTORY -->
+
+        <section class="section"
+                 id="company-history">
+
+            <div class="container">
+
+                <div class="text-center"
+                     style="max-width: 700px; margin: 0 auto;">
+
+                    <span class="eyebrow">
+
+                        Our Journey
+
+                    </span>
+
+                    <h2 style="margin: 16px 0;">
+
+                        Milestones That Define Us
+
+                    </h2>
+
+                    <p class="text-muted">
+
+                        A journey of growth, innovation and
+                        continuous improvement since 2018.
+
+                    </p>
+
+                </div>
+
+                <div class="about-timeline">
+
+
+                    <!-- 2018 -->
+
+                    <article class="about-timeline-item">
+
+                        <div class="about-timeline-year">
+
+                            2018
+
+                        </div>
+
+                        <div class="about-timeline-dot"
+                             aria-hidden="true"></div>
+
+                        <div class="about-timeline-content">
+
+                            <h3>The Beginning</h3>
+
+                            <p>
+
+                                Astrix was founded in Kuching,
+                                Sarawak, as a small custom PC workshop
+                                specialising in computer assembly,
+                                hardware consultation and
+                                personalised desktop configurations.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 2020 -->
+
+                    <article class="about-timeline-item">
+
+                        <div class="about-timeline-year">
+
+                            2020
+
+                        </div>
+
+                        <div class="about-timeline-dot"
+                             aria-hidden="true"></div>
+
+                        <div class="about-timeline-content">
+
+                            <h3>Retail Expansion</h3>
+
+                            <p>
+
+                                The company expanded its retail
+                                operations and introduced a broader
+                                selection of computer components,
+                                prebuilt gaming PCs and
+                                gaming peripherals.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 2022 -->
+
+                    <article class="about-timeline-item">
+
+                        <div class="about-timeline-year">
+
+                            2022
+
+                        </div>
+
+                        <div class="about-timeline-dot"
+                             aria-hidden="true"></div>
+
+                        <div class="about-timeline-content">
+
+                            <h3>Connecting Malaysia</h3>
+
+                            <p>
+
+                                Astrix extended its business
+                                concept to nationwide online
+                                retail and delivery, making
+                                its hardware catalogue accessible
+                                to customers across East and
+                                Peninsular Malaysia.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 2024 -->
+
+                    <article class="about-timeline-item">
+
+                        <div class="about-timeline-year">
+
+                            2024
+
+                        </div>
+
+                        <div class="about-timeline-dot"
+                             aria-hidden="true"></div>
+
+                        <div class="about-timeline-content">
+
+                            <h3>A New Level of Performance</h3>
+
+                            <p>
+
+                                Astrix introduced premium gaming
+                                systems and expanded its focus
+                                towards PC enthusiasts,
+                                competitive gamers and
+                                digital content creators.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 2026 -->
+
+                    <article class="about-timeline-item">
+
+                        <div class="about-timeline-year">
+
+                            2026
+
+                        </div>
+
+                        <div class="about-timeline-dot"
+                             aria-hidden="true"></div>
+
+                        <div class="about-timeline-content">
+
+                            <h3>The Next Generation of Astrix</h3>
+
+                            <p>
+
+                                Astrix presents a redesigned
+                                e-commerce experience featuring
+                                an interactive product catalogue,
+                                custom PC builder, budget-based
+                                PC finder, product comparison
+                                and simulated online checkout.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 07 — CORE VALUES -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            What We Believe In
+
+                        </span>
+
+                        <h2>Our Core Values</h2>
+
+                        <p>
+
+                            The principles behind our products,
+                            services and customer experience.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="about-values-grid">
+
+
+                    <!-- INTEGRITY -->
+
+                    <article class="about-value-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shield-check"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Integrity</h3>
+
+                        <p>
+
+                            We believe in honest communication,
+                            transparent product information
+                            and responsible business practices.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- PERFORMANCE -->
+
+                    <article class="about-value-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#microchip"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Performance</h3>
+
+                        <p>
+
+                            We focus on suitable hardware
+                            solutions that balance computing
+                            performance, reliability and value.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- INNOVATION -->
+
+                    <article class="about-value-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#circuit-board"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Innovation</h3>
+
+                        <p>
+
+                            We embrace emerging technologies
+                            and continuously explore better
+                            ways to improve the PC experience.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- CUSTOMER COMMITMENT -->
+
+                    <article class="about-value-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#heart"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Customer Commitment</h3>
+
+                        <p>
+
+                            We place customer needs at the
+                            centre of our approach,
+                            from product selection to
+                            after-sales assistance.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 08 — ORGANISATIONAL LEADERSHIP -->
+
+        <section class="section"
+                 id="leadership">
+
+            <div class="container">
+
+                <div class="about-leadership-intro">
+
+                    <span class="eyebrow">
+
+                        The People Behind Astrix
+
+                    </span>
+
+                    <h2>Our Leadership Team</h2>
+
+                    <p>
+
+                        Meet the team responsible for the strategic
+                        direction, business operations, financial
+                        planning, marketing and technological
+                        development of Astrix.
+
+                    </p>
+
+                </div>
+
+
+                <!-- CHIEF EXECUTIVE OFFICER -->
+
+                <div class="about-ceo-row">
+
+                    <article class="about-team-card">
+
+                        <div class="about-team-photo">
+
+                            <div class="about-team-placeholder"
+                                 aria-hidden="true">
+
+                                <span class="about-team-initials">
+
+                                    EZ
+
+                                </span>
+
+                                <span>Leadership Portrait</span>
+
+                            </div>
+
+                            <img
+                                src="assets/images/team/eirfan.jpg"
+                                alt="Eirfan Bin Abdullah Zanal"
+                                loading="lazy"
+                                onerror="this.hidden=true;"
+                            >
+
+                        </div>
+
+                        <div class="about-team-info">
+
+                            <span class="about-team-role">
+
+                                CEO
+
+                            </span>
+
+                            <h3>
+
+                                Eirfan Bin Abdullah Zanal
+
+                            </h3>
+
+                            <p class="about-team-position">
+
+                                Chief Executive Officer
+
+                            </p>
+
+                            <p class="about-team-description">
+
+                                Oversees corporate strategy,
+                                organisational leadership
+                                and the long-term direction
+                                of Astrix.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ORGANISATIONAL CONNECTOR -->
+
+                <div class="about-org-connector"
+                     aria-hidden="true"></div>
+
+
+                <!-- EXECUTIVE MANAGEMENT -->
+
+                <div class="about-team-grid">
+
+
+                    <!-- CHIEF OPERATING OFFICER -->
+
+                    <article class="about-team-card">
+
+                        <div class="about-team-photo">
+
+                            <div class="about-team-placeholder"
+                                 aria-hidden="true">
+
+                                <span class="about-team-initials">
+
+                                    FA
+
+                                </span>
+
+                                <span>Leadership Portrait</span>
+
+                            </div>
+
+                            <img
+                                src="assets/images/team/firhan.jpg"
+                                alt="Firhan Adib Bin Mohamad"
+                                loading="lazy"
+                                onerror="this.hidden=true;"
+                            >
+
+                        </div>
+
+                        <div class="about-team-info">
+
+                            <span class="about-team-role">
+
+                                COO
+
+                            </span>
+
+                            <h3>
+
+                                Firhan Adib Bin Mohamad
+
+                            </h3>
+
+                            <p class="about-team-position">
+
+                                Chief Operating Officer
+
+                            </p>
+
+                            <p class="about-team-description">
+
+                                Manages daily business operations,
+                                retail processes and
+                                customer service delivery.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CHIEF FINANCIAL OFFICER -->
+
+                    <article class="about-team-card">
+
+                        <div class="about-team-photo">
+
+                            <div class="about-team-placeholder"
+                                 aria-hidden="true">
+
+                                <span class="about-team-initials">
+
+                                    AN
+
+                                </span>
+
+                                <span>Leadership Portrait</span>
+
+                            </div>
+
+                            <img
+                                src="assets/images/team/adam.jpg"
+                                alt="Adam Najmi Bin Mohamad Ali"
+                                loading="lazy"
+                                onerror="this.hidden=true;"
+                            >
+
+                        </div>
+
+                        <div class="about-team-info">
+
+                            <span class="about-team-role">
+
+                                CFO
+
+                            </span>
+
+                            <h3>
+
+                                Adam Najmi Bin Mohamad Ali
+
+                            </h3>
+
+                            <p class="about-team-position">
+
+                                Chief Financial Officer
+
+                            </p>
+
+                            <p class="about-team-description">
+
+                                Oversees financial planning,
+                                budgeting, pricing strategies
+                                and business sustainability.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CHIEF MARKETING OFFICER -->
+
+                    <article class="about-team-card">
+
+                        <div class="about-team-photo">
+
+                            <div class="about-team-placeholder"
+                                 aria-hidden="true">
+
+                                <span class="about-team-initials">
+
+                                    NN
+
+                                </span>
+
+                                <span>Leadership Portrait</span>
+
+                            </div>
+
+                            <img
+                                src="assets/images/team/norton.jpg"
+                                alt="Norton Nickos Nereus"
+                                loading="lazy"
+                                onerror="this.hidden=true;"
+                            >
+
+                        </div>
+
+                        <div class="about-team-info">
+
+                            <span class="about-team-role">
+
+                                CMO
+
+                            </span>
+
+                            <h3>
+
+                                Norton Nickos Nereus
+
+                            </h3>
+
+                            <p class="about-team-position">
+
+                                Chief Marketing Officer
+
+                            </p>
+
+                            <p class="about-team-description">
+
+                                Leads brand development,
+                                marketing strategies,
+                                promotional campaigns
+                                and customer engagement.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CHIEF TECHNOLOGY OFFICER -->
+
+                    <article class="about-team-card">
+
+                        <div class="about-team-photo">
+
+                            <div class="about-team-placeholder"
+                                 aria-hidden="true">
+
+                                <span class="about-team-initials">
+
+                                    BD
+
+                                </span>
+
+                                <span>Leadership Portrait</span>
+
+                            </div>
+
+                            <img
+                                src="assets/images/team/bryn.jpg"
+                                alt="Bryn Nicky Donny"
+                                loading="lazy"
+                                onerror="this.hidden=true;"
+                            >
+
+                        </div>
+
+                        <div class="about-team-info">
+
+                            <span class="about-team-role">
+
+                                CTO
+
+                            </span>
+
+                            <h3>
+
+                                Bryn Nicky Donny
+
+                            </h3>
+
+                            <p class="about-team-position">
+
+                                Chief Technology Officer
+
+                            </p>
+
+                            <p class="about-team-description">
+
+                                Oversees hardware solutions,
+                                technical development,
+                                system configurations
+                                and technology innovation.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="text-muted text-center"
+                   style="
+                       font-size: 12px;
+                       margin-top: 26px;
+                   ">
+
+                    Leadership positions represent fictional
+                    corporate roles assigned to the members
+                    of this academic project.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 09 — CUSTOMER COMMITMENT -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="about-split">
+
+                    <div class="about-split-content">
+
+                        <span class="eyebrow">
+
+                            Our Commitment
+
+                        </span>
+
+                        <h2>
+
+                            More Than Just
+
+                            <span class="text-primary">
+
+                                Hardware.
+
+                            </span>
+
+                        </h2>
+
+                        <p>
+
+                            Every customer has different needs.
+                            Whether you are building your first PC,
+                            upgrading your gaming setup or creating
+                            a professional workstation, Astrix is
+                            designed to help you explore the
+                            right technology for your goals.
+
+                        </p>
+
+                        <div class="about-commitment-list">
+
+
+                            <!-- PRODUCT SELECTION -->
+
+                            <div class="about-commitment-item">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                <div>
+
+                                    <strong>
+
+                                        Diverse Hardware Selection
+
+                                    </strong>
+
+                                    <p>
+
+                                        Explore gaming PCs,
+                                        components and peripherals
+                                        across different brands,
+                                        budgets and styles.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PERSONALISED CONFIGURATIONS -->
+
+                            <div class="about-commitment-item">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                <div>
+
+                                    <strong>
+
+                                        Personalised PC Configurations
+
+                                    </strong>
+
+                                    <p>
+
+                                        Select hardware according
+                                        to your preferences using
+                                        our interactive custom PC builder.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- INFORMED DECISIONS -->
+
+                            <div class="about-commitment-item">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                <div>
+
+                                    <strong>
+
+                                        Informed Purchasing Decisions
+
+                                    </strong>
+
+                                    <p>
+
+                                        Compare specifications,
+                                        explore product information
+                                        and discover configurations
+                                        within your budget.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- NATIONWIDE SUPPORT -->
+
+                            <div class="about-commitment-item">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                <div>
+
+                                    <strong>
+
+                                        Nationwide Customer Focus
+
+                                    </strong>
+
+                                    <p>
+
+                                        A retail concept designed
+                                        to serve customers across
+                                        Sarawak, Sabah and
+                                        Peninsular Malaysia.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <a href="support.html"
+                           class="btn btn-primary">
+
+                            Discover Our Services
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                    <div class="about-split-image">
+
+                        <img
+                            src="assets/images/corporate/about-commitment.jpg"
+                            alt="Modern gaming computer setup with RGB lighting"
+                            loading="lazy"
+                        >
+
+                        <div class="about-image-caption">
+
+                            <strong>
+
+                                Technology That Matches Your Lifestyle
+
+                            </strong>
+
+                            <span>
+
+                                Illustrative gaming setup
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 10 — ACADEMIC DISCLAIMER -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="alert alert-info">
+
+                    <svg class="icon"
+                         aria-hidden="true">
+
+                        <use href="assets/icons/icons.svg#info"></use>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>
+
+                            About This Website
+
+                        </strong>
+
+                        <p style="margin-top: 10px;">
+
+                            Astrix is a fictional company developed
+                            for the IMD318 academic website project
+                            at Universiti Teknologi MARA (UiTM).
+
+                            Its company history, business operations,
+                            leadership positions, product prices,
+                            inventory and retail services are
+                            presented for educational and
+                            demonstration purposes.
+
+                        </p>
+
+                        <p style="margin-top: 10px;">
+
+                            Third-party product names, trademarks
+                            and imagery belong to their respective
+                            owners. Astrix does not claim official
+                            affiliation with the featured brands.
+
+                            No real purchases, payments or
+                            commercial transactions are conducted
+                            through this website.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 11 — FINAL CALL TO ACTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="about-cta">
+
+                    <img
+                        src="assets/logos/logo-symbol.svg"
+                        alt="Astrix logo"
+                        loading="lazy"
+                    >
+
+                    <span class="eyebrow">
+
+                        Your Next Upgrade Starts Here
+
+                    </span>
+
+                    <h2>
+
+                        Unleash Your
+
+                        <span class="text-primary">
+
+                            Performance.
+
+                        </span>
+
+                    </h2>
+
+                    <p>
+
+                        Discover your next gaming system,
+                        create a personalised PC configuration
+                        or explore the hardware that brings
+                        your ideas to life.
+
+                    </p>
+
+                    <div class="about-cta-actions">
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-primary">
+
+                            Explore Gaming PCs
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                        <a href="pc-builder.html"
+                           class="btn btn-outline">
+
+                            Build Your PC
+
+                        </a>
+
+                        <a href="contact.html"
+                           class="btn btn-outline">
+
+                            Contact Us
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

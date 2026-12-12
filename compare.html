@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Compare gaming PCs, computer components and gaming peripherals side by side with Astrix.">
+
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Compare Products | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/compare.js" defer></script>
+
+    <style>
+
+        .comparison-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            background: #191922;
+        }
+
+        .comparison-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid #30303E;
+            border-right: 1px solid #30303E;
+            text-align: left;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+        }
+
+        .comparison-table th:last-child,
+        .comparison-table td:last-child {
+            border-right: none;
+        }
+
+        .comparison-table tbody tr:last-child th,
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table th:first-child {
+            width: 190px;
+            background: #15151D;
+            position: sticky;
+            left: 0;
+            z-index: 2;
+        }
+
+        .comparison-table thead th {
+            vertical-align: top;
+        }
+
+        .comparison-table tbody th {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .comparison-table tbody td {
+            font-size: 14px;
+        }
+
+        .comparison-table tbody tr:hover td {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .comparison-table .difference-row td {
+            background: rgba(139, 92, 246, 0.08);
+        }
+
+        .comparison-product {
+            position: relative;
+            min-width: 0;
+        }
+
+        .comparison-product-image {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+
+        .comparison-product-name {
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 8px 0 12px;
+        }
+
+        .comparison-remove {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 1;
+            background: #0D0D12;
+        }
+
+        .comparison-product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .comparison-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 20px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .comparison-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .comparison-toggle input {
+            width: 18px;
+            height: 18px;
+            accent-color: #8B5CF6;
+        }
+
+        .comparison-add-panel {
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .comparison-add-panel .form-group {
+            flex: 1;
+            min-width: 220px;
+            margin-bottom: 0;
+        }
+
+        .comparison-empty-slot {
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            border: 1px dashed #454552;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .comparison-empty-slot .icon {
+            width: 40px;
+            height: 40px;
+            color: #8B5CF6;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+
+            .comparison-table {
+                min-width: 680px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 14px;
+            }
+
+            .comparison-table th:first-child {
+                width: 135px;
+            }
+
+            .comparison-product-image {
+                height: 160px;
+            }
+
+            .comparison-product-name {
+                font-size: 15px;
+            }
+
+            .comparison-add-panel {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .comparison-add-panel .form-group {
+                min-width: 0;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- PAGE HERO -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    Astrix Product Comparison
+                </span>
+
+                <h1>
+
+                    Compare Smarter.
+                    <span class="text-primary">
+                        Choose Better.
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    Explore product specifications,
+                    prices and features side by side.
+                    Discover the hardware that best
+                    suits your preferences and budget.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    Compare Products
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- PRODUCT COMPARISON -->
+
+        <section class="section"
+                 id="comparison-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Side-by-Side Comparison
+                        </span>
+
+                        <h2>Your Comparison List</h2>
+
+                        <p>
+
+                            Compare up to three products
+                            from the same product category.
+
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="btn btn-outline"
+                        id="clear-comparison"
+                        type="button"
+                        hidden>
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#trash-2"></use>
+
+                        </svg>
+
+                        Clear Comparison
+
+                    </button>
+
+                </div>
+
+
+                <!-- LOADING STATE -->
+
+                <div
+                    class="loading-state"
+                    id="compare-loading"
+                    role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+
+                        Loading comparison list...
+
+                    </span>
+
+                </div>
+
+
+                <!-- ERROR STATE -->
+
+                <div id="compare-error"
+                     hidden>
+
+                </div>
+
+
+                <!-- EMPTY COMPARISON STATE -->
+
+                <div id="compare-empty"
+                     hidden>
+
+                    <div class="feature-card text-center"
+                         style="padding: 50px 24px;">
+
+                        <div style="
+                            width: 100px;
+                            height: 100px;
+                            margin: 0 auto 24px;
+                            border-radius: 50%;
+                            background: rgba(139, 92, 246, 0.12);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        ">
+
+                            <svg
+                                class="icon text-primary"
+                                aria-hidden="true"
+                                style="width: 48px; height: 48px;">
+
+                                <use href="assets/icons/icons.svg#arrow-left-right"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h2>No Products to Compare</h2>
+
+                        <p class="text-muted"
+                           style="
+                                max-width: 560px;
+                                margin: 14px auto 24px;
+                           ">
+
+                            Your comparison list is currently empty.
+                            Browse our product catalogue and select
+                            the Compare button on products you
+                            would like to evaluate.
+
+                        </p>
+
+                        <div class="hero-actions"
+                             style="justify-content: center;">
+
+                            <a href="gaming-pcs.html"
+                               class="btn btn-primary">
+
+                                Explore Gaming PCs
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <a href="components.html"
+                               class="btn btn-outline">
+
+                                Browse Components
+
+                            </a>
+
+                            <a href="peripherals.html"
+                               class="btn btn-outline">
+
+                                Browse Peripherals
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPARISON INTERFACE -->
+
+                <div id="compare-interface"
+                     hidden>
+
+
+                    <!-- COMPARISON TOOLBAR -->
+
+                    <div class="comparison-toolbar">
+
+                        <div>
+
+                            <strong
+                                id="compare-count"
+                                aria-live="polite">
+
+                                0 of 3 products selected
+
+                            </strong>
+
+                            <p
+                                class="text-muted"
+                                id="compare-category"
+                                style="font-size: 13px; margin-top: 4px;">
+
+                                Product Category
+
+                            </p>
+
+                        </div>
+
+                        <label class="comparison-toggle">
+
+                            <input
+                                type="checkbox"
+                                id="differences-only"
+                            >
+
+                            <span>
+
+                                Show Differences Only
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- COMPARISON STATUS -->
+
+                    <div
+                        class="alert alert-info"
+                        id="compare-status"
+                        role="status"
+                        style="margin-bottom: 20px;"
+                        hidden>
+
+                    </div>
+
+
+                    <!-- MOBILE SCROLL INSTRUCTION -->
+
+                    <p class="text-muted"
+                       style="font-size: 13px; margin-bottom: 12px;">
+
+                        Scroll horizontally on smaller
+                        screens to view all products.
+
+                    </p>
+
+
+                    <!-- DYNAMIC COMPARISON TABLE -->
+
+                    <div
+                        class="comparison-scroll"
+                        role="region"
+                        aria-label="Product specification comparison"
+                        tabindex="0">
+
+                        <table
+                            class="comparison-table"
+                            id="comparison-table">
+
+                            <caption
+                                style="
+                                    position: absolute;
+                                    width: 1px;
+                                    height: 1px;
+                                    overflow: hidden;
+                                    clip-path: inset(50%);
+                                ">
+
+                                Side-by-side product
+                                specification comparison
+
+                            </caption>
+
+                            <thead id="comparison-head">
+
+                            </thead>
+
+                            <tbody id="comparison-body">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- DIFFERENCES LEGEND -->
+
+                    <div class="flex gap-sm"
+                         style="
+                            align-items: center;
+                            margin-top: 16px;
+                         ">
+
+                        <span
+                            aria-hidden="true"
+                            style="
+                                display: inline-block;
+                                width: 16px;
+                                height: 16px;
+                                border-radius: 4px;
+                                background: rgba(139, 92, 246, 0.18);
+                                border: 1px solid #8B5CF6;
+                                flex-shrink: 0;
+                            ">
+
+                        </span>
+
+                        <span class="text-muted"
+                              style="font-size: 13px;">
+
+                            Highlighted rows indicate
+                            differences between selected
+                            products, not necessarily
+                            better performance.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ADD ANOTHER PRODUCT -->
+
+                    <div
+                        class="feature-card"
+                        id="compare-add-section"
+                        style="margin-top: 28px;"
+                        hidden>
+
+                        <span class="eyebrow">
+
+                            Expand Your Comparison
+
+                        </span>
+
+                        <h3>Add Another Product</h3>
+
+                        <p class="text-muted">
+
+                            Select another product from
+                            the same category to include
+                            in your comparison.
+
+                        </p>
+
+                        <div class="comparison-add-panel">
+
+                            <div class="form-group">
+
+                                <label for="compare-product-select">
+
+                                    Select Product
+
+                                </label>
+
+                                <select id="compare-product-select">
+
+                                    <option value="">
+
+                                        Choose a product
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <button
+                                class="btn btn-primary"
+                                id="add-comparison-product"
+                                type="button"
+                                disabled>
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#plus"></use>
+
+                                </svg>
+
+                                Add to Comparison
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPARISON LIMIT MESSAGE -->
+
+                    <div
+                        class="alert alert-info"
+                        id="compare-limit-message"
+                        style="margin-top: 24px;"
+                        hidden>
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#info"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>
+
+                                Comparison Limit Reached
+
+                            </strong>
+
+                            <p style="margin-top: 6px;">
+
+                                You can compare a maximum
+                                of three products at a time.
+                                Remove an existing product
+                                to add another configuration.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPARISON DISCLAIMER -->
+
+                    <div class="alert alert-info"
+                         style="margin-top: 28px;">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#info"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>
+
+                                Understanding Your Comparison
+
+                            </strong>
+
+                            <p style="margin-top: 8px;">
+
+                                Product specifications and
+                                prices are provided for
+                                academic demonstration purposes.
+                                A higher price or specification
+                                does not automatically indicate
+                                better suitability for every user.
+
+                                Refer to official manufacturer
+                                documentation for verified
+                                specifications and compatibility.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPARISON NAVIGATION -->
+
+                    <div class="hero-actions"
+                         style="margin-top: 28px;">
+
+                        <a
+                            href="gaming-pcs.html"
+                            class="btn btn-outline"
+                            id="compare-continue-shopping">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-left"></use>
+
+                            </svg>
+
+                            Continue Shopping
+
+                        </a>
+
+                        <a href="cart.html"
+                           class="btn btn-primary">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shopping-cart"></use>
+
+                            </svg>
+
+                            View Shopping Cart
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW TO COMPARE -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Make Informed Decisions
+
+                        </span>
+
+                        <h2>How Product Comparison Works</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- STEP 01 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#search"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+
+                            Step 01
+
+                        </span>
+
+                        <h3>Explore Our Catalogue</h3>
+
+                        <p>
+
+                            Browse our gaming PCs,
+                            hardware components and
+                            peripherals to discover
+                            products that interest you.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- STEP 02 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-left-right"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+
+                            Step 02
+
+                        </span>
+
+                        <h3>Select Products to Compare</h3>
+
+                        <p>
+
+                            Add up to three products
+                            from the same category
+                            using the Compare button
+                            on their product cards.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- STEP 03 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#check-circle"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+
+                            Step 03
+
+                        </span>
+
+                        <h3>Choose Your Preferred Product</h3>
+
+                        <p>
+
+                            Review specifications,
+                            features and pricing to
+                            determine which product
+                            best suits your requirements.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOP BY CATEGORY -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Discover More Hardware
+
+                        </span>
+
+                        <h2>Explore Our Product Categories</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+
+                    <!-- GAMING PCS -->
+
+                    <article class="feature-card"
+                             style="overflow: hidden;">
+
+                        <img
+                            src="assets/images/categories/category-gaming-pcs.jpg"
+                            alt="Gaming desktop computer"
+                            loading="lazy"
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: cover;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+
+                            15 Configurations
+
+                        </span>
+
+                        <h3>Gaming PCs</h3>
+
+                        <p>
+
+                            Compare complete gaming
+                            systems across our five
+                            exclusive Astrix series.
+
+                        </p>
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 20px;">
+
+                            Explore Gaming PCs
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- COMPONENTS -->
+
+                    <article class="feature-card"
+                             style="overflow: hidden;">
+
+                        <img
+                            src="assets/images/categories/category-components.jpg"
+                            alt="Computer hardware components"
+                            loading="lazy"
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: cover;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+
+                            56 Products
+
+                        </span>
+
+                        <h3>PC Components</h3>
+
+                        <p>
+
+                            Compare processors,
+                            graphics cards, memory,
+                            storage and other essential
+                            computer hardware.
+
+                        </p>
+
+                        <a href="components.html"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 20px;">
+
+                            Explore Components
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- PERIPHERALS -->
+
+                    <article class="feature-card"
+                             style="overflow: hidden;">
+
+                        <img
+                            src="assets/images/categories/category-peripherals.jpg"
+                            alt="Gaming peripherals and accessories"
+                            loading="lazy"
+                            style="
+                                width: 100%;
+                                height: 220px;
+                                object-fit: cover;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                            "
+                        >
+
+                        <span class="eyebrow">
+
+                            24 Products
+
+                        </span>
+
+                        <h3>Gaming Peripherals</h3>
+
+                        <p>
+
+                            Discover and compare
+                            monitors, keyboards,
+                            gaming mice, headsets
+                            and accessories.
+
+                        </p>
+
+                        <a href="peripherals.html"
+                           class="btn btn-outline btn-block"
+                           style="margin-top: 20px;">
+
+                            Explore Peripherals
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PC FINDER PROMOTION -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="promo-banner"
+                     style="background-image: url('assets/images/hero/promo-pc-finder.jpg');">
+
+                    <div class="promo-content">
+
+                        <span class="eyebrow">
+
+                            Need Help Choosing?
+
+                        </span>
+
+                        <h2>
+
+                            Find Your
+                            <span class="text-primary">
+
+                                Perfect Match.
+
+                            </span>
+
+                        </h2>
+
+                        <p>
+
+                            Answer three simple questions
+                            and discover an Astrix gaming
+                            PC suited to your budget,
+                            usage and preferences.
+
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="pc-finder.html"
+                               class="btn btn-primary">
+
+                                Find My PC
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <a href="contact.html"
+                               class="btn btn-outline">
+
+                                Contact Our Team
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER ASSISTANCE -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="text-center"
+                     style="max-width: 760px; margin: 0 auto;">
+
+                    <span class="eyebrow">
+
+                        Expert Product Guidance
+
+                    </span>
+
+                    <h2>Still Comparing Your Options?</h2>
+
+                    <p class="text-muted">
+
+                        Explore our customer support
+                        and consultation services for
+                        additional guidance on hardware
+                        specifications and product selection.
+
+                    </p>
+
+                    <div class="hero-actions"
+                         style="
+                            justify-content: center;
+                            margin-top: 24px;
+                         ">
+
+                        <a href="support.html"
+                           class="btn btn-primary">
+
+                            Customer Support
+
+                        </a>
+
+                        <a href="contact.html"
+                           class="btn btn-outline">
+
+                            Contact Us
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

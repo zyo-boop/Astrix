@@ -1,0 +1,1823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="View your simulated Astrix order confirmation and order summary.">
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Order Confirmation | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/confirmation.js" defer></script>
+
+    <style>
+
+        .confirmation-hero {
+            position: relative;
+            padding: 70px 20px 50px;
+            text-align: center;
+            background: radial-gradient(
+                ellipse at top,
+                rgba(139, 92, 246, 0.15),
+                transparent 65%
+            );
+        }
+
+        .confirmation-success-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 28px;
+            border-radius: 50%;
+            background: rgba(34, 197, 94, 0.10);
+            border: 1px solid rgba(34, 197, 94, 0.30);
+        }
+
+        .confirmation-success-icon .icon {
+            width: 52px;
+            height: 52px;
+            color: #22C55E;
+        }
+
+        .confirmation-hero h1 {
+            font-size: clamp(32px, 5vw, 54px);
+            margin: 16px 0;
+        }
+
+        .confirmation-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #A1A1B5;
+            line-height: 1.8;
+        }
+
+        .confirmation-reference {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 34px;
+            margin-top: 28px;
+            border: 1px solid #454552;
+            border-radius: 12px;
+            background: #191922;
+        }
+
+        .confirmation-reference span {
+            font-size: 12px;
+            color: #A1A1B5;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .confirmation-reference strong {
+            color: #C4B5FD;
+            font-family: "Sora", sans-serif;
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        .confirmation-progress {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .confirmation-progress-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #C4B5FD;
+        }
+
+        .confirmation-progress-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #8B5CF6;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        .confirmation-progress-step.active {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .confirmation-progress-step.active
+        .confirmation-progress-number {
+            background: #6D28D9;
+            color: #FFFFFF;
+        }
+
+        .confirmation-progress-line {
+            width: 65px;
+            height: 1px;
+            background: #8B5CF6;
+        }
+
+        .confirmation-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 350px;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .confirmation-card {
+            padding: 28px;
+            margin-bottom: 24px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+        }
+
+        .confirmation-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .confirmation-card-heading .icon {
+            width: 25px;
+            height: 25px;
+            color: #C4B5FD;
+        }
+
+        .confirmation-card-heading h2 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .confirmation-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .confirmation-detail {
+            padding: 16px;
+            background: #15151D;
+            border: 1px solid #30303E;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .confirmation-detail span {
+            display: block;
+            color: #A1A1B5;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .confirmation-detail strong {
+            display: block;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .confirmation-status-label {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            color: #22C55E;
+        }
+
+        .confirmation-order-item {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr) auto;
+            gap: 18px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #30303E;
+        }
+
+        .confirmation-order-item:last-child {
+            border-bottom: 0;
+        }
+
+        .confirmation-order-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .confirmation-order-item h3 {
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .confirmation-order-item p {
+            font-size: 12px;
+            color: #A1A1B5;
+            line-height: 1.8;
+        }
+
+        .confirmation-item-price {
+            font-weight: 700;
+            color: #C4B5FD;
+            white-space: nowrap;
+        }
+
+        .confirmation-build-details {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #A1A1B5;
+        }
+
+        .confirmation-build-details summary {
+            cursor: pointer;
+            color: #C4B5FD;
+        }
+
+        .confirmation-build-details ul {
+            margin: 10px 0 0 18px;
+            line-height: 1.9;
+        }
+
+        .confirmation-summary {
+            position: sticky;
+            top: 120px;
+            padding: 26px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+        }
+
+        .confirmation-summary h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+        }
+
+        .confirmation-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .confirmation-summary-row strong {
+            text-align: right;
+        }
+
+        .confirmation-grand-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 22px;
+            margin-top: 24px;
+            border-top: 1px solid #30303E;
+        }
+
+        .confirmation-grand-total strong {
+            font-size: 28px;
+            color: #C4B5FD;
+        }
+
+        .confirmation-summary-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .confirmation-summary-note {
+            margin-top: 18px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #A1A1B5;
+            text-align: center;
+        }
+
+        .confirmation-timeline {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .confirmation-timeline-step {
+            position: relative;
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr);
+            gap: 18px;
+            padding-bottom: 30px;
+        }
+
+        .confirmation-timeline-step:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            top: 44px;
+            bottom: 0;
+            left: 21px;
+            width: 2px;
+            background: #30303E;
+        }
+
+        .confirmation-timeline-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .confirmation-timeline-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid #454552;
+            border-radius: 50%;
+            background: #20202B;
+            color: #A1A1B5;
+        }
+
+        .confirmation-timeline-step.completed
+        .confirmation-timeline-icon {
+            background: rgba(34, 197, 94, 0.10);
+            border-color: #22C55E;
+            color: #22C55E;
+        }
+
+        .confirmation-timeline-content h3 {
+            font-size: 16px;
+            margin: 2px 0 8px;
+        }
+
+        .confirmation-timeline-content p {
+            font-size: 13px;
+            color: #A1A1B5;
+            line-height: 1.8;
+        }
+
+        .confirmation-empty-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        .confirmation-empty-icon .icon {
+            width: 46px;
+            height: 46px;
+            color: #8B5CF6;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1024px) {
+
+            .confirmation-layout {
+                grid-template-columns: minmax(0, 1fr) 310px;
+                gap: 20px;
+            }
+
+            .confirmation-card,
+            .confirmation-summary {
+                padding: 22px;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .confirmation-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .confirmation-summary {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .confirmation-hero {
+                padding: 45px 16px 30px;
+            }
+
+            .confirmation-progress {
+                gap: 10px;
+            }
+
+            .confirmation-progress-step {
+                flex-direction: column;
+                text-align: center;
+                font-size: 11px;
+            }
+
+            .confirmation-progress-line {
+                width: 24px;
+                align-self: flex-start;
+                margin-top: 19px;
+            }
+
+            .confirmation-details-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .confirmation-order-item {
+                grid-template-columns: 65px minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .confirmation-order-item img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .confirmation-item-price {
+                grid-column: 2;
+            }
+
+            .confirmation-card,
+            .confirmation-summary {
+                padding: 18px;
+            }
+
+            .confirmation-reference strong {
+                font-size: 21px;
+            }
+
+        }
+
+
+        /* PRINT STYLES */
+
+        @media print {
+
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+
+            #site-header,
+            #site-footer,
+            .skip-link,
+            .no-print,
+            .confirmation-progress,
+            .confirmation-summary-actions {
+                display: none !important;
+            }
+
+            .confirmation-hero {
+                padding: 20px 0;
+                background: none !important;
+            }
+
+            .confirmation-layout {
+                display: block;
+            }
+
+            .confirmation-card,
+            .confirmation-summary,
+            .confirmation-detail,
+            .confirmation-reference {
+                background: #FFFFFF !important;
+                border: 1px solid #CCCCCC !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+            }
+
+            .confirmation-summary {
+                position: static;
+            }
+
+            .confirmation-order-item {
+                break-inside: avoid;
+            }
+
+            .confirmation-card h2,
+            .confirmation-card h3,
+            .confirmation-summary h2,
+            .confirmation-summary h3,
+            .confirmation-hero h1,
+            .confirmation-reference strong,
+            .confirmation-item-price,
+            .confirmation-grand-total strong,
+            .confirmation-detail strong,
+            .confirmation-detail span,
+            .confirmation-hero p,
+            .confirmation-order-item p,
+            .confirmation-summary-note,
+            .text-muted {
+                color: #000000 !important;
+            }
+
+            .confirmation-timeline {
+                display: none;
+            }
+
+            .section {
+                padding: 15px 0 !important;
+            }
+
+            .container {
+                width: 100% !important;
+                max-width: none !important;
+            }
+
+            a {
+                color: #000000 !important;
+                text-decoration: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- LOADING STATE -->
+
+        <section class="section"
+                 id="confirmation-loading">
+
+            <div class="container">
+
+                <div class="loading-state"
+                     role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+
+                        Preparing your order confirmation...
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NO ORDER FOUND -->
+
+        <section class="section"
+                 id="confirmation-empty"
+                 hidden>
+
+            <div class="container">
+
+                <div class="feature-card text-center"
+                     style="padding: 60px 24px;">
+
+                    <div class="confirmation-empty-icon">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#package-check"></use>
+
+                        </svg>
+
+                    </div>
+
+                    <span class="eyebrow">
+
+                        Order Confirmation
+
+                    </span>
+
+                    <h1>No Order Found</h1>
+
+                    <p class="text-muted"
+                       style="
+                            max-width: 560px;
+                            margin: 16px auto 26px;
+                       ">
+
+                        There is no completed demo order
+                        available in your current browser
+                        session.
+
+                        Complete the checkout process
+                        to generate an order confirmation.
+
+                    </p>
+
+                    <div class="hero-actions"
+                         style="justify-content: center;">
+
+                        <a href="gaming-pcs.html"
+                           class="btn btn-primary">
+
+                            Explore Gaming PCs
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                        <a href="cart.html"
+                           class="btn btn-outline">
+
+                            View Shopping Cart
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ERROR STATE -->
+
+        <section class="section"
+                 id="confirmation-error"
+                 hidden>
+
+            <div class="container">
+
+                <div class="feature-card text-center"
+                     style="padding: 50px 24px;">
+
+                    <h2>Confirmation Unavailable</h2>
+
+                    <p class="text-muted"
+                       style="margin: 16px 0 24px;">
+
+                        We could not retrieve your
+                        demo order confirmation.
+
+                        Please return to the homepage
+                        or review your shopping cart.
+
+                    </p>
+
+                    <a href="index.html"
+                       class="btn btn-primary">
+
+                        Return to Homepage
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONFIRMATION CONTENT -->
+
+        <div id="confirmation-content"
+             hidden>
+
+
+            <!-- SUCCESS HERO -->
+
+            <section class="confirmation-hero">
+
+                <div class="container">
+
+                    <div class="confirmation-success-icon">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#check-circle"></use>
+
+                        </svg>
+
+                    </div>
+
+                    <span class="eyebrow">
+
+                        Demo Order Successfully Completed
+
+                    </span>
+
+                    <h1>
+
+                        Order
+                        <span class="text-primary">
+
+                            Confirmed.
+
+                        </span>
+
+                    </h1>
+
+                    <p>
+
+                        Thank you for choosing Astrix.
+
+                        Your simulated order has been
+                        successfully generated.
+
+                        Review your order details below
+                        and keep your reference number
+                        for this demonstration.
+
+                    </p>
+
+                    <div class="confirmation-reference">
+
+                        <span>
+
+                            Order Reference
+
+                        </span>
+
+                        <strong id="order-reference">
+
+                            —
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHECKOUT PROGRESS -->
+
+            <div class="container no-print">
+
+                <nav class="confirmation-progress"
+                     aria-label="Checkout progress">
+
+                    <div class="confirmation-progress-step">
+
+                        <span class="confirmation-progress-number">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#check-circle"></use>
+
+                            </svg>
+
+                        </span>
+
+                        Shopping Cart
+
+                    </div>
+
+                    <span class="confirmation-progress-line"
+                          aria-hidden="true"></span>
+
+                    <div class="confirmation-progress-step">
+
+                        <span class="confirmation-progress-number">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#check-circle"></use>
+
+                            </svg>
+
+                        </span>
+
+                        Checkout
+
+                    </div>
+
+                    <span class="confirmation-progress-line"
+                          aria-hidden="true"></span>
+
+                    <div class="confirmation-progress-step active"
+                         aria-current="step">
+
+                        <span class="confirmation-progress-number">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#check-circle"></use>
+
+                            </svg>
+
+                        </span>
+
+                        Confirmation
+
+                    </div>
+
+                </nav>
+
+            </div>
+
+
+            <!-- ORDER INFORMATION -->
+
+            <section class="section">
+
+                <div class="container">
+
+
+                    <!-- ACADEMIC NOTICE -->
+
+                    <div class="alert alert-info"
+                         style="margin-bottom: 28px;">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#info"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>
+
+                                Academic Demonstration Only
+
+                            </strong>
+
+                            <p style="margin-top: 8px;">
+
+                                This confirmation represents
+                                a simulated order from a
+                                fictional company.
+
+                                No actual payment has been
+                                processed, no confirmation
+                                email has been sent and no
+                                products will be delivered.
+
+                                This document is not a
+                                commercial invoice or receipt.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="confirmation-layout">
+
+
+                        <!-- LEFT COLUMN -->
+
+                        <div>
+
+
+                            <!-- ORDER DETAILS -->
+
+                            <section class="confirmation-card"
+                                     aria-labelledby="order-details-heading">
+
+                                <div class="confirmation-card-heading">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#package-check"></use>
+
+                                    </svg>
+
+                                    <h2 id="order-details-heading">
+
+                                        Order Details
+
+                                    </h2>
+
+                                </div>
+
+                                <div class="confirmation-details-grid">
+
+
+                                    <!-- ORDER NUMBER -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Order Reference
+
+                                        </span>
+
+                                        <strong id="detail-order-reference">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- ORDER DATE -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Order Date
+
+                                        </span>
+
+                                        <strong id="order-date">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- ORDER STATUS -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Order Status
+
+                                        </span>
+
+                                        <strong
+                                            class="confirmation-status-label"
+                                            id="order-status">
+
+                                            Confirmed — Demo
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- PAYMENT METHOD -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Payment Method
+
+                                        </span>
+
+                                        <strong id="order-payment-method">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- PAYMENT STATUS -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Payment Status
+
+                                        </span>
+
+                                        <strong id="order-payment-status">
+
+                                            Simulated
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- ORDER QUANTITY -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Total Items
+
+                                        </span>
+
+                                        <strong id="order-item-count">
+
+                                            0
+
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- DELIVERY INFORMATION -->
+
+                            <section class="confirmation-card"
+                                     aria-labelledby="delivery-details-heading">
+
+                                <div class="confirmation-card-heading">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#truck"></use>
+
+                                    </svg>
+
+                                    <h2 id="delivery-details-heading">
+
+                                        Delivery Information
+
+                                    </h2>
+
+                                </div>
+
+                                <div class="confirmation-details-grid">
+
+
+                                    <!-- DESTINATION -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Delivery Destination
+
+                                        </span>
+
+                                        <strong id="order-destination">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- DELIVERY REGION -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Delivery Region
+
+                                        </span>
+
+                                        <strong id="order-delivery-region">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- DELIVERY METHOD -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Delivery Method
+
+                                        </span>
+
+                                        <strong id="order-delivery-method">
+
+                                            Standard Delivery
+
+                                        </strong>
+
+                                    </div>
+
+
+                                    <!-- DELIVERY ESTIMATE -->
+
+                                    <div class="confirmation-detail">
+
+                                        <span>
+
+                                            Illustrative Delivery Estimate
+
+                                        </span>
+
+                                        <strong id="order-delivery-estimate">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="text-muted"
+                                   style="
+                                        font-size: 12px;
+                                        line-height: 1.8;
+                                        margin-top: 20px;
+                                   ">
+
+                                    Full contact information
+                                    and street addresses are
+                                    not retained in the
+                                    generated order confirmation.
+
+                                    Delivery information is
+                                    illustrative only.
+
+                                </p>
+
+                            </section>
+
+
+                            <!-- ORDERED PRODUCTS -->
+
+                            <section class="confirmation-card"
+                                     aria-labelledby="ordered-products-heading">
+
+                                <div class="confirmation-card-heading">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#shopping-cart"></use>
+
+                                    </svg>
+
+                                    <h2 id="ordered-products-heading">
+
+                                        Ordered Products
+
+                                    </h2>
+
+                                </div>
+
+                                <div id="confirmation-items">
+
+                                    <!-- Products generated by JavaScript -->
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- ILLUSTRATIVE FULFILMENT PROCESS -->
+
+                            <section class="confirmation-card no-print"
+                                     aria-labelledby="fulfilment-heading">
+
+                                <div class="confirmation-card-heading">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#package-check"></use>
+
+                                    </svg>
+
+                                    <h2 id="fulfilment-heading">
+
+                                        What Happens Next?
+
+                                    </h2>
+
+                                </div>
+
+                                <p class="text-muted"
+                                   style="margin-bottom: 26px;">
+
+                                    The following stages illustrate
+                                    how a hardware retailer would
+                                    normally fulfil an order.
+
+                                    Only the demo confirmation
+                                    stage has been completed.
+
+                                </p>
+
+                                <div class="confirmation-timeline">
+
+
+                                    <!-- STEP 1 -->
+
+                                    <div class="confirmation-timeline-step completed">
+
+                                        <div class="confirmation-timeline-icon">
+
+                                            <svg class="icon icon-sm"
+                                                 aria-hidden="true">
+
+                                                <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="confirmation-timeline-content">
+
+                                            <h3>Order Confirmed</h3>
+
+                                            <p>
+
+                                                Your simulated order
+                                                has been generated
+                                                successfully in
+                                                your browser.
+
+                                            </p>
+
+                                            <span style="
+                                                display: inline-block;
+                                                color: #22C55E;
+                                                font-size: 12px;
+                                                margin-top: 8px;
+                                            ">
+
+                                                Demo Completed
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- STEP 2 -->
+
+                                    <div class="confirmation-timeline-step">
+
+                                        <div class="confirmation-timeline-icon">
+
+                                            <svg class="icon icon-sm"
+                                                 aria-hidden="true">
+
+                                                <use href="assets/icons/icons.svg#wrench"></use>
+
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="confirmation-timeline-content">
+
+                                            <h3>Order Preparation</h3>
+
+                                            <p>
+
+                                                Products would normally
+                                                be inspected and prepared.
+
+                                                Custom PC configurations
+                                                would undergo assembly
+                                                and compatibility checks.
+
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- STEP 3 -->
+
+                                    <div class="confirmation-timeline-step">
+
+                                        <div class="confirmation-timeline-icon">
+
+                                            <svg class="icon icon-sm"
+                                                 aria-hidden="true">
+
+                                                <use href="assets/icons/icons.svg#truck"></use>
+
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="confirmation-timeline-content">
+
+                                            <h3>Dispatch &amp; Delivery</h3>
+
+                                            <p>
+
+                                                The completed order
+                                                would normally be
+                                                packaged and dispatched
+                                                to the selected
+                                                delivery destination.
+
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- STEP 4 -->
+
+                                    <div class="confirmation-timeline-step">
+
+                                        <div class="confirmation-timeline-icon">
+
+                                            <svg class="icon icon-sm"
+                                                 aria-hidden="true">
+
+                                                <use href="assets/icons/icons.svg#package-check"></use>
+
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="confirmation-timeline-content">
+
+                                            <h3>Order Delivered</h3>
+
+                                            <p>
+
+                                                Customers would normally
+                                                receive their hardware
+                                                and have access to
+                                                applicable after-sales
+                                                support services.
+
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="text-muted"
+                                   style="
+                                        font-size: 12px;
+                                        margin-top: 24px;
+                                   ">
+
+                                    These stages are illustrative
+                                    and do not represent live
+                                    shipment tracking.
+
+                                </p>
+
+                            </section>
+
+                        </div>
+
+
+                        <!-- RIGHT COLUMN -->
+
+                        <aside class="confirmation-summary"
+                               aria-labelledby="confirmation-summary-heading">
+
+                            <span class="eyebrow">
+
+                                Your Order Overview
+
+                            </span>
+
+                            <h2 id="confirmation-summary-heading">
+
+                                Order Summary
+
+                            </h2>
+
+
+                            <!-- TOTAL ITEMS -->
+
+                            <div class="confirmation-summary-row">
+
+                                <span class="text-muted">
+
+                                    Total Items
+
+                                </span>
+
+                                <strong id="confirmation-item-count">
+
+                                    0
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- SUBTOTAL -->
+
+                            <div class="confirmation-summary-row">
+
+                                <span class="text-muted">
+
+                                    Subtotal
+
+                                </span>
+
+                                <strong id="confirmation-subtotal">
+
+                                    RM0.00
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- DELIVERY -->
+
+                            <div class="confirmation-summary-row">
+
+                                <span class="text-muted">
+
+                                    Delivery
+
+                                </span>
+
+                                <strong id="confirmation-delivery">
+
+                                    RM0.00
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- PAYMENT -->
+
+                            <div class="confirmation-summary-row">
+
+                                <span class="text-muted">
+
+                                    Payment Method
+
+                                </span>
+
+                                <strong id="confirmation-payment">
+
+                                    —
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- TOTAL -->
+
+                            <div class="confirmation-grand-total">
+
+                                <div>
+
+                                    <span class="text-muted"
+                                          style="font-size: 12px;">
+
+                                        Including Delivery
+
+                                    </span>
+
+                                    <h3>Order Total</h3>
+
+                                </div>
+
+                                <strong id="confirmation-total">
+
+                                    RM0.00
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- ACTION BUTTONS -->
+
+                            <div class="confirmation-summary-actions">
+
+                                <button
+                                    class="btn btn-primary btn-block"
+                                    id="print-confirmation"
+                                    type="button">
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#printer"></use>
+
+                                    </svg>
+
+                                    Print Confirmation
+
+                                </button>
+
+                                <a href="gaming-pcs.html"
+                                   class="btn btn-outline btn-block">
+
+                                    Continue Shopping
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                    </svg>
+
+                                </a>
+
+                                <a href="index.html"
+                                   class="btn btn-secondary btn-block">
+
+                                    Return to Homepage
+
+                                </a>
+
+                            </div>
+
+                            <p class="confirmation-summary-note">
+
+                                Your order confirmation is
+                                available in your current
+                                browser session.
+
+                                Print a copy if you wish
+                                to retain it for your
+                                academic demonstration.
+
+                            </p>
+
+                        </aside>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMER SUPPORT -->
+
+            <section class="section section-dark no-print">
+
+                <div class="container">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="eyebrow">
+
+                                Beyond Your Purchase
+
+                            </span>
+
+                            <h2>We're Here To Help</h2>
+
+                            <p>
+
+                                Explore the customer services
+                                offered by Astrix.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-3">
+
+
+                        <!-- WARRANTY -->
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#shield-check"></use>
+
+                                </svg>
+
+                            </div>
+
+                            <h3>Warranty &amp; After-Sales</h3>
+
+                            <p>
+
+                                Discover product warranty
+                                information and proposed
+                                after-sales assistance.
+
+                            </p>
+
+                            <a href="support.html"
+                               class="btn btn-outline btn-sm"
+                               style="margin-top: 18px;">
+
+                                Warranty Information
+
+                            </a>
+
+                        </article>
+
+
+                        <!-- TECHNICAL SUPPORT -->
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#wrench"></use>
+
+                                </svg>
+
+                            </div>
+
+                            <h3>Technical Support</h3>
+
+                            <p>
+
+                                Explore hardware consultation,
+                                PC assembly and upgrade
+                                assistance services.
+
+                            </p>
+
+                            <a href="support.html"
+                               class="btn btn-outline btn-sm"
+                               style="margin-top: 18px;">
+
+                                Explore Services
+
+                            </a>
+
+                        </article>
+
+
+                        <!-- CONTACT -->
+
+                        <article class="feature-card">
+
+                            <div class="feature-icon">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#headset"></use>
+
+                                </svg>
+
+                            </div>
+
+                            <h3>Contact Our Team</h3>
+
+                            <p>
+
+                                Have questions about products,
+                                custom PC configurations
+                                or our simulated services?
+
+                            </p>
+
+                            <a href="contact.html"
+                               class="btn btn-outline btn-sm"
+                               style="margin-top: 18px;">
+
+                                Contact Us
+
+                            </a>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FINAL BRAND MESSAGE -->
+
+            <section class="section no-print">
+
+                <div class="container">
+
+                    <div class="text-center"
+                         style="
+                            max-width: 720px;
+                            margin: 0 auto;
+                         ">
+
+                        <img
+                            src="assets/logos/logo-symbol.svg"
+                            alt="Astrix logo"
+                            width="85"
+                            height="85"
+                            style="margin: 0 auto 24px;"
+                        >
+
+                        <span class="eyebrow">
+
+                            Thank You For Choosing Astrix
+
+                        </span>
+
+                        <h2>
+
+                            Unleash Your
+                            <span class="text-primary">
+
+                                Performance.
+
+                            </span>
+
+                        </h2>
+
+                        <p class="text-muted"
+                           style="margin: 16px 0 24px;">
+
+                            From your first gaming setup
+                            to your next flagship build,
+                            Astrix is designed around
+                            your passion for technology.
+
+                        </p>
+
+                        <div class="hero-actions"
+                             style="justify-content: center;">
+
+                            <a href="index.html"
+                               class="btn btn-primary">
+
+                                Back to Astrix
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                                </svg>
+
+                            </a>
+
+                            <a href="about.html"
+                               class="btn btn-outline">
+
+                                Discover Our Story
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore product specifications, features, pricing and availability at Astrix.">
+
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Product Details | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/product.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+        <!-- BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 id="product-breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current">
+                    Product Details
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- PRODUCT LOADING STATE -->
+
+        <section class="section"
+                 id="product-loading">
+
+            <div class="container">
+
+                <div class="loading-state"
+                     role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+                        Loading product details...
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT ERROR STATE -->
+
+        <section class="section"
+                 id="product-error"
+                 hidden>
+
+            <div class="container"
+                 id="product-error-content">
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT CONTENT -->
+
+        <div id="product-content" hidden>
+
+
+            <!-- MAIN PRODUCT INFORMATION -->
+
+            <section class="section-sm">
+
+                <div class="container">
+
+                    <div class="product-detail-layout">
+
+
+                        <!-- PRODUCT IMAGE GALLERY -->
+
+                        <div class="product-gallery">
+
+                            <div class="product-main-image"
+                                 id="product-image-container">
+
+                                <img
+                                    id="product-image"
+                                    alt="Product image"
+                                    data-product-image
+                                >
+
+                            </div>
+
+                            <div class="product-thumbnails"
+                                 id="product-thumbnails"
+                                 aria-label="Product image gallery">
+
+                            </div>
+
+                            <p class="text-muted"
+                               style="font-size: 13px; margin-top: 12px;">
+
+                                Product images are for illustration.
+                                Actual appearance may vary.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- PRODUCT INFORMATION -->
+
+                        <div class="product-detail-info">
+
+                            <span class="eyebrow"
+                                  id="product-brand">
+
+                            </span>
+
+                            <div id="product-badges"
+                                 class="flex gap-sm"
+                                 style="flex-wrap: wrap;">
+
+                            </div>
+
+                            <h1 id="product-name">
+                                Product Name
+                            </h1>
+
+                            <div class="flex gap-md"
+                                 style="flex-wrap: wrap; margin-bottom: 16px;">
+
+                                <span class="text-muted"
+                                      id="product-sku">
+
+                                </span>
+
+                                <span id="product-stock">
+
+                                </span>
+
+                            </div>
+
+                            <div class="product-price"
+                                 id="product-price"
+                                 style="font-size: clamp(28px, 4vw, 42px);">
+
+                            </div>
+
+                            <p class="text-muted"
+                               style="font-size: 13px;">
+
+                                Illustrative price in Malaysian Ringgit (MYR).
+
+                            </p>
+
+                            <p id="product-description"
+                               style="margin-top: 20px;">
+
+                            </p>
+
+
+                            <!-- KEY SPECIFICATIONS -->
+
+                            <div class="product-key-specs"
+                                 style="margin-top: 24px;">
+
+                                <h3>Key Specifications</h3>
+
+                                <div id="product-key-specifications">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PRODUCT COLOUR -->
+
+                            <div id="product-colour-section"
+                                 style="margin-top: 24px;"
+                                 hidden>
+
+                                <h4>Colour / Finish</h4>
+
+                                <div class="flex gap-sm"
+                                     id="product-colour"
+                                     style="align-items: center; margin-top: 10px;">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- QUANTITY SELECTOR -->
+
+                            <div class="form-group"
+                                 style="margin-top: 24px;">
+
+                                <label for="product-quantity">
+                                    Quantity
+                                </label>
+
+                                <div class="quantity-control">
+
+                                    <button
+                                        class="icon-btn"
+                                        id="quantity-minus"
+                                        type="button"
+                                        aria-label="Decrease quantity">
+
+                                        <svg class="icon icon-sm"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#minus"></use>
+                                        </svg>
+
+                                    </button>
+
+                                    <input
+                                        type="number"
+                                        id="product-quantity"
+                                        min="1"
+                                        max="10"
+                                        value="1"
+                                        aria-label="Product quantity"
+                                    >
+
+                                    <button
+                                        class="icon-btn"
+                                        id="quantity-plus"
+                                        type="button"
+                                        aria-label="Increase quantity">
+
+                                        <svg class="icon icon-sm"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#plus"></use>
+                                        </svg>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PURCHASE ACTIONS -->
+
+                            <div class="product-detail-actions"
+                                 style="margin-top: 24px;">
+
+                                <button
+                                    class="btn btn-primary btn-lg btn-block"
+                                    id="product-add-cart"
+                                    type="button">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#shopping-cart"></use>
+                                    </svg>
+
+                                    Add to Cart
+
+                                </button>
+
+                                <button
+                                    class="btn btn-outline btn-lg btn-block"
+                                    id="product-buy-now"
+                                    type="button">
+
+                                    Buy Now
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#arrow-right"></use>
+                                    </svg>
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- WISHLIST AND COMPARE -->
+
+                            <div class="grid grid-2"
+                                 style="margin-top: 12px;">
+
+                                <button
+                                    class="btn btn-secondary"
+                                    id="product-wishlist"
+                                    type="button"
+                                    aria-pressed="false">
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#heart"></use>
+                                    </svg>
+
+                                    <span>
+                                        Add to Wishlist
+                                    </span>
+
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    id="product-compare"
+                                    type="button"
+                                    aria-pressed="false">
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#arrow-left-right"></use>
+                                    </svg>
+
+                                    <span>
+                                        Compare
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- PRODUCT SERVICE BENEFITS -->
+
+                            <div class="grid grid-2"
+                                 style="margin-top: 30px;">
+
+                                <div class="service-highlight">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#truck"></use>
+                                    </svg>
+
+                                    <div>
+
+                                        <strong>
+                                            Nationwide Delivery
+                                        </strong>
+
+                                        <span>
+                                            Across Malaysia
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="service-highlight">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#shield-check"></use>
+                                    </svg>
+
+                                    <div>
+
+                                        <strong>
+                                            Warranty Support
+                                        </strong>
+
+                                        <span>
+                                            Subject to product terms
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="service-highlight">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#headset"></use>
+                                    </svg>
+
+                                    <div>
+
+                                        <strong>
+                                            Expert Assistance
+                                        </strong>
+
+                                        <span>
+                                            Product guidance
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="service-highlight">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#credit-card"></use>
+                                    </svg>
+
+                                    <div>
+
+                                        <strong>
+                                            Demo Checkout
+                                        </strong>
+
+                                        <span>
+                                            No actual payment
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRODUCT INFORMATION TABS -->
+
+            <section class="section">
+
+                <div class="container">
+
+                    <div class="category-tabs"
+                         id="product-tabs"
+                         role="tablist"
+                         aria-label="Product information">
+
+                        <button
+                            class="category-tab active"
+                            id="tab-specifications"
+                            type="button"
+                            role="tab"
+                            data-tab="specifications"
+                            aria-selected="true"
+                            aria-controls="panel-specifications">
+
+                            Specifications
+
+                        </button>
+
+                        <button
+                            class="category-tab"
+                            id="tab-overview"
+                            type="button"
+                            role="tab"
+                            data-tab="overview"
+                            aria-selected="false"
+                            aria-controls="panel-overview"
+                            tabindex="-1">
+
+                            Product Overview
+
+                        </button>
+
+                        <button
+                            class="category-tab"
+                            id="tab-warranty"
+                            type="button"
+                            role="tab"
+                            data-tab="warranty"
+                            aria-selected="false"
+                            aria-controls="panel-warranty"
+                            tabindex="-1">
+
+                            Warranty &amp; Delivery
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- SPECIFICATIONS PANEL -->
+
+                    <div
+                        class="tab-panel"
+                        id="panel-specifications"
+                        role="tabpanel"
+                        aria-labelledby="tab-specifications"
+                        tabindex="0">
+
+                        <div class="section-heading"
+                             style="margin-top: 24px;">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    Technical Details
+                                </span>
+
+                                <h2>Product Specifications</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div style="overflow-x: auto;">
+
+                            <table class="spec-table"
+                                   style="width: 100%;">
+
+                                <thead>
+
+                                    <tr>
+                                        <th scope="col">Specification</th>
+                                        <th scope="col">Details</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="product-specifications">
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="alert alert-info"
+                             style="margin-top: 24px;">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#info"></use>
+                            </svg>
+
+                            <p>
+                                Specifications are provided for
+                                academic demonstration purposes.
+                                Refer to official manufacturer
+                                documentation for verified technical
+                                details and compatibility requirements.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT OVERVIEW PANEL -->
+
+                    <div
+                        class="tab-panel"
+                        id="panel-overview"
+                        role="tabpanel"
+                        aria-labelledby="tab-overview"
+                        tabindex="0"
+                        hidden>
+
+                        <div class="section-heading"
+                             style="margin-top: 24px;">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    Discover Your Hardware
+                                </span>
+
+                                <h2>Product Overview</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div class="feature-card">
+
+                            <h3 id="overview-product-name">
+
+                            </h3>
+
+                            <p id="overview-description">
+
+                            </p>
+
+                            <div id="overview-features"
+                                 style="margin-top: 20px;">
+
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-3"
+                             style="margin-top: 24px;">
+
+                            <article class="feature-card">
+
+                                <div class="feature-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#cpu"></use>
+                                    </svg>
+
+                                </div>
+
+                                <h3>Performance</h3>
+
+                                <p>
+                                    Explore hardware suited to
+                                    different computing needs
+                                    and performance requirements.
+                                </p>
+
+                            </article>
+
+                            <article class="feature-card">
+
+                                <div class="feature-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#sliders-horizontal"></use>
+                                    </svg>
+
+                                </div>
+
+                                <h3>Personalisation</h3>
+
+                                <p>
+                                    Choose products that complement
+                                    your configuration, preferences
+                                    and individual setup.
+                                </p>
+
+                            </article>
+
+                            <article class="feature-card">
+
+                                <div class="feature-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#headset"></use>
+                                    </svg>
+
+                                </div>
+
+                                <h3>Customer Assistance</h3>
+
+                                <p>
+                                    Discover product guidance
+                                    and support through the
+                                    Astrix customer care team.
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WARRANTY AND DELIVERY PANEL -->
+
+                    <div
+                        class="tab-panel"
+                        id="panel-warranty"
+                        role="tabpanel"
+                        aria-labelledby="tab-warranty"
+                        tabindex="0"
+                        hidden>
+
+                        <div class="section-heading"
+                             style="margin-top: 24px;">
+
+                            <div>
+
+                                <span class="eyebrow">
+                                    Shop With Confidence
+                                </span>
+
+                                <h2>Warranty &amp; Delivery</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-2">
+
+                            <article class="feature-card">
+
+                                <div class="feature-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#shield-check"></use>
+                                    </svg>
+
+                                </div>
+
+                                <h3>Warranty Information</h3>
+
+                                <p>
+                                    Warranty coverage varies
+                                    according to the product,
+                                    manufacturer and applicable
+                                    warranty conditions.
+                                </p>
+
+                                <p style="margin-top: 12px;">
+
+                                    Contact our support team
+                                    for further information
+                                    about warranty eligibility,
+                                    technical assistance and
+                                    after-sales procedures.
+
+                                </p>
+
+                                <a href="support.html"
+                                   class="btn btn-outline"
+                                   style="margin-top: 20px;">
+
+                                    Warranty Support
+
+                                </a>
+
+                            </article>
+
+                            <article class="feature-card">
+
+                                <div class="feature-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#truck"></use>
+                                    </svg>
+
+                                </div>
+
+                                <h3>Delivery Information</h3>
+
+                                <p>
+                                    Astrix offers simulated
+                                    nationwide delivery across
+                                    Malaysia.
+                                </p>
+
+                                <div style="overflow-x: auto; margin-top: 16px;">
+
+                                    <table class="spec-table"
+                                           style="width: 100%;">
+
+                                        <thead>
+
+                                            <tr>
+                                                <th scope="col">Region</th>
+                                                <th scope="col">Fee</th>
+                                                <th scope="col">Estimated Delivery</th>
+                                            </tr>
+
+                                        </thead>
+
+                                        <tbody>
+
+                                            <tr>
+                                                <td>Sarawak</td>
+                                                <td>RM30</td>
+                                                <td>3–7 working days</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Sabah &amp; Labuan</td>
+                                                <td>RM50</td>
+                                                <td>5–10 working days</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Peninsular Malaysia</td>
+                                                <td>RM80</td>
+                                                <td>5–10 working days</td>
+                                            </tr>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                                <a href="support.html"
+                                   class="btn btn-outline"
+                                   style="margin-top: 20px;">
+
+                                    Delivery Information
+
+                                </a>
+
+                            </article>
+
+                        </div>
+
+                        <div class="alert alert-info"
+                             style="margin-top: 24px;">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#info"></use>
+                            </svg>
+
+                            <p>
+                                Astrix is a fictional academic
+                                website. Delivery estimates,
+                                warranty services, prices and
+                                checkout transactions are simulated.
+                                No actual orders will be fulfilled.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RELATED PRODUCTS -->
+
+            <section class="section section-dark"
+                     id="related-products-section">
+
+                <div class="container">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                Discover More
+                            </span>
+
+                            <h2>You May Also Like</h2>
+
+                            <p>
+                                Explore other products
+                                from the Astrix collection.
+                            </p>
+
+                        </div>
+
+                        <a href="components.html"
+                           class="btn btn-outline"
+                           id="related-products-link">
+
+                            View All Products
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                    <div class="product-grid"
+                         id="related-products">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMER ASSISTANCE -->
+
+            <section class="section">
+
+                <div class="container">
+
+                    <div class="text-center"
+                         style="max-width: 760px; margin: 0 auto;">
+
+                        <span class="eyebrow">
+                            Personalised Product Guidance
+                        </span>
+
+                        <h2>Have Questions About This Product?</h2>
+
+                        <p class="text-muted">
+                            Explore our customer support services
+                            for assistance with product selection,
+                            compatibility and technical enquiries.
+                        </p>
+
+                        <div class="hero-actions"
+                             style="justify-content: center; margin-top: 24px;">
+
+                            <a href="contact.html"
+                               class="btn btn-primary">
+
+                                Contact Our Team
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </a>
+
+                            <a href="support.html"
+                               class="btn btn-outline">
+
+                                Customer Support
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

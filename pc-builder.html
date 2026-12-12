@@ -1,0 +1,1523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Build your own custom gaming PC with the Astrix interactive PC builder. Select components, check basic compatibility and calculate your build price.">
+
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Build Your PC | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/pc-builder.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- PAGE HERO -->
+
+        <section class="page-hero has-image"
+                 style="background-image: url('assets/images/hero/promo-pc-builder.jpg');">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    Astrix Custom PC Builder
+                </span>
+
+                <h1>
+                    Your Build.
+                    <span class="text-primary">
+                        Your Rules.
+                    </span>
+                </h1>
+
+                <p>
+                    Create a gaming PC that is uniquely yours.
+                    Select your preferred hardware, personalise
+                    your configuration and bring your ideal
+                    machine to life.
+                </p>
+
+                <div class="hero-actions"
+                     style="margin-top: 24px;">
+
+                    <a href="#builder"
+                       class="btn btn-primary">
+
+                        Start Building
+
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="assets/icons/icons.svg#arrow-right"></use>
+                        </svg>
+
+                    </a>
+
+                    <a href="gaming-pcs.html"
+                       class="btn btn-outline">
+
+                        Explore Prebuilt PCs
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    Build Your PC
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Your Vision. Our Technology.
+                        </span>
+
+                        <h2>How It Works</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-3">
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons/icons.svg#cpu"></use>
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+                            Step 01
+                        </span>
+
+                        <h3>Choose Your Components</h3>
+
+                        <p>
+                            Select your processor, graphics card,
+                            motherboard, memory, storage, power
+                            supply, case and cooling solution.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons/icons.svg#shield-check"></use>
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+                            Step 02
+                        </span>
+
+                        <h3>Review Compatibility</h3>
+
+                        <p>
+                            Receive basic compatibility guidance
+                            and review your estimated build cost
+                            as you select your hardware.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons/icons.svg#shopping-cart"></use>
+                            </svg>
+
+                        </div>
+
+                        <span class="eyebrow">
+                            Step 03
+                        </span>
+
+                        <h3>Complete Your Build</h3>
+
+                        <p>
+                            Review your final configuration
+                            and add your personalised gaming
+                            PC to your shopping cart.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM PC BUILDER -->
+
+        <section class="section"
+                 id="builder">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Build Without Limits
+                        </span>
+
+                        <h2>Configure Your Gaming PC</h2>
+
+                        <p>
+                            Select one component from each
+                            of the eight hardware categories.
+                        </p>
+
+                    </div>
+
+                    <button class="btn btn-outline"
+                            id="reset-build"
+                            type="button"
+                            disabled>
+
+                        <svg class="icon icon-sm"
+                             aria-hidden="true">
+                            <use href="assets/icons/icons.svg#rotate-ccw"></use>
+                        </svg>
+
+                        Reset Build
+
+                    </button>
+
+                </div>
+
+
+                <!-- BUILDER LOADING STATE -->
+
+                <div class="loading-state"
+                     id="builder-loading"
+                     role="status">
+
+                    <div class="spinner"
+                         aria-hidden="true"></div>
+
+                    <span>
+                        Loading available components...
+                    </span>
+
+                </div>
+
+
+                <!-- BUILDER ERROR STATE -->
+
+                <div id="builder-error"
+                     hidden>
+
+                </div>
+
+
+                <!-- BUILDER INTERFACE -->
+
+                <div id="builder-interface"
+                     hidden>
+
+
+                    <!-- BUILD PROGRESS -->
+
+                    <div class="feature-card"
+                         style="margin-bottom: 28px;">
+
+                        <div class="flex"
+                             style="justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+
+                            <div>
+
+                                <h3>Build Progress</h3>
+
+                                <p class="text-muted"
+                                   id="build-progress-text"
+                                   aria-live="polite">
+
+                                    0 of 8 components selected
+
+                                </p>
+
+                            </div>
+
+                            <strong class="text-primary"
+                                    id="build-progress-percent"
+                                    style="font-size: 24px;">
+
+                                0%
+
+                            </strong>
+
+                        </div>
+
+                        <div
+                            id="build-progress-track"
+                            role="progressbar"
+                            aria-label="PC build completion"
+                            aria-valuemin="0"
+                            aria-valuemax="8"
+                            aria-valuenow="0"
+                            style="
+                                height: 8px;
+                                background: #30303E;
+                                border-radius: 20px;
+                                overflow: hidden;
+                                margin-top: 16px;
+                            ">
+
+                            <div
+                                id="build-progress-bar"
+                                style="
+                                    width: 0%;
+                                    height: 100%;
+                                    background: linear-gradient(90deg, #6D28D9, #C4B5FD);
+                                    border-radius: 20px;
+                                    transition: width 0.3s ease;
+                                ">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="builder-layout">
+
+
+                        <!-- COMPONENT SELECTION -->
+
+                        <div class="builder-components">
+
+                            <div class="section-heading">
+
+                                <div>
+
+                                    <h3>Select Your Hardware</h3>
+
+                                    <p>
+                                        Personalise every part of your system.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- 01 PROCESSOR -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="cpu"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#cpu"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 01
+                                        </span>
+
+                                        <h3>Processor (CPU)</h3>
+
+                                        <p class="text-muted">
+                                            The brain of your gaming PC.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-cpu">
+                                        Select Processor
+                                    </label>
+
+                                    <select id="select-cpu"
+                                            data-component-select="cpu">
+
+                                        <option value="">
+                                            Choose a processor
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-cpu"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 02 GRAPHICS CARD -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="gpu"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#microchip"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 02
+                                        </span>
+
+                                        <h3>Graphics Card (GPU)</h3>
+
+                                        <p class="text-muted">
+                                            Power your gaming visuals.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-gpu">
+                                        Select Graphics Card
+                                    </label>
+
+                                    <select id="select-gpu"
+                                            data-component-select="gpu">
+
+                                        <option value="">
+                                            Choose a graphics card
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-gpu"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 03 MOTHERBOARD -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="motherboard"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#circuit-board"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 03
+                                        </span>
+
+                                        <h3>Motherboard</h3>
+
+                                        <p class="text-muted">
+                                            The foundation of your system.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-motherboard">
+                                        Select Motherboard
+                                    </label>
+
+                                    <select id="select-motherboard"
+                                            data-component-select="motherboard">
+
+                                        <option value="">
+                                            Choose a motherboard
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-motherboard"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 04 MEMORY -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="ram"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#memory-stick"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 04
+                                        </span>
+
+                                        <h3>Memory (RAM)</h3>
+
+                                        <p class="text-muted">
+                                            Keep your system responsive.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-ram">
+                                        Select Memory
+                                    </label>
+
+                                    <select id="select-ram"
+                                            data-component-select="ram">
+
+                                        <option value="">
+                                            Choose a memory kit
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-ram"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 05 STORAGE -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="storage"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#hard-drive"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 05
+                                        </span>
+
+                                        <h3>Storage</h3>
+
+                                        <p class="text-muted">
+                                            Make room for your digital world.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-storage">
+                                        Select Storage
+                                    </label>
+
+                                    <select id="select-storage"
+                                            data-component-select="storage">
+
+                                        <option value="">
+                                            Choose a storage drive
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-storage"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 06 POWER SUPPLY -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="psu"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#microchip"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 06
+                                        </span>
+
+                                        <h3>Power Supply (PSU)</h3>
+
+                                        <p class="text-muted">
+                                            Deliver power to your hardware.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-psu">
+                                        Select Power Supply
+                                    </label>
+
+                                    <select id="select-psu"
+                                            data-component-select="psu">
+
+                                        <option value="">
+                                            Choose a power supply
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-psu"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 07 PC CASE -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="case"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#pc-case"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 07
+                                        </span>
+
+                                        <h3>PC Case</h3>
+
+                                        <p class="text-muted">
+                                            Give your build its own identity.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-case">
+                                        Select PC Case
+                                    </label>
+
+                                    <select id="select-case"
+                                            data-component-select="case">
+
+                                        <option value="">
+                                            Choose a PC case
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-case"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 08 COOLING -->
+
+                            <article class="feature-card builder-component"
+                                     data-builder-category="cooling"
+                                     style="margin-bottom: 16px;">
+
+                                <div class="flex gap-md"
+                                     style="align-items: center;">
+
+                                    <div class="feature-icon">
+
+                                        <svg class="icon"
+                                             aria-hidden="true">
+                                            <use href="assets/icons/icons.svg#fan"></use>
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="eyebrow">
+                                            Component 08
+                                        </span>
+
+                                        <h3>Cooling Solution</h3>
+
+                                        <p class="text-muted">
+                                            Keep your processor cool.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="select-cooling">
+                                        Select Cooling Solution
+                                    </label>
+
+                                    <select id="select-cooling"
+                                            data-component-select="cooling">
+
+                                        <option value="">
+                                            Choose a cooling solution
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div id="selected-cooling"
+                                     class="builder-selected"
+                                     hidden>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- LIVE BUILD SUMMARY -->
+
+                        <aside class="builder-summary"
+                               aria-label="Custom PC build summary">
+
+                            <div class="feature-card"
+                                 style="margin-bottom: 20px;">
+
+                                <span class="eyebrow">
+                                    Your Personalised System
+                                </span>
+
+                                <h2>Build Summary</h2>
+
+                                <div class="form-group"
+                                     style="margin-top: 20px;">
+
+                                    <label for="build-name">
+                                        Name Your Build
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="build-name"
+                                        maxlength="40"
+                                        placeholder="My Astrix Gaming PC"
+                                    >
+
+                                </div>
+
+
+                                <!-- SELECTED CASE PREVIEW -->
+
+                                <div id="build-preview"
+                                     style="
+                                        background: #0D0D12;
+                                        border: 1px solid #30303E;
+                                        border-radius: 12px;
+                                        padding: 20px;
+                                        margin: 20px 0;
+                                        text-align: center;
+                                     ">
+
+                                    <div id="build-preview-placeholder">
+
+                                        <svg class="icon"
+                                             aria-hidden="true"
+                                             style="
+                                                width: 80px;
+                                                height: 80px;
+                                                color: #8B5CF6;
+                                                margin: 20px auto;
+                                             ">
+
+                                            <use href="assets/icons/icons.svg#pc-case"></use>
+
+                                        </svg>
+
+                                        <p class="text-muted">
+                                            Select a PC case to preview
+                                            your chosen chassis.
+                                        </p>
+
+                                    </div>
+
+                                    <img
+                                        id="build-preview-image"
+                                        alt="Selected PC case"
+                                        data-product-image
+                                        style="
+                                            width: 100%;
+                                            height: 260px;
+                                            object-fit: contain;
+                                        "
+                                        hidden
+                                    >
+
+                                    <p id="build-preview-name"
+                                       style="margin-top: 12px;"
+                                       hidden>
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- COMPONENT SUMMARY TABLE -->
+
+                                <div style="overflow-x: auto;">
+
+                                    <table class="spec-table"
+                                           style="width: 100%;">
+
+                                        <thead>
+
+                                            <tr>
+                                                <th scope="col">Component</th>
+                                                <th scope="col">Price</th>
+                                            </tr>
+
+                                        </thead>
+
+                                        <tbody id="build-summary-items">
+
+                                            <tr>
+                                                <td>Processor</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Graphics Card</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Motherboard</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Memory</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Storage</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Power Supply</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>PC Case</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Cooling</td>
+                                                <td>Not selected</td>
+                                            </tr>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+
+                                <!-- BUILD PRICE -->
+
+                                <div style="
+                                    border-top: 1px solid #30303E;
+                                    margin-top: 20px;
+                                    padding-top: 20px;
+                                ">
+
+                                    <div class="flex"
+                                         style="justify-content: space-between;">
+
+                                        <span>Components Subtotal</span>
+
+                                        <strong id="build-subtotal">
+                                            RM0.00
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="flex"
+                                         style="justify-content: space-between; margin-top: 12px;">
+
+                                        <span>Assembly Fee</span>
+
+                                        <strong class="text-primary">
+                                            Included
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="flex"
+                                         style="justify-content: space-between; align-items: center; margin-top: 24px;">
+
+                                        <strong>Estimated Total</strong>
+
+                                        <strong
+                                            class="product-price"
+                                            id="build-total"
+                                            aria-live="polite"
+                                            style="font-size: 28px;">
+
+                                            RM0.00
+
+                                        </strong>
+
+                                    </div>
+
+                                    <p class="text-muted"
+                                       style="font-size: 12px; margin-top: 10px;">
+
+                                        Delivery fees are calculated at checkout.
+                                        Monitor, peripherals and operating system
+                                        licences are not included.
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- BUILD ACTIONS -->
+
+                                <button
+                                    class="btn btn-primary btn-lg btn-block"
+                                    id="add-build-cart"
+                                    type="button"
+                                    style="margin-top: 24px;"
+                                    disabled>
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#shopping-cart"></use>
+                                    </svg>
+
+                                    Add Build to Cart
+
+                                </button>
+
+                                <p class="text-muted"
+                                   id="build-action-message"
+                                   aria-live="polite"
+                                   style="
+                                        font-size: 13px;
+                                        text-align: center;
+                                        margin-top: 12px;
+                                   ">
+
+                                    Select all eight components
+                                    to complete your build.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- COMPATIBILITY CHECKER -->
+
+                            <div class="feature-card"
+                                 style="margin-bottom: 20px;">
+
+                                <div class="flex gap-sm"
+                                     style="align-items: center;">
+
+                                    <svg class="icon text-primary"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#shield-check"></use>
+                                    </svg>
+
+                                    <h3>Compatibility Checker</h3>
+
+                                </div>
+
+                                <div id="compatibility-status"
+                                     role="status"
+                                     style="margin-top: 18px;">
+
+                                    <div class="alert alert-info">
+
+                                        Select components to begin
+                                        checking compatibility.
+
+                                    </div>
+
+                                </div>
+
+                                <div id="compatibility-results"
+                                     style="margin-top: 16px;">
+
+                                </div>
+
+                                <p class="text-muted"
+                                   style="font-size: 12px; margin-top: 16px;">
+
+                                    Compatibility checks are based on
+                                    available catalogue specifications
+                                    and do not guarantee complete
+                                    hardware compatibility.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- ESTIMATED POWER REQUIREMENTS -->
+
+                            <div class="feature-card">
+
+                                <div class="flex gap-sm"
+                                     style="align-items: center;">
+
+                                    <svg class="icon text-primary"
+                                         aria-hidden="true">
+                                        <use href="assets/icons/icons.svg#microchip"></use>
+                                    </svg>
+
+                                    <h3>Power Requirements</h3>
+
+                                </div>
+
+                                <div class="flex"
+                                     style="justify-content: space-between; margin-top: 20px;">
+
+                                    <span class="text-muted">
+                                        Estimated System Power
+                                    </span>
+
+                                    <strong id="estimated-wattage">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="flex"
+                                     style="justify-content: space-between; margin-top: 12px;">
+
+                                    <span class="text-muted">
+                                        Recommended PSU
+                                    </span>
+
+                                    <strong id="recommended-wattage">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="flex"
+                                     style="justify-content: space-between; margin-top: 12px;">
+
+                                    <span class="text-muted">
+                                        Selected PSU
+                                    </span>
+
+                                    <strong id="selected-wattage">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div
+                                    id="power-usage-track"
+                                    role="progressbar"
+                                    aria-label="Estimated power supply utilisation"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    aria-valuenow="0"
+                                    style="
+                                        height: 8px;
+                                        background: #30303E;
+                                        border-radius: 20px;
+                                        overflow: hidden;
+                                        margin-top: 20px;
+                                    ">
+
+                                    <div
+                                        id="power-usage-bar"
+                                        style="
+                                            width: 0%;
+                                            height: 100%;
+                                            background: #8B5CF6;
+                                            border-radius: 20px;
+                                            transition: width 0.3s ease;
+                                        ">
+
+                                    </div>
+
+                                </div>
+
+                                <p class="text-muted"
+                                   id="power-usage-message"
+                                   style="font-size: 12px; margin-top: 12px;">
+
+                                    Power estimates will appear
+                                    when sufficient hardware
+                                    information is available.
+
+                                </p>
+
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+
+                    <!-- COMPATIBILITY DISCLAIMER -->
+
+                    <div class="alert alert-info"
+                         style="margin-top: 28px;">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+                            <use href="assets/icons/icons.svg#info"></use>
+                        </svg>
+
+                        <div>
+
+                            <strong>
+                                Important Compatibility Information
+                            </strong>
+
+                            <p style="margin-top: 8px;">
+
+                                The Astrix PC Builder is an academic
+                                demonstration tool. Compatibility
+                                guidance and power estimates are
+                                preliminary. BIOS requirements,
+                                connector availability, component
+                                dimensions, radiator placement and
+                                manufacturer-specific restrictions
+                                must be independently verified before
+                                assembling an actual computer.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUILD BENEFITS -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Designed Around You
+                        </span>
+
+                        <h2>Why Build With Astrix?</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-4">
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons/icons.svg#sliders-horizontal"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Complete Personalisation</h3>
+
+                        <p>
+                            Choose hardware that reflects
+                            your performance requirements,
+                            budget and personal style.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons/icons.svg#wrench"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Professional Assembly</h3>
+
+                        <p>
+                            Our simulated assembly service
+                            includes component installation
+                            and cable management.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons/icons.svg#shield-check"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Compatibility Guidance</h3>
+
+                        <p>
+                            Review essential hardware
+                            requirements before completing
+                            your custom configuration.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+
+                            <svg class="icon" aria-hidden="true">
+                                <use href="assets/icons/icons.svg#headset"></use>
+                            </svg>
+
+                        </div>
+
+                        <h3>Dedicated Assistance</h3>
+
+                        <p>
+                            Explore technical guidance
+                            and product consultation
+                            through our support services.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREBUILT PC ALTERNATIVE -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="promo-banner"
+                     style="background-image: url('assets/images/hero/promo-pc-finder.jpg');">
+
+                    <div class="promo-content">
+
+                        <span class="eyebrow">
+                            Prefer a Ready-Built System?
+                        </span>
+
+                        <h2>
+                            Your Next PC.
+                            <span class="text-primary">
+                                Made Simple.
+                            </span>
+                        </h2>
+
+                        <p>
+                            Explore our five gaming PC series
+                            or use the Astrix PC Finder to
+                            discover a configuration suited
+                            to your budget and preferences.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="gaming-pcs.html"
+                               class="btn btn-primary">
+
+                                Explore Gaming PCs
+
+                                <svg class="icon icon-sm"
+                                     aria-hidden="true">
+                                    <use href="assets/icons/icons.svg#arrow-right"></use>
+                                </svg>
+
+                            </a>
+
+                            <a href="pc-finder.html"
+                               class="btn btn-outline">
+
+                                Find My PC
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER ASSISTANCE -->
+
+        <section class="section-sm">
+
+            <div class="container">
+
+                <div class="text-center"
+                     style="max-width: 760px; margin: 0 auto; padding-bottom: 32px;">
+
+                    <span class="eyebrow">
+                        Expert Guidance
+                    </span>
+
+                    <h2>Need Help With Your Custom Build?</h2>
+
+                    <p class="text-muted">
+                        Whether you are building your first PC
+                        or planning an enthusiast configuration,
+                        explore our consultation services for
+                        assistance with your hardware selections.
+                    </p>
+
+                    <div class="hero-actions"
+                         style="justify-content: center; margin-top: 24px;">
+
+                        <a href="contact.html"
+                           class="btn btn-primary">
+
+                            Contact Our Team
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+                            </svg>
+
+                        </a>
+
+                        <a href="support.html"
+                           class="btn btn-outline">
+
+                            Explore Our Services
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

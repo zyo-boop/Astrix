@@ -1,0 +1,2988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore Astrix customer support, custom PC services, hardware upgrades, warranty information and delivery assistance.">
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Support &amp; Services | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+
+    <style>
+
+        /* 01 — SUPPORT HERO */
+
+        .support-hero {
+            display: flex;
+            align-items: center;
+            min-height: 460px;
+            padding: 85px 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(13, 13, 18, 0.98) 0%,
+                    rgba(13, 13, 18, 0.85) 40%,
+                    rgba(13, 13, 18, 0.25) 100%
+                ),
+                url("assets/images/corporate/support-hero.jpg")
+                center / cover no-repeat;
+            border-bottom: 1px solid #30303E;
+        }
+
+        .support-hero-content {
+            max-width: 680px;
+        }
+
+        .support-hero h1 {
+            font-size: clamp(38px, 5.5vw, 66px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin: 18px 0;
+        }
+
+        .support-hero p {
+            max-width: 570px;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #D4D4DF;
+        }
+
+        .support-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+
+        /* 02 — QUICK SUPPORT LINKS */
+
+        .support-quick-links {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .support-quick-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 24px 18px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+            color: #FFFFFF;
+            text-decoration: none;
+            transition:
+                border-color 0.25s,
+                transform 0.25s;
+        }
+
+        .support-quick-link:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-3px);
+        }
+
+        .support-quick-link > .icon {
+            color: #C4B5FD;
+            width: 28px;
+            height: 28px;
+        }
+
+        .support-quick-link strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .support-quick-link span {
+            display: block;
+            color: #A1A1B5;
+            font-size: 12px;
+        }
+
+
+        /* 03 — SERVICES */
+
+        .support-services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .support-service-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 30px;
+            background:
+                radial-gradient(
+                    ellipse at top right,
+                    rgba(139, 92, 246, 0.08),
+                    transparent 65%
+                ),
+                #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            transition:
+                border-color 0.25s,
+                transform 0.25s;
+        }
+
+        .support-service-card:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-4px);
+        }
+
+        .support-service-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            background: rgba(139, 92, 246, 0.12);
+            color: #C4B5FD;
+        }
+
+        .support-service-icon .icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        .support-service-card h3 {
+            font-size: 21px;
+            line-height: 1.4;
+            margin: 22px 0 14px;
+        }
+
+        .support-service-card p {
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .support-service-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 24px;
+        }
+
+        .support-service-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #D4D4DF;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .support-service-card li .icon {
+            width: 16px;
+            height: 16px;
+            color: #C4B5FD;
+            margin-top: 3px;
+        }
+
+        .support-service-card .btn {
+            margin-top: auto;
+        }
+
+
+        /* 04 — CUSTOMER CARE */
+
+        .support-split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 55px;
+            align-items: center;
+        }
+
+        .support-split-image {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #30303E;
+            border-radius: 16px;
+        }
+
+        .support-split-image img {
+            display: block;
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+        }
+
+        .support-image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 24px 20px;
+            background: linear-gradient(
+                transparent,
+                rgba(13, 13, 18, 0.95)
+            );
+        }
+
+        .support-image-caption strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .support-image-caption span {
+            color: #C4B5FD;
+            font-size: 12px;
+        }
+
+        .support-split-content h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.3;
+            margin: 16px 0 22px;
+        }
+
+        .support-split-content p {
+            color: #A1A1B5;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+
+        /* 05 — WARRANTY INFORMATION */
+
+        .support-warranty-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .support-info-card {
+            padding: 28px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+        }
+
+        .support-info-card > .icon {
+            width: 30px;
+            height: 30px;
+            color: #C4B5FD;
+        }
+
+        .support-info-card h3 {
+            font-size: 19px;
+            margin: 18px 0 12px;
+        }
+
+        .support-info-card p {
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .support-warranty-note {
+            margin-top: 26px;
+            padding: 22px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.07);
+        }
+
+        .support-warranty-note strong {
+            display: block;
+            color: #C4B5FD;
+            margin-bottom: 10px;
+        }
+
+        .support-warranty-note p {
+            color: #C5C5D3;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        /* 06 — SUPPORT PROCESS */
+
+        .support-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .support-process-step {
+            padding: 28px 22px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+        }
+
+        .support-step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid #8B5CF6;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.12);
+            color: #C4B5FD;
+            font-family: "Sora", sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .support-process-step h3 {
+            font-size: 17px;
+            margin: 20px 0 12px;
+        }
+
+        .support-process-step p {
+            color: #A1A1B5;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+
+        /* 07 — DELIVERY */
+
+        .support-delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .support-delivery-card {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            background: #191922;
+        }
+
+        .support-delivery-card.local {
+            border-color: #8B5CF6;
+            background:
+                radial-gradient(
+                    ellipse at top right,
+                    rgba(139, 92, 246, 0.13),
+                    transparent 70%
+                ),
+                #191922;
+        }
+
+        .support-delivery-label {
+            display: inline-block;
+            padding: 5px 10px;
+            margin-bottom: 20px;
+            border: 1px solid #454552;
+            border-radius: 5px;
+            color: #C4B5FD;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .support-delivery-card h3 {
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .support-delivery-price {
+            display: block;
+            font-family: "Sora", sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #C4B5FD;
+            margin-bottom: 8px;
+        }
+
+        .support-delivery-price small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #A1A1B5;
+        }
+
+        .support-delivery-estimate {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 0;
+            margin-top: 20px;
+            border-top: 1px solid #30303E;
+            border-bottom: 1px solid #30303E;
+            font-size: 14px;
+        }
+
+        .support-delivery-estimate .icon {
+            color: #C4B5FD;
+        }
+
+        .support-delivery-card p {
+            margin-top: 20px;
+            color: #A1A1B5;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+
+        /* 08 — FREQUENTLY ASKED QUESTIONS */
+
+        .support-faq-layout {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        .support-faq-navigation {
+            position: sticky;
+            top: 120px;
+            padding: 24px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 12px;
+        }
+
+        .support-faq-navigation h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .support-faq-navigation a {
+            display: block;
+            padding: 13px 0;
+            color: #A1A1B5;
+            font-size: 14px;
+            text-decoration: none;
+            border-bottom: 1px solid #30303E;
+            transition: color 0.2s;
+        }
+
+        .support-faq-navigation a:hover {
+            color: #C4B5FD;
+        }
+
+        .support-faq-navigation a:last-child {
+            border-bottom: 0;
+        }
+
+        .support-faq-group {
+            margin-bottom: 36px;
+            scroll-margin-top: 140px;
+        }
+
+        .support-faq-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .support-faq-group h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .support-faq-group h3 .icon {
+            color: #C4B5FD;
+        }
+
+        .support-faq-item {
+            overflow: hidden;
+            margin-bottom: 12px;
+            border: 1px solid #30303E;
+            border-radius: 10px;
+            background: #191922;
+        }
+
+        .support-faq-item[open] {
+            border-color: rgba(139, 92, 246, 0.65);
+        }
+
+        .support-faq-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 22px;
+            cursor: pointer;
+            list-style: none;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+            transition: color 0.2s;
+        }
+
+        .support-faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .support-faq-item summary::marker {
+            content: "";
+        }
+
+        .support-faq-item summary:hover {
+            color: #C4B5FD;
+        }
+
+        .support-faq-item summary .icon {
+            flex-shrink: 0;
+            width: 19px;
+            height: 19px;
+            color: #C4B5FD;
+            transition: transform 0.25s;
+        }
+
+        .support-faq-item[open] summary .icon {
+            transform: rotate(180deg);
+        }
+
+        .support-faq-answer {
+            padding: 0 22px 22px;
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .support-faq-answer a {
+            color: #C4B5FD;
+            text-decoration: underline;
+        }
+
+        .support-faq-answer p + p {
+            margin-top: 12px;
+        }
+
+
+        /* 09 — CONTACT CTA */
+
+        .support-contact-cta {
+            padding: 55px 30px;
+            border: 1px solid #454052;
+            border-radius: 16px;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(139, 92, 246, 0.16),
+                    transparent 75%
+                ),
+                #191922;
+            text-align: center;
+        }
+
+        .support-contact-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 24px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.12);
+            color: #C4B5FD;
+        }
+
+        .support-contact-icon .icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .support-contact-cta h2 {
+            font-size: clamp(28px, 4vw, 44px);
+            margin: 16px 0;
+        }
+
+        .support-contact-cta p {
+            max-width: 600px;
+            margin: 0 auto 26px;
+            color: #A1A1B5;
+            line-height: 1.85;
+        }
+
+        .support-contact-cta .support-actions {
+            justify-content: center;
+        }
+
+        #services,
+        #warranty,
+        #delivery,
+        #faq {
+            scroll-margin-top: 120px;
+        }
+
+        .support-quick-link:focus-visible,
+        .support-faq-item summary:focus-visible,
+        .support-faq-navigation a:focus-visible {
+            outline: 2px solid #C4B5FD;
+            outline-offset: 4px;
+        }
+
+
+        /* 10 — RESPONSIVE DESIGN */
+
+        @media (max-width: 1050px) {
+
+            .support-quick-links {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .support-services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .support-process-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .support-split {
+                gap: 30px;
+            }
+
+            .support-delivery-card {
+                padding: 24px;
+            }
+
+            .support-faq-layout {
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 24px;
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .support-split {
+                grid-template-columns: 1fr;
+            }
+
+            .support-split-image img {
+                height: 350px;
+            }
+
+            .support-warranty-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-delivery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-faq-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .support-faq-navigation {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .support-hero {
+                min-height: 400px;
+                padding: 60px 0;
+                background-position: 65% center;
+            }
+
+            .support-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .support-hero p {
+                font-size: 14px;
+            }
+
+            .support-quick-links {
+                gap: 10px;
+            }
+
+            .support-quick-link {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 18px 14px;
+            }
+
+            .support-quick-link strong {
+                font-size: 13px;
+            }
+
+            .support-services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-service-card {
+                padding: 24px;
+            }
+
+            .support-process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-split-image img {
+                height: 280px;
+            }
+
+            .support-faq-item summary {
+                padding: 17px;
+                font-size: 14px;
+            }
+
+            .support-faq-answer {
+                padding: 0 17px 18px;
+                font-size: 13px;
+            }
+
+            .support-contact-cta {
+                padding: 38px 20px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .support-quick-link,
+            .support-service-card,
+            .support-faq-item summary .icon {
+                transition: none;
+            }
+
+            .support-quick-link:hover,
+            .support-service-card:hover {
+                transform: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- 01 — SUPPORT HERO -->
+
+        <section class="support-hero">
+
+            <div class="container">
+
+                <div class="support-hero-content">
+
+                    <span class="eyebrow">
+
+                        Astrix Customer Care
+
+                    </span>
+
+                    <h1>
+
+                        Your Performance.
+
+                        <span class="text-primary">
+
+                            Our Priority.
+
+                        </span>
+
+                    </h1>
+
+                    <p>
+
+                        From choosing your first gaming PC
+                        to upgrading your existing setup,
+                        Astrix is designed to support you
+                        throughout your hardware journey.
+
+                        Explore our services, warranty information
+                        and frequently asked questions.
+
+                    </p>
+
+                    <div class="support-actions">
+
+                        <a href="#services"
+                           class="btn btn-primary">
+
+                            Explore Our Services
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                        <a href="contact.html"
+                           class="btn btn-outline">
+
+                            Contact Support
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 — BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    Support &amp; Services
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- 03 — QUICK SUPPORT LINKS -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="support-quick-links">
+
+                    <a href="#services"
+                       class="support-quick-link">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#wrench"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>Our Services</strong>
+
+                            <span>Hardware assistance</span>
+
+                        </div>
+
+                    </a>
+
+                    <a href="#warranty"
+                       class="support-quick-link">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#shield-check"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>Warranty</strong>
+
+                            <span>After-sales information</span>
+
+                        </div>
+
+                    </a>
+
+                    <a href="#delivery"
+                       class="support-quick-link">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#truck"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>Delivery</strong>
+
+                            <span>Rates and estimates</span>
+
+                        </div>
+
+                    </a>
+
+                    <a href="#faq"
+                       class="support-quick-link">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#info"></use>
+
+                        </svg>
+
+                        <div>
+
+                            <strong>FAQs</strong>
+
+                            <span>Find quick answers</span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04 — OUR SERVICES -->
+
+        <section class="section"
+                 id="services">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Built Around Your Needs
+
+                        </span>
+
+                        <h2>Our Services</h2>
+
+                        <p>
+
+                            Comprehensive hardware solutions
+                            for gamers, enthusiasts,
+                            creators and everyday users.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="support-services-grid">
+
+
+                    <!-- SERVICE 1 -->
+
+                    <article class="support-service-card">
+
+                        <div class="support-service-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#pc-case"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Custom PC Builder</h3>
+
+                        <p>
+
+                            Create a personalised computer
+                            configuration using hardware
+                            that matches your budget,
+                            preferences and computing needs.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Eight hardware categories
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Basic compatibility checks
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Real-time configuration pricing
+
+                            </li>
+
+                        </ul>
+
+                        <a href="pc-builder.html"
+                           class="btn btn-primary btn-sm">
+
+                            Start Your Build
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- SERVICE 2 -->
+
+                    <article class="support-service-card">
+
+                        <div class="support-service-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#wrench"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>PC Assembly</h3>
+
+                        <p>
+
+                            Our proposed assembly service
+                            focuses on careful component
+                            installation, cable management
+                            and system preparation.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Component installation
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Cable management
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                System preparation and inspection
+
+                            </li>
+
+                        </ul>
+
+                        <a href="contact.html"
+                           class="btn btn-outline btn-sm">
+
+                            Enquire About Assembly
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- SERVICE 3 -->
+
+                    <article class="support-service-card">
+
+                        <div class="support-service-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#headset"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Hardware Consultation</h3>
+
+                        <p>
+
+                            Explore suitable hardware
+                            configurations based on your
+                            intended usage, performance
+                            expectations and available budget.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Budget-based recommendations
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Gaming and productivity solutions
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Product selection guidance
+
+                            </li>
+
+                        </ul>
+
+                        <a href="pc-finder.html"
+                           class="btn btn-outline btn-sm">
+
+                            Find Your Ideal PC
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- SERVICE 4 -->
+
+                    <article class="support-service-card">
+
+                        <div class="support-service-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#cpu"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Hardware Upgrades</h3>
+
+                        <p>
+
+                            Discover ways to improve your
+                            existing computer through suitable
+                            component replacements and
+                            performance-oriented upgrades.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Processor and graphics upgrades
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Memory and storage expansion
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Cooling and power supply upgrades
+
+                            </li>
+
+                        </ul>
+
+                        <a href="components.html"
+                           class="btn btn-outline btn-sm">
+
+                            Explore Components
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- SERVICE 5 -->
+
+                    <article class="support-service-card">
+
+                        <div class="support-service-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#shield-check"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Warranty &amp; After-Sales</h3>
+
+                        <p>
+
+                            Understand how manufacturer
+                            warranties and after-sales
+                            assistance would support
+                            customers following a purchase.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Warranty information
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Technical issue assessment
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Illustrative claim assistance
+
+                            </li>
+
+                        </ul>
+
+                        <a href="#warranty"
+                           class="btn btn-outline btn-sm">
+
+                            View Warranty Information
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- SERVICE 6 -->
+
+                    <article class="support-service-card">
+
+                        <div class="support-service-icon">
+
+                            <svg class="icon"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#truck"></use>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Nationwide Delivery</h3>
+
+                        <p>
+
+                            Our retail concept provides
+                            a simulated delivery experience
+                            covering Sarawak, Sabah,
+                            Labuan and Peninsular Malaysia.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Nationwide delivery coverage
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Transparent regional rates
+
+                            </li>
+
+                            <li>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                                Illustrative delivery estimates
+
+                            </li>
+
+                        </ul>
+
+                        <a href="#delivery"
+                           class="btn btn-outline btn-sm">
+
+                            View Delivery Rates
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05 — CUSTOMER CARE -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="support-split">
+
+                    <div class="support-split-image">
+
+                        <img
+                            src="assets/images/corporate/support-care.jpg"
+                            alt="Customer support representative using a headset and laptop"
+                            loading="lazy"
+                        >
+
+                        <div class="support-image-caption">
+
+                            <strong>
+
+                                Customer-Focused Support
+
+                            </strong>
+
+                            <span>
+
+                                Illustrative customer service imagery
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="support-split-content">
+
+                        <span class="eyebrow">
+
+                            Beyond The Hardware
+
+                        </span>
+
+                        <h2>
+
+                            Support That Goes
+
+                            <span class="text-primary">
+
+                                Further.
+
+                            </span>
+
+                        </h2>
+
+                        <p>
+
+                            Choosing the right computer hardware
+                            can be challenging, especially when
+                            comparing different specifications,
+                            compatibility requirements and
+                            performance expectations.
+
+                        </p>
+
+                        <p>
+
+                            Astrix is designed around a
+                            customer-focused retail experience,
+                            combining accessible product information
+                            with interactive tools that help
+                            customers make informed decisions.
+
+                        </p>
+
+                        <p>
+
+                            Whether you are a first-time builder
+                            or an experienced PC enthusiast,
+                            our support concept is built around
+                            clear communication and personalised
+                            hardware solutions.
+
+                        </p>
+
+                        <a href="contact.html"
+                           class="btn btn-primary">
+
+                            Get In Touch
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 06 — WARRANTY INFORMATION -->
+
+        <section class="section"
+                 id="warranty">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Purchase With Confidence
+
+                        </span>
+
+                        <h2>Warranty &amp; After-Sales Support</h2>
+
+                        <p>
+
+                            Understanding product coverage,
+                            technical assistance and
+                            warranty responsibilities.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="support-warranty-grid">
+
+                    <article class="support-info-card">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#shield-check"></use>
+
+                        </svg>
+
+                        <h3>Manufacturer Warranty</h3>
+
+                        <p>
+
+                            Warranty periods and coverage
+                            vary depending on the manufacturer,
+                            product model, region and
+                            applicable warranty conditions.
+
+                            Customers should refer to the
+                            manufacturer's official documentation
+                            for accurate information.
+
+                        </p>
+
+                    </article>
+
+                    <article class="support-info-card">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#pc-case"></use>
+
+                        </svg>
+
+                        <h3>Prebuilt &amp; Custom PCs</h3>
+
+                        <p>
+
+                            Individual components within
+                            a computer system may have
+                            different warranty periods.
+
+                            System-level support would
+                            depend on the retailer's
+                            applicable service agreement
+                            and component coverage.
+
+                        </p>
+
+                    </article>
+
+                    <article class="support-info-card">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#wrench"></use>
+
+                        </svg>
+
+                        <h3>Technical Assistance</h3>
+
+                        <p>
+
+                            Technical assistance would
+                            normally involve identifying
+                            reported hardware issues,
+                            reviewing product information
+                            and determining appropriate
+                            troubleshooting or service options.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="support-warranty-note">
+
+                    <strong>
+
+                        Important Warranty Information
+
+                    </strong>
+
+                    <p>
+
+                        Warranty coverage may exclude
+                        accidental damage, misuse,
+                        unauthorised modifications or
+                        other conditions specified by
+                        the manufacturer.
+
+                        Astrix is an academic demonstration
+                        and does not issue actual warranties,
+                        process warranty claims or provide
+                        physical repair services.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 07 — WARRANTY SUPPORT PROCESS -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            How It Would Work
+
+                        </span>
+
+                        <h2>Warranty Support Process</h2>
+
+                        <p>
+
+                            An illustrative overview of
+                            a typical hardware warranty
+                            assistance procedure.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="support-process-grid">
+
+                    <article class="support-process-step">
+
+                        <span class="support-step-number">
+
+                            01
+
+                        </span>
+
+                        <h3>Submit an Enquiry</h3>
+
+                        <p>
+
+                            Describe the product,
+                            reported issue and
+                            relevant purchase information.
+
+                        </p>
+
+                    </article>
+
+                    <article class="support-process-step">
+
+                        <span class="support-step-number">
+
+                            02
+
+                        </span>
+
+                        <h3>Initial Assessment</h3>
+
+                        <p>
+
+                            Review the reported problem
+                            and determine whether further
+                            technical inspection is required.
+
+                        </p>
+
+                    </article>
+
+                    <article class="support-process-step">
+
+                        <span class="support-step-number">
+
+                            03
+
+                        </span>
+
+                        <h3>Warranty Review</h3>
+
+                        <p>
+
+                            Check the applicable warranty
+                            terms and identify potential
+                            service or claim options.
+
+                        </p>
+
+                    </article>
+
+                    <article class="support-process-step">
+
+                        <span class="support-step-number">
+
+                            04
+
+                        </span>
+
+                        <h3>Proposed Resolution</h3>
+
+                        <p>
+
+                            Communicate the appropriate
+                            repair, replacement or
+                            alternative assistance options,
+                            subject to warranty conditions.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <p class="text-muted"
+                   style="
+                       font-size: 12px;
+                       margin-top: 24px;
+                       line-height: 1.8;
+                   ">
+
+                    This process is provided for educational
+                    purposes only. No actual warranty claims
+                    are processed through Astrix.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 08 — DELIVERY INFORMATION -->
+
+        <section class="section"
+                 id="delivery">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            From Sarawak To Malaysia
+
+                        </span>
+
+                        <h2>Nationwide Delivery</h2>
+
+                        <p>
+
+                            Simple regional delivery rates
+                            and estimated delivery periods
+                            for our simulated checkout.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="support-delivery-grid">
+
+
+                    <!-- SARAWAK -->
+
+                    <article class="support-delivery-card local">
+
+                        <span class="support-delivery-label">
+
+                            Home Region
+
+                        </span>
+
+                        <h3>Sarawak</h3>
+
+                        <strong class="support-delivery-price">
+
+                            RM30
+
+                            <small>/ order</small>
+
+                        </strong>
+
+                        <div class="support-delivery-estimate">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#truck"></use>
+
+                            </svg>
+
+                            3–7 working days
+
+                        </div>
+
+                        <p>
+
+                            Standard delivery covering
+                            destinations within Sarawak,
+                            including Kuching, Sibu,
+                            Bintulu and Miri.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- SABAH AND LABUAN -->
+
+                    <article class="support-delivery-card">
+
+                        <span class="support-delivery-label">
+
+                            East Malaysia
+
+                        </span>
+
+                        <h3>Sabah &amp; Labuan</h3>
+
+                        <strong class="support-delivery-price">
+
+                            RM50
+
+                            <small>/ order</small>
+
+                        </strong>
+
+                        <div class="support-delivery-estimate">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#truck"></use>
+
+                            </svg>
+
+                            5–10 working days
+
+                        </div>
+
+                        <p>
+
+                            Standard delivery covering
+                            destinations throughout Sabah
+                            and the Federal Territory
+                            of Labuan.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- PENINSULAR MALAYSIA -->
+
+                    <article class="support-delivery-card">
+
+                        <span class="support-delivery-label">
+
+                            West Malaysia
+
+                        </span>
+
+                        <h3>Peninsular Malaysia</h3>
+
+                        <strong class="support-delivery-price">
+
+                            RM80
+
+                            <small>/ order</small>
+
+                        </strong>
+
+                        <div class="support-delivery-estimate">
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#truck"></use>
+
+                            </svg>
+
+                            5–10 working days
+
+                        </div>
+
+                        <p>
+
+                            Standard delivery covering
+                            all states and federal territories
+                            within Peninsular Malaysia.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="support-warranty-note">
+
+                    <strong>
+
+                        Delivery Terms
+
+                    </strong>
+
+                    <p>
+
+                        Delivery charges are calculated
+                        automatically during checkout
+                        based on the selected Malaysian state.
+
+                        The displayed rates and delivery
+                        estimates are fictional and provided
+                        for demonstration purposes only.
+
+                        No actual courier bookings,
+                        shipments or deliveries are made.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 09 — FREQUENTLY ASKED QUESTIONS -->
+
+        <section class="section section-dark"
+                 id="faq">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Need An Answer?
+
+                        </span>
+
+                        <h2>Frequently Asked Questions</h2>
+
+                        <p>
+
+                            Find answers to common questions
+                            about Astrix, our products,
+                            interactive tools and services.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="support-faq-layout">
+
+
+                    <!-- FAQ NAVIGATION -->
+
+                    <aside class="support-faq-navigation">
+
+                        <h3>Browse Topics</h3>
+
+                        <nav aria-label="FAQ categories">
+
+                            <a href="#faq-general">
+
+                                General Information
+
+                            </a>
+
+                            <a href="#faq-products">
+
+                                Products &amp; PC Builds
+
+                            </a>
+
+                            <a href="#faq-orders">
+
+                                Orders &amp; Payments
+
+                            </a>
+
+                            <a href="#faq-delivery">
+
+                                Delivery &amp; Warranty
+
+                            </a>
+
+                        </nav>
+
+                    </aside>
+
+
+                    <!-- FAQ CONTENT -->
+
+                    <div>
+
+
+                        <!-- GENERAL INFORMATION -->
+
+                        <section class="support-faq-group"
+                                 id="faq-general">
+
+                            <h3>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#info"></use>
+
+                                </svg>
+
+                                General Information
+
+                            </h3>
+
+
+                            <!-- QUESTION 1 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    What is Astrix?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    Astrix is a fictional Malaysian
+                                    gaming PC and computer hardware
+                                    retailer developed for the
+                                    IMD318 academic website project
+                                    at Universiti Teknologi MARA.
+
+                                    The website demonstrates
+                                    a modern online retail experience.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 2 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Where is Astrix based?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    Astrix is conceptually based
+                                    in Kuching, Sarawak, Malaysia.
+
+                                    Its company background
+                                    and business operations
+                                    are fictional.
+
+                                    Learn more on our
+
+                                    <a href="about.html">
+
+                                        About Us page.
+
+                                    </a>
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 3 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Is Astrix an official hardware distributor?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    No. Astrix does not claim
+                                    official affiliation,
+                                    authorised distributor status
+                                    or commercial partnerships
+                                    with any featured hardware brand.
+
+                                    Third-party brands and
+                                    products are included for
+                                    educational demonstration.
+
+                                </div>
+
+                            </details>
+
+                        </section>
+
+
+                        <!-- PRODUCTS AND PC BUILDS -->
+
+                        <section class="support-faq-group"
+                                 id="faq-products">
+
+                            <h3>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#pc-case"></use>
+
+                                </svg>
+
+                                Products &amp; PC Builds
+
+                            </h3>
+
+
+                            <!-- QUESTION 4 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    What gaming PC series are available?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    Astrix features five
+                                    exclusive gaming PC series:
+                                    PULSE, NOVA, ECLIPSE,
+                                    TITAN and INFINITY.
+
+                                    Each series represents
+                                    a different budget and
+                                    performance category.
+
+                                    Explore all configurations
+                                    on the
+
+                                    <a href="gaming-pcs.html">
+
+                                        Gaming PCs page.
+
+                                    </a>
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 5 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Can I customise my own gaming PC?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    Yes. The
+
+                                    <a href="pc-builder.html">
+
+                                        Custom PC Builder
+
+                                    </a>
+
+                                    allows you to select
+                                    components across eight
+                                    hardware categories,
+                                    view configuration pricing
+                                    and review basic compatibility
+                                    information before adding
+                                    your build to the demo cart.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 6 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Does the PC builder guarantee compatibility?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    No. The builder provides
+                                    basic compatibility checks
+                                    using the specifications
+                                    available in our demonstration
+                                    product database.
+
+                                    It cannot guarantee complete
+                                    physical, electrical,
+                                    firmware or thermal compatibility.
+
+                                    Actual PC builds require
+                                    verification against official
+                                    manufacturer specifications.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 7 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    How do I choose a PC within my budget?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    Use the
+
+                                    <a href="pc-finder.html">
+
+                                        Budget PC Finder
+
+                                    </a>
+
+                                    to select your budget,
+                                    intended usage and
+                                    preferred gaming resolution.
+
+                                    The tool evaluates the
+                                    available prebuilt configurations
+                                    and provides illustrative
+                                    recommendations based
+                                    on your selections.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 8 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Can I compare different products?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    Yes. Add up to three
+                                    products from the same
+                                    product category to the
+
+                                    <a href="compare.html">
+
+                                        Product Comparison
+
+                                    </a>
+
+                                    page to review their
+                                    prices and specifications
+                                    side by side.
+
+                                </div>
+
+                            </details>
+
+                        </section>
+
+
+                        <!-- ORDERS AND PAYMENTS -->
+
+                        <section class="support-faq-group"
+                                 id="faq-orders">
+
+                            <h3>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#shopping-cart"></use>
+
+                                </svg>
+
+                                Orders &amp; Payments
+
+                            </h3>
+
+
+                            <!-- QUESTION 9 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Can I purchase products from Astrix?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    You can explore the catalogue,
+                                    add products to your cart
+                                    and complete a simulated
+                                    checkout process.
+
+                                    However, Astrix is not
+                                    an operating retailer.
+
+                                    No actual purchases,
+                                    payments or deliveries
+                                    are conducted.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 10 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    What payment methods are supported?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    The simulated checkout
+                                    offers FPX online banking,
+                                    credit or debit card,
+                                    and e-wallet options.
+
+                                    These are demonstration
+                                    selections only.
+
+                                    No banking credentials,
+                                    card numbers or actual
+                                    payment details are required.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 11 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Do I need an account to use Astrix?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    No. All website features
+                                    are available without
+                                    account registration.
+
+                                    The simulated checkout
+                                    uses a guest checkout process.
+
+                                    Cart, wishlist and comparison
+                                    selections are stored locally
+                                    in your browser.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 12 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    What happens after I complete checkout?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    A fictional order reference
+                                    and confirmation page
+                                    are generated in your browser.
+
+                                    You can review your order
+                                    summary and print a copy
+                                    for demonstration purposes.
+
+                                    No confirmation email
+                                    or actual shipment is generated.
+
+                                </div>
+
+                            </details>
+
+                        </section>
+
+
+                        <!-- DELIVERY AND WARRANTY -->
+
+                        <section class="support-faq-group"
+                                 id="faq-delivery">
+
+                            <h3>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#truck"></use>
+
+                                </svg>
+
+                                Delivery &amp; Warranty
+
+                            </h3>
+
+
+                            <!-- QUESTION 13 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Does Astrix deliver throughout Malaysia?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    The simulated delivery
+                                    system covers Sarawak,
+                                    Sabah, Labuan and
+                                    Peninsular Malaysia.
+
+                                    International delivery
+                                    is not included in
+                                    this website demonstration.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 14 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    How much does delivery cost?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    The fictional flat delivery
+                                    rates are RM30 for Sarawak,
+                                    RM50 for Sabah and Labuan,
+                                    and RM80 for Peninsular Malaysia.
+
+                                    The appropriate rate
+                                    is calculated during checkout.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 15 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    How long does delivery take?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    The illustrative delivery
+                                    estimate is 3–7 working days
+                                    for Sarawak and 5–10 working
+                                    days for Sabah, Labuan
+                                    and Peninsular Malaysia.
+
+                                    These estimates do not
+                                    represent actual courier
+                                    delivery commitments.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 16 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    Are all products covered by the same warranty?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    No. Actual warranty coverage
+                                    depends on the manufacturer,
+                                    product model and applicable
+                                    regional warranty conditions.
+
+                                    Refer to official manufacturer
+                                    documentation for verified
+                                    warranty information.
+
+                                    Astrix does not issue
+                                    real product warranties.
+
+                                </div>
+
+                            </details>
+
+
+                            <!-- QUESTION 17 -->
+
+                            <details class="support-faq-item">
+
+                                <summary>
+
+                                    How can I contact Astrix for assistance?
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#chevron-down"></use>
+
+                                    </svg>
+
+                                </summary>
+
+                                <div class="support-faq-answer">
+
+                                    Visit our
+
+                                    <a href="contact.html">
+
+                                        Contact Us page
+
+                                    </a>
+
+                                    and select the appropriate
+                                    enquiry category.
+
+                                    The contact form demonstrates
+                                    enquiry submission and
+                                    validation without sending
+                                    information to an actual
+                                    customer support team.
+
+                                </div>
+
+                            </details>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 10 — CONTACT SUPPORT -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="support-contact-cta">
+
+                    <div class="support-contact-icon">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#headset"></use>
+
+                        </svg>
+
+                    </div>
+
+                    <span class="eyebrow">
+
+                        We're Here To Help
+
+                    </span>
+
+                    <h2>
+
+                        Still Have
+
+                        <span class="text-primary">
+
+                            Questions?
+
+                        </span>
+
+                    </h2>
+
+                    <p>
+
+                        Whether you need help selecting hardware,
+                        planning a custom PC or understanding
+                        our simulated retail services,
+                        explore our customer enquiry experience.
+
+                    </p>
+
+                    <div class="support-actions">
+
+                        <a href="contact.html"
+                           class="btn btn-primary">
+
+                            Contact Our Team
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                        <a href="pc-finder.html"
+                           class="btn btn-outline">
+
+                            Find Your Ideal PC
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 11 — ACADEMIC NOTICE -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="alert alert-info">
+
+                    <svg class="icon"
+                         aria-hidden="true">
+
+                        <use href="assets/icons/icons.svg#info"></use>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>
+
+                            Academic Demonstration Notice
+
+                        </strong>
+
+                        <p style="margin-top: 10px;">
+
+                            Astrix is a fictional company
+                            developed for the IMD318
+                            academic website project.
+
+                            All described services,
+                            delivery arrangements,
+                            warranty procedures and
+                            customer support operations
+                            are illustrative.
+
+                            No actual commercial services
+                            are provided through this website.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

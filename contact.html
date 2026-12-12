@@ -1,0 +1,1979 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Contact Astrix for product enquiries, custom PC consultations, hardware upgrades and customer support.">
+    <meta name="theme-color" content="#0D0D12">
+
+    <title>Contact Us | ASTRIX</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/contact.js" defer></script>
+
+    <style>
+
+        /* 01 — CONTACT HERO */
+
+        .contact-hero {
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 1px solid #30303E;
+            background:
+                radial-gradient(
+                    ellipse at top center,
+                    rgba(139, 92, 246, 0.18),
+                    transparent 75%
+                ),
+                #0D0D12;
+        }
+
+        .contact-hero-content {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .contact-hero h1 {
+            font-size: clamp(38px, 5.5vw, 64px);
+            line-height: 1.2;
+            letter-spacing: -2px;
+            margin: 18px 0 22px;
+        }
+
+        .contact-hero p {
+            max-width: 620px;
+            margin: 0 auto;
+            color: #A1A1B5;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+
+        /* 02 — CONTACT LAYOUT */
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+            gap: 35px;
+            align-items: start;
+        }
+
+        .contact-information {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-info-card {
+            padding: 30px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+        }
+
+        .contact-info-card h2 {
+            font-size: 25px;
+            margin: 14px 0 16px;
+        }
+
+        .contact-info-intro {
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.85;
+            margin-bottom: 28px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 22px 0;
+            border-top: 1px solid #30303E;
+        }
+
+        .contact-info-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.1);
+            color: #C4B5FD;
+        }
+
+        .contact-info-icon .icon {
+            width: 22px;
+            height: 22px;
+        }
+
+        .contact-info-item h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .contact-info-item p {
+            color: #A1A1B5;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-info-item .contact-detail {
+            color: #E5E5EF;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .contact-info-item .contact-small-note {
+            color: #A1A1B5;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+
+        /* 03 — HEADQUARTERS IMAGE */
+
+        .contact-location-card {
+            overflow: hidden;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+        }
+
+        .contact-location-image {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .contact-location-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+        }
+
+        .contact-location-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 50px 24px 22px;
+            background: linear-gradient(
+                transparent,
+                rgba(13, 13, 18, 0.95)
+            );
+        }
+
+        .contact-location-overlay span {
+            color: #C4B5FD;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .contact-location-overlay h3 {
+            font-size: 24px;
+            margin-top: 8px;
+        }
+
+        .contact-location-caption {
+            padding: 22px 24px;
+        }
+
+        .contact-location-caption p {
+            color: #A1A1B5;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* 04 — BUSINESS HOURS */
+
+        .contact-hours-card {
+            padding: 26px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+        }
+
+        .contact-hours-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .contact-hours-card h3 .icon {
+            color: #C4B5FD;
+        }
+
+        .contact-hours-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 0;
+            border-top: 1px solid #30303E;
+            font-size: 13px;
+        }
+
+        .contact-hours-row span {
+            color: #A1A1B5;
+        }
+
+        .contact-hours-row strong {
+            color: #E5E5EF;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .contact-hours-note {
+            color: #A1A1B5;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-top: 16px;
+        }
+
+
+        /* 05 — ENQUIRY FORM */
+
+        .contact-form-card {
+            padding: 36px;
+            background: #191922;
+            border: 1px solid #30303E;
+            border-radius: 16px;
+        }
+
+        .contact-form-card h2 {
+            font-size: clamp(24px, 3vw, 32px);
+            margin: 14px 0 16px;
+        }
+
+        .contact-form-intro {
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.85;
+            margin-bottom: 25px;
+        }
+
+        .contact-required-note {
+            color: #A1A1B5;
+            font-size: 12px;
+            margin-bottom: 26px;
+        }
+
+        .contact-required {
+            color: #C4B5FD;
+        }
+
+        .contact-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .contact-field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .contact-field-full {
+            grid-column: 1 / -1;
+        }
+
+        .contact-field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #E5E5EF;
+        }
+
+        .contact-field input,
+        .contact-field select,
+        .contact-field textarea {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 14px 15px;
+            background: #101017;
+            border: 1px solid #363644;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-family: "DM Sans", sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            transition:
+                border-color 0.2s,
+                box-shadow 0.2s;
+        }
+
+        .contact-field input,
+        .contact-field select {
+            min-height: 49px;
+        }
+
+        .contact-field textarea {
+            min-height: 190px;
+            resize: vertical;
+        }
+
+        .contact-field input::placeholder,
+        .contact-field textarea::placeholder {
+            color: #77778C;
+        }
+
+        .contact-field select {
+            color-scheme: dark;
+        }
+
+        .contact-field select option {
+            background: #191922;
+            color: #FFFFFF;
+        }
+
+        .contact-field input:focus,
+        .contact-field select:focus,
+        .contact-field textarea:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+        }
+
+        .contact-field [aria-invalid="true"] {
+            border-color: #F87171;
+        }
+
+        .contact-field [aria-invalid="true"]:focus {
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+        }
+
+        .contact-field-help {
+            color: #A1A1B5;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .contact-field-error {
+            color: #FCA5A5;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .contact-field-error:empty {
+            display: none;
+        }
+
+        .contact-message-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .contact-character-count {
+            flex-shrink: 0;
+            color: #A1A1B5;
+            font-size: 11px;
+        }
+
+
+        /* 06 — DEMONSTRATION NOTICE */
+
+        .contact-demo-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 20px;
+            margin: 26px 0;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.07);
+        }
+
+        .contact-demo-notice > .icon {
+            color: #C4B5FD;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-demo-notice strong {
+            display: block;
+            font-size: 13px;
+            color: #C4B5FD;
+            margin-bottom: 8px;
+        }
+
+        .contact-demo-notice p {
+            color: #C5C5D3;
+            font-size: 12px;
+            line-height: 1.85;
+        }
+
+
+        /* 07 — ACKNOWLEDGEMENT */
+
+        .contact-consent {
+            padding: 18px;
+            background: #101017;
+            border: 1px solid #30303E;
+            border-radius: 8px;
+        }
+
+        .contact-consent label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #D4D4DF;
+        }
+
+        .contact-consent input {
+            width: 17px;
+            height: 17px;
+            margin-top: 4px;
+            flex-shrink: 0;
+            accent-color: #8B5CF6;
+        }
+
+        .contact-consent input:focus-visible {
+            outline: 2px solid #C4B5FD;
+            outline-offset: 3px;
+        }
+
+        .contact-consent .contact-field-error {
+            margin-top: 10px;
+        }
+
+
+        /* 08 — FORM ACTIONS */
+
+        .contact-form-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .contact-form-actions .btn-primary {
+            min-width: 180px;
+        }
+
+        .contact-privacy-note {
+            color: #A1A1B5;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-top: 18px;
+        }
+
+        .contact-form-error-summary {
+            padding: 16px 18px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 8px;
+            background: rgba(248, 113, 113, 0.07);
+            color: #FCA5A5;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* 09 — SUCCESS STATE */
+
+        .contact-success {
+            padding: 35px 0 15px;
+            text-align: center;
+        }
+
+        .contact-success-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 24px;
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            border-radius: 50%;
+            background: rgba(52, 211, 153, 0.1);
+            color: #34D399;
+        }
+
+        .contact-success-icon .icon {
+            width: 42px;
+            height: 42px;
+        }
+
+        .contact-success h3 {
+            font-size: 27px;
+            margin: 16px 0;
+        }
+
+        .contact-success > p {
+            max-width: 480px;
+            margin: 0 auto 24px;
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .contact-reference-card {
+            padding: 24px;
+            margin: 28px 0;
+            border: 1px solid #454052;
+            border-radius: 12px;
+            background: #101017;
+        }
+
+        .contact-reference-card > span {
+            display: block;
+            color: #A1A1B5;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .contact-reference-card > strong {
+            display: block;
+            font-family: "Sora", sans-serif;
+            font-size: clamp(20px, 3vw, 28px);
+            color: #C4B5FD;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-success-details {
+            margin-top: 24px;
+            text-align: left;
+        }
+
+        .contact-success-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 13px 0;
+            border-top: 1px solid #30303E;
+            font-size: 13px;
+        }
+
+        .contact-success-row span {
+            color: #A1A1B5;
+        }
+
+        .contact-success-row strong {
+            max-width: 65%;
+            text-align: right;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-success-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+
+        /* 10 — QUICK ASSISTANCE */
+
+        .contact-assistance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .contact-assistance-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px;
+            border: 1px solid #30303E;
+            border-radius: 14px;
+            background: #191922;
+            transition:
+                border-color 0.25s,
+                transform 0.25s;
+        }
+
+        .contact-assistance-card:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-4px);
+        }
+
+        .contact-assistance-card > .icon {
+            width: 32px;
+            height: 32px;
+            color: #C4B5FD;
+        }
+
+        .contact-assistance-card h3 {
+            font-size: 20px;
+            margin: 20px 0 12px;
+        }
+
+        .contact-assistance-card p {
+            color: #A1A1B5;
+            font-size: 14px;
+            line-height: 1.85;
+            margin-bottom: 24px;
+        }
+
+        .contact-assistance-card .btn {
+            margin-top: auto;
+        }
+
+        #contact-form-section {
+            scroll-margin-top: 120px;
+        }
+
+        .contact-form-card [hidden] {
+            display: none !important;
+        }
+
+
+        /* 11 — RESPONSIVE DESIGN */
+
+        @media (max-width: 1000px) {
+
+            .contact-layout {
+                grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+                gap: 24px;
+            }
+
+            .contact-form-card {
+                padding: 26px;
+            }
+
+            .contact-info-card {
+                padding: 24px;
+            }
+
+            .contact-form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-card {
+                order: -1;
+            }
+
+            .contact-form-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .contact-assistance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-location-image {
+                height: 340px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contact-hero {
+                padding: 60px 0;
+            }
+
+            .contact-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .contact-hero p {
+                font-size: 14px;
+            }
+
+            .contact-form-card {
+                padding: 22px 18px;
+            }
+
+            .contact-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info-card {
+                padding: 24px 20px;
+            }
+
+            .contact-location-image {
+                height: 260px;
+            }
+
+            .contact-demo-notice {
+                padding: 16px;
+            }
+
+            .contact-form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .contact-form-actions .btn {
+                width: 100%;
+            }
+
+            .contact-success-actions {
+                flex-direction: column;
+            }
+
+            .contact-success-actions .btn {
+                width: 100%;
+            }
+
+            .contact-success-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .contact-success-row strong {
+                max-width: 100%;
+                text-align: left;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .contact-assistance-card,
+            .contact-field input,
+            .contact-field select,
+            .contact-field textarea {
+                transition: none;
+            }
+
+            .contact-assistance-card:hover {
+                transform: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+
+        <!-- 01 — CONTACT HERO -->
+
+        <section class="contact-hero">
+
+            <div class="container">
+
+                <div class="contact-hero-content">
+
+                    <span class="eyebrow">
+
+                        Let's Connect
+
+                    </span>
+
+                    <h1>
+
+                        Great Builds Start With
+
+                        <span class="text-primary">
+
+                            A Conversation.
+
+                        </span>
+
+                    </h1>
+
+                    <p>
+
+                        Have a question about our products,
+                        planning your next gaming PC or
+                        looking for hardware assistance?
+
+                        Explore our customer enquiry experience
+                        and discover how Astrix is designed
+                        to support your technology journey.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 — BREADCRUMB -->
+
+        <div class="container">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <span aria-hidden="true">/</span>
+
+                <span class="current"
+                      aria-current="page">
+
+                    Contact Us
+
+                </span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- 03 — CONTACT INFORMATION AND FORM -->
+
+        <section class="section"
+                 id="contact-form-section">
+
+            <div class="container">
+
+                <div class="contact-layout">
+
+
+                    <!-- LEFT COLUMN -->
+
+                    <aside class="contact-information"
+                           aria-label="Company contact information">
+
+
+                        <!-- COMPANY INFORMATION -->
+
+                        <div class="contact-info-card">
+
+                            <span class="eyebrow">
+
+                                Get In Touch
+
+                            </span>
+
+                            <h2>Contact Information</h2>
+
+                            <p class="contact-info-intro">
+
+                                Our customer support concept
+                                is designed to provide assistance
+                                across product enquiries,
+                                custom configurations and
+                                after-sales services.
+
+                            </p>
+
+
+                            <!-- HEADQUARTERS -->
+
+                            <div class="contact-info-item">
+
+                                <div class="contact-info-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#map-pin"></use>
+
+                                    </svg>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Headquarters</h3>
+
+                                    <p class="contact-detail">
+
+                                        Kuching, Sarawak, Malaysia
+
+                                    </p>
+
+                                    <p class="contact-small-note">
+
+                                        Fictional corporate location.
+                                        No physical retail premises.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="contact-info-item">
+
+                                <div class="contact-info-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#mail"></use>
+
+                                    </svg>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Email Address</h3>
+
+                                    <p class="contact-detail">
+
+                                        support@astrix.example
+
+                                    </p>
+
+                                    <p class="contact-small-note">
+
+                                        Demonstration email address.
+                                        Not monitored.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TELEPHONE -->
+
+                            <div class="contact-info-item">
+
+                                <div class="contact-info-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#headset"></use>
+
+                                    </svg>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Customer Support</h3>
+
+                                    <p class="contact-detail">
+
+                                        +60 82 XXX XXX
+
+                                    </p>
+
+                                    <p class="contact-small-note">
+
+                                        Illustrative telephone number.
+                                        No active telephone service.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- COVERAGE -->
+
+                            <div class="contact-info-item">
+
+                                <div class="contact-info-icon">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#truck"></use>
+
+                                    </svg>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Service Coverage</h3>
+
+                                    <p class="contact-detail">
+
+                                        Nationwide Malaysia
+
+                                    </p>
+
+                                    <p>
+
+                                        Sarawak, Sabah, Labuan
+                                        and Peninsular Malaysia.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- KUCHING IMAGE -->
+
+                        <div class="contact-location-card">
+
+                            <div class="contact-location-image">
+
+                                <img
+                                    src="assets/images/corporate/contact-kuching.jpg"
+                                    alt="Sarawak State Legislative Assembly building in Kuching"
+                                    loading="lazy"
+                                >
+
+                                <div class="contact-location-overlay">
+
+                                    <span>
+
+                                        Proudly Sarawak Born
+
+                                    </span>
+
+                                    <h3>Kuching, Malaysia</h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="contact-location-caption">
+
+                                <p>
+
+                                    Rooted in Sarawak and
+                                    designed for a nationwide
+                                    audience.
+
+                                    This photograph illustrates
+                                    Astrix's fictional home city
+                                    and does not depict its
+                                    corporate premises.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUSINESS HOURS -->
+
+                        <div class="contact-hours-card">
+
+                            <h3>
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#info"></use>
+
+                                </svg>
+
+                                Business Hours
+
+                            </h3>
+
+                            <div class="contact-hours-row">
+
+                                <span>Monday – Saturday</span>
+
+                                <strong>10:00 AM – 7:00 PM</strong>
+
+                            </div>
+
+                            <div class="contact-hours-row">
+
+                                <span>Sunday</span>
+
+                                <strong>Closed</strong>
+
+                            </div>
+
+                            <div class="contact-hours-row">
+
+                                <span>Public Holidays</span>
+
+                                <strong>Closed</strong>
+
+                            </div>
+
+                            <p class="contact-hours-note">
+
+                                Malaysian Time (MYT, UTC+8).
+                                Business hours are fictional
+                                and provided for demonstration
+                                purposes only.
+
+                            </p>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- RIGHT COLUMN — ENQUIRY FORM -->
+
+                    <div class="contact-form-card">
+
+                        <span class="eyebrow">
+
+                            Customer Enquiries
+
+                        </span>
+
+                        <h2>Send Us a Message</h2>
+
+                        <p class="contact-form-intro">
+
+                            Select an enquiry category and
+                            provide the relevant information
+                            below to experience our
+                            simulated customer support form.
+
+                        </p>
+
+
+                        <!-- FORM -->
+
+                        <form id="contact-form"
+                              autocomplete="off"
+                              novalidate>
+
+
+                            <!-- REQUIRED FIELD NOTICE -->
+
+                            <p class="contact-required-note">
+
+                                Fields marked with
+
+                                <span class="contact-required">*</span>
+
+                                are required.
+
+                            </p>
+
+
+                            <!-- ERROR SUMMARY -->
+
+                            <div
+                                id="contact-error-summary"
+                                class="contact-form-error-summary"
+                                role="alert"
+                                tabindex="-1"
+                                hidden
+                            >
+
+                                Please review the highlighted
+                                fields before submitting
+                                your enquiry.
+
+                            </div>
+
+
+                            <div class="contact-form-grid">
+
+
+                                <!-- FULL NAME -->
+
+                                <div class="contact-field">
+
+                                    <label for="contact-name">
+
+                                        Full Name
+
+                                        <span class="contact-required">*</span>
+
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="contact-name"
+                                        name="fullName"
+                                        placeholder="e.g. Demo Customer"
+                                        minlength="2"
+                                        maxlength="100"
+                                        aria-describedby="contact-name-error"
+                                        required
+                                    >
+
+                                    <span
+                                        id="contact-name-error"
+                                        class="contact-field-error"
+                                    ></span>
+
+                                </div>
+
+
+                                <!-- EMAIL ADDRESS -->
+
+                                <div class="contact-field">
+
+                                    <label for="contact-email">
+
+                                        Email Address
+
+                                        <span class="contact-required">*</span>
+
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="contact-email"
+                                        name="email"
+                                        placeholder="customer@example.com"
+                                        maxlength="150"
+                                        aria-describedby="contact-email-error"
+                                        required
+                                    >
+
+                                    <span
+                                        id="contact-email-error"
+                                        class="contact-field-error"
+                                    ></span>
+
+                                </div>
+
+
+                                <!-- PHONE NUMBER -->
+
+                                <div class="contact-field">
+
+                                    <label for="contact-phone">
+
+                                        Phone Number (Optional)
+
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="contact-phone"
+                                        name="phone"
+                                        placeholder="Optional demo number"
+                                        maxlength="20"
+                                        aria-describedby="contact-phone-help contact-phone-error"
+                                    >
+
+                                    <span
+                                        id="contact-phone-help"
+                                        class="contact-field-help"
+                                    >
+
+                                        You may leave this field blank.
+
+                                    </span>
+
+                                    <span
+                                        id="contact-phone-error"
+                                        class="contact-field-error"
+                                    ></span>
+
+                                </div>
+
+
+                                <!-- ENQUIRY CATEGORY -->
+
+                                <div class="contact-field">
+
+                                    <label for="contact-category">
+
+                                        Enquiry Category
+
+                                        <span class="contact-required">*</span>
+
+                                    </label>
+
+                                    <select
+                                        id="contact-category"
+                                        name="category"
+                                        aria-describedby="contact-category-error"
+                                        required
+                                    >
+
+                                        <option value="">
+
+                                            Select a category
+
+                                        </option>
+
+                                        <option value="general">
+
+                                            General Enquiry
+
+                                        </option>
+
+                                        <option value="product">
+
+                                            Product Information
+
+                                        </option>
+
+                                        <option value="custom-pc">
+
+                                            Custom PC Consultation
+
+                                        </option>
+
+                                        <option value="upgrade">
+
+                                            Hardware Upgrades
+
+                                        </option>
+
+                                        <option value="warranty">
+
+                                            Warranty &amp; Technical Support
+
+                                        </option>
+
+                                        <option value="order">
+
+                                            Order &amp; Delivery
+
+                                        </option>
+
+                                        <option value="business">
+
+                                            Business &amp; Bulk Purchases
+
+                                        </option>
+
+                                    </select>
+
+                                    <span
+                                        id="contact-category-error"
+                                        class="contact-field-error"
+                                    ></span>
+
+                                </div>
+
+
+                                <!-- SUBJECT -->
+
+                                <div class="contact-field contact-field-full">
+
+                                    <label for="contact-subject">
+
+                                        Subject
+
+                                        <span class="contact-required">*</span>
+
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="contact-subject"
+                                        name="subject"
+                                        placeholder="Briefly describe your enquiry"
+                                        minlength="5"
+                                        maxlength="120"
+                                        aria-describedby="contact-subject-error"
+                                        required
+                                    >
+
+                                    <span
+                                        id="contact-subject-error"
+                                        class="contact-field-error"
+                                    ></span>
+
+                                </div>
+
+
+                                <!-- MESSAGE -->
+
+                                <div class="contact-field contact-field-full">
+
+                                    <label for="contact-message">
+
+                                        Your Message
+
+                                        <span class="contact-required">*</span>
+
+                                    </label>
+
+                                    <textarea
+                                        id="contact-message"
+                                        name="message"
+                                        rows="7"
+                                        minlength="20"
+                                        maxlength="1500"
+                                        placeholder="Tell us how we can help. You may include your preferred PC specifications, budget or general hardware questions."
+                                        aria-describedby="contact-message-help contact-message-error contact-character-count"
+                                        required
+                                    ></textarea>
+
+                                    <div class="contact-message-meta">
+
+                                        <span
+                                            id="contact-message-help"
+                                            class="contact-field-help"
+                                        >
+
+                                            Minimum 20 characters.
+
+                                        </span>
+
+                                        <span
+                                            id="contact-character-count"
+                                            class="contact-character-count"
+                                        >
+
+                                            0 / 1500
+
+                                        </span>
+
+                                    </div>
+
+                                    <span
+                                        id="contact-message-error"
+                                        class="contact-field-error"
+                                    ></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACADEMIC DEMONSTRATION NOTICE -->
+
+                            <div class="contact-demo-notice">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#info"></use>
+
+                                </svg>
+
+                                <div>
+
+                                    <strong>
+
+                                        Academic Demonstration
+
+                                    </strong>
+
+                                    <p>
+
+                                        This enquiry form is part
+                                        of an academic website
+                                        demonstration.
+
+                                        Please use fictional
+                                        contact information.
+
+                                        Do not include passwords,
+                                        identification numbers,
+                                        banking details or other
+                                        sensitive personal information.
+
+                                        No enquiry will be sent
+                                        to an actual support team.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACKNOWLEDGEMENT -->
+
+                            <div class="contact-consent">
+
+                                <label for="contact-consent">
+
+                                    <input
+                                        type="checkbox"
+                                        id="contact-consent"
+                                        name="consent"
+                                        aria-describedby="contact-consent-error"
+                                        required
+                                    >
+
+                                    <span>
+
+                                        I understand that Astrix
+                                        is a fictional company
+                                        and that this form is
+                                        for academic demonstration
+                                        purposes only.
+
+                                        <span class="contact-required">*</span>
+
+                                    </span>
+
+                                </label>
+
+                                <span
+                                    id="contact-consent-error"
+                                    class="contact-field-error"
+                                ></span>
+
+                            </div>
+
+
+                            <!-- FORM ACTIONS -->
+
+                            <div class="contact-form-actions">
+
+                                <button
+                                    type="submit"
+                                    id="contact-submit"
+                                    class="btn btn-primary"
+                                    disabled
+                                >
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#mail"></use>
+
+                                    </svg>
+
+                                    Send Enquiry
+
+                                </button>
+
+                                <button
+                                    type="reset"
+                                    id="contact-reset"
+                                    class="btn btn-outline"
+                                >
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#rotate-ccw"></use>
+
+                                    </svg>
+
+                                    Clear Form
+
+                                </button>
+
+                            </div>
+
+                            <noscript>
+
+                                <p class="contact-privacy-note">
+
+                                    JavaScript must be enabled
+                                    to use this demonstration form.
+
+                                </p>
+
+                            </noscript>
+
+                            <p class="contact-privacy-note">
+
+                                Form information is processed
+                                temporarily in your browser.
+
+                                The website does not transmit
+                                your enquiry to a server or
+                                intentionally save your contact
+                                details in local storage.
+
+                            </p>
+
+                        </form>
+
+
+                        <!-- SUCCESS STATE -->
+
+                        <section
+                            id="contact-success"
+                            class="contact-success"
+                            aria-labelledby="contact-success-heading"
+                            tabindex="-1"
+                            hidden
+                        >
+
+                            <div class="contact-success-icon">
+
+                                <svg class="icon"
+                                     aria-hidden="true">
+
+                                    <use href="assets/icons/icons.svg#check-circle"></use>
+
+                                </svg>
+
+                            </div>
+
+                            <span class="eyebrow">
+
+                                Demonstration Complete
+
+                            </span>
+
+                            <h3 id="contact-success-heading">
+
+                                Enquiry Submitted Successfully
+
+                            </h3>
+
+                            <p>
+
+                                Your enquiry has passed
+                                the form validation process.
+
+                                A demonstration reference
+                                has been generated below.
+
+                                No actual message or email
+                                has been sent.
+
+                            </p>
+
+
+                            <!-- ENQUIRY REFERENCE -->
+
+                            <div class="contact-reference-card">
+
+                                <span>
+
+                                    Enquiry Reference
+
+                                </span>
+
+                                <strong id="contact-reference">
+
+                                    —
+
+                                </strong>
+
+                                <div class="contact-success-details">
+
+                                    <div class="contact-success-row">
+
+                                        <span>Category</span>
+
+                                        <strong id="contact-success-category">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="contact-success-row">
+
+                                        <span>Submission Date</span>
+
+                                        <strong id="contact-success-date">
+
+                                            —
+
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="contact-success-row">
+
+                                        <span>Status</span>
+
+                                        <strong>
+
+                                            Completed — Demo
+
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SUCCESS ACTIONS -->
+
+                            <div class="contact-success-actions">
+
+                                <button
+                                    type="button"
+                                    id="contact-new-enquiry"
+                                    class="btn btn-primary"
+                                >
+
+                                    <svg class="icon icon-sm"
+                                         aria-hidden="true">
+
+                                        <use href="assets/icons/icons.svg#plus"></use>
+
+                                    </svg>
+
+                                    New Enquiry
+
+                                </button>
+
+                                <a href="index.html"
+                                   class="btn btn-outline">
+
+                                    Return to Homepage
+
+                                </a>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04 — QUICK ASSISTANCE -->
+
+        <section class="section section-dark">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            Find What You Need
+
+                        </span>
+
+                        <h2>Looking for Quick Assistance?</h2>
+
+                        <p>
+
+                            Explore our interactive tools
+                            and support information
+                            before submitting an enquiry.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-assistance-grid">
+
+
+                    <!-- FAQ -->
+
+                    <article class="contact-assistance-card">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#info"></use>
+
+                        </svg>
+
+                        <h3>Frequently Asked Questions</h3>
+
+                        <p>
+
+                            Find answers to common questions
+                            about our products, simulated
+                            orders, payment options,
+                            delivery and warranty information.
+
+                        </p>
+
+                        <a href="support.html#faq"
+                           class="btn btn-outline btn-sm">
+
+                            Browse FAQs
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- PC FINDER -->
+
+                    <article class="contact-assistance-card">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#monitor"></use>
+
+                        </svg>
+
+                        <h3>Find Your Ideal PC</h3>
+
+                        <p>
+
+                            Discover suitable gaming PC
+                            configurations based on your
+                            budget, intended usage and
+                            preferred gaming resolution.
+
+                        </p>
+
+                        <a href="pc-finder.html"
+                           class="btn btn-outline btn-sm">
+
+                            Launch PC Finder
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- PC BUILDER -->
+
+                    <article class="contact-assistance-card">
+
+                        <svg class="icon"
+                             aria-hidden="true">
+
+                            <use href="assets/icons/icons.svg#pc-case"></use>
+
+                        </svg>
+
+                        <h3>Build Your Own PC</h3>
+
+                        <p>
+
+                            Create a personalised configuration,
+                            explore hardware combinations
+                            and review basic compatibility
+                            information with our PC builder.
+
+                        </p>
+
+                        <a href="pc-builder.html"
+                           class="btn btn-outline btn-sm">
+
+                            Start Building
+
+                            <svg class="icon icon-sm"
+                                 aria-hidden="true">
+
+                                <use href="assets/icons/icons.svg#arrow-right"></use>
+
+                            </svg>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05 — ACADEMIC DISCLAIMER -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="alert alert-info">
+
+                    <svg class="icon"
+                         aria-hidden="true">
+
+                        <use href="assets/icons/icons.svg#info"></use>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>
+
+                            Academic Website Disclaimer
+
+                        </strong>
+
+                        <p style="margin-top: 10px;">
+
+                            Astrix is a fictional gaming PC
+                            and computer hardware retailer
+                            developed for the IMD318
+                            academic website project
+                            at Universiti Teknologi MARA (UiTM).
+
+                            All company contact details,
+                            business hours, support operations
+                            and enquiry submissions are
+                            presented for educational
+                            demonstration purposes only.
+
+                        </p>
+
+                        <p style="margin-top: 10px;">
+
+                            No real customer support,
+                            commercial transactions or
+                            physical retail services
+                            are provided through this website.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>
