@@ -1,0 +1,63 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 370 112"
+     role="img"
+     aria-labelledby="logo-title">
+
+    <title id="logo-title">
+        Astrix Monochrome Logo
+    </title>
+
+    <!-- Apex Monogram -->
+    <g transform="translate(10 13)"
+       fill="#FFFFFF">
+
+        <path
+            d="M40 0 L80 78 H59 L40 39 L21 78 H0 Z"/>
+
+        <path
+            d="M20 57 L73 35 L64 53 L12 74 Z"/>
+
+    </g>
+
+    <!-- Custom Geometric Wordmark -->
+    <g transform="translate(111 27)"
+       fill="none"
+       stroke="#FFFFFF"
+       stroke-width="6.5"
+       stroke-linejoin="bevel"
+       stroke-linecap="square">
+
+        <!-- A -->
+        <path d="M0 43 L17 0 L34 43 M7 28 H27"/>
+
+        <!-- S -->
+        <path d="M76 0 H47 V21 H76 V43 H45"/>
+
+        <!-- T -->
+        <path d="M88 0 H123 M105.5 0 V43"/>
+
+        <!-- R -->
+        <path d="M136 43 V0 H165 V21 H136
+                 M150 21 L169 43"/>
+
+        <!-- I -->
+        <path d="M184 0 V43"/>
+
+        <!-- X -->
+        <path d="M200 0 L234 43
+                 M234 0 L200 43"/>
+
+    </g>
+
+    <!-- Corporate Slogan -->
+    <text
+        x="111"
+        y="92"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="8.5"
+        font-weight="500"
+        letter-spacing="2.2"
+        fill="#FFFFFF">UNLEASH YOUR PERFORMANCE.</text>
+
+</svg>
