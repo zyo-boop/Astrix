@@ -1103,12 +1103,22 @@ hr {
 }
 
 .feature-card {
+    display: flex;
+    flex-direction: column;
     height: 100%;
     padding: 28px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     transition: var(--transition);
+}
+
+.feature-card > .btn {
+    margin-top: auto;
+}
+
+.feature-card:has(> .btn) > p {
+    padding-bottom: 16px;
 }
 
 .feature-card:hover {
